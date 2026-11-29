@@ -786,6 +786,12 @@
       "Club de Nuit Sillage": { Salida: "Bergamota, mandarina", Corazón: "Té verde, grosella negra", Fondo: "Almizcle, sándalo" },
       "Hawas Pink": { Salida: "Nuez moscada, canela, neroli", Corazón: "Malvavisco, azahar, tuberosa", Fondo: "Haba tonka, vainilla, algodón de azúcar" },
       "Hawas Diva": { Salida: "Frutos rojos, lichi, ruibarbo", Corazón: "Rosa, cedro, incienso", Fondo: "Vainilla, ámbar gris, almizcle blanco" },
+      "Phantom Intense EDP": { Salida: "Lavanda, limón, cardamomo", Corazón: "Salvia, azahar, ron", Fondo: "Vainilla, cedro" },
+      "Azzaro Pour Homme EDT (200 ml)": { Salida: "Lavanda, anís, limón, albahaca", Corazón: "Cardamomo, enebro, geranio", Fondo: "Musgo de roble, vetiver, cuero" },
+      "Wanted by Night": { Salida: "Canela, mandarina", Corazón: "Comino, cedro, incienso", Fondo: "Tabaco, cedro, ciprés" },
+      "Most Wanted EDP Intense": { Salida: "Cardamomo", Corazón: "Toffee", Fondo: "Maderas ambaradas" },
+      "Wanted Forever Elixir": { Salida: "Frambuesa, lavanda", Corazón: "Cardamomo", Fondo: "Cuero" },
+      "Wanted Forever Absolu": { Salida: "Ámbar, maderas", Corazón: "Incienso ahumado", Fondo: "Vainilla, whisky" },
       "Hawas for Him": { Salida: "Manzana, bergamota, limón, canela", Corazón: "Ciruela, flor de azahar, notas acuáticas", Fondo: "Ámbar gris, almizcle, pachulí, maderas" },
       "Hawas Ice": { Salida: "Manzana, limón, bergamota", Corazón: "Ciruela, flor de azahar", Fondo: "Almizcle, ámbar gris, maderas" },
       "Hawas Malibu": { Salida: "Piña, cítricos, notas tropicales", Corazón: "Notas acuáticas, aromáticas", Fondo: "Almizcle, ámbar, maderas" },
@@ -1030,6 +1036,12 @@
       "Club de Nuit Sillage": "6–9 h",
       "Hawas Pink": "6–8 h",
       "Hawas Diva": "7–9 h",
+      "Phantom Intense EDP": "7–9 h",
+      "Azzaro Pour Homme EDT (200 ml)": "5–7 h",
+      "Wanted by Night": "7–9 h",
+      "Most Wanted EDP Intense": "7–9 h",
+      "Wanted Forever Elixir": "7–8 h",
+      "Wanted Forever Absolu": "7–9 h",
       "Hawas for Him": "6–8 h",
       "Hawas Ice": "6–10 h",
       "Hawas Malibu": "4–6 h",
@@ -1104,7 +1116,7 @@
 
     // Perfumes SIN STOCK: se muestran al final, sin precio y solo con el botón de consultar.
     // Para volver a venderlo, borralo de esta lista (el nombre tiene que estar igual que abajo).
-    const sinStock = ["Soleil Blanc EDP", "Aventus Absolu", "Stronger With You Intensely", "Aventus", "My Way (Sunny Vanilla EDP)", "Art of Universe", "Baccarat Rouge 540 tester", "Acqua Di Gioia EDP", "Bad Boy Le Parfum", "Acqua Di Gio Profondo EDP (125 ml)", "Burberry Her EDP", "Veneno Negro", "Dior Pour Homme Intense", "Black Orchid EDP", "Chanel Chance EDT", "Versace Dylan Blue (200 ml)"];
+    const sinStock = ["Spicebomb EDT (90 ml)", "Phantom EDT", "Soleil Blanc EDP", "Aventus Absolu", "Stronger With You Intensely", "Aventus", "My Way (Sunny Vanilla EDP)", "Art of Universe", "Baccarat Rouge 540 tester", "Acqua Di Gioia EDP", "Bad Boy Le Parfum", "Acqua Di Gio Profondo EDP (125 ml)", "Burberry Her EDP", "Veneno Negro", "Dior Pour Homme Intense", "Black Orchid EDP", "Chanel Chance EDT", "Versace Dylan Blue (200 ml)"];
 
     const perfumes = [
       { nombre: "Light Blue Pour Homme", marca: "Dolce & Gabbana", categoria: "Diseñador", precio: 159900 },
@@ -1176,6 +1188,12 @@
       { nombre: "Club de Nuit Sillage", marca: "Armaf", categoria: "Árabe", precio: 105000 },
       { nombre: "Hawas Pink", marca: "Rasasi", categoria: "Femenino", precio: 95000 },
       { nombre: "Hawas Diva", marca: "Rasasi", categoria: "Femenino", precio: 114000 },
+      { nombre: "Phantom Intense EDP", marca: "Paco Rabanne", categoria: "Diseñador", precio: 189900 },
+      { nombre: "Azzaro Pour Homme EDT (200 ml)", marca: "Azzaro", categoria: "Diseñador", precio: 137900 },
+      { nombre: "Wanted by Night", marca: "Azzaro", categoria: "Diseñador", precio: 177900 },
+      { nombre: "Most Wanted EDP Intense", marca: "Azzaro", categoria: "Diseñador", precio: 187900 },
+      { nombre: "Wanted Forever Elixir", marca: "Azzaro", categoria: "Diseñador", precio: 202900 },
+      { nombre: "Wanted Forever Absolu", marca: "Azzaro", categoria: "Diseñador", precio: 210900 },
       { nombre: "Hawas for Him", marca: "Rasasi", categoria: "Árabe", precio: 89000 },
       { nombre: "Hawas Ice", marca: "Rasasi", categoria: "Árabe", precio: 114000 },
       { nombre: "Hawas Malibu", marca: "Rasasi", categoria: "Árabe", precio: 119000 },
@@ -1255,7 +1273,7 @@
       "Red Tobacco (120 ml)": "Unisex", "Ani": "Unisex", "Intense Café": "Unisex", "CK One (200 ml, unisex)": "Unisex"
     };
     const MAS_PEDIDOS = ["Khamrah", "9 PM Rebel", "Dior Sauvage EDP", "Invictus EDT", "Asad Bourbon", "Yara Pink", "Club de Nuit Untold", "Erba Pura"];
-    const NUEVOS = ["Light Blue Pour Homme", "The One EDP", "Stronger With You EDT", "Spicebomb EDT (90 ml)", "Phantom EDT", "Armani Code EDT (125 ml)", "La Bomba EDP (80 ml)", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Hawas for Him", "Yara Moi", "Salvo EDP", "Hawas Kobra", "Khamrah Waha", "9 AM Dive", "Qaed Al Fursan", "Hayaati", "Philos Pura", "Club de Nuit Sillage", "Hawas Pink", "Hawas Diva", "Club de Nuit Untold", "Centaurus", "Delphinus"];
+    const NUEVOS = ["Light Blue Pour Homme", "The One EDP", "Stronger With You EDT", "Spicebomb EDT (90 ml)", "Phantom EDT", "Armani Code EDT (125 ml)", "La Bomba EDP (80 ml)", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Hawas for Him", "Phantom Intense EDP", "Azzaro Pour Homme EDT (200 ml)", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Yara Moi", "Salvo EDP", "Hawas Kobra", "Khamrah Waha", "9 AM Dive", "Qaed Al Fursan", "Hayaati", "Philos Pura", "Club de Nuit Sillage", "Hawas Pink", "Hawas Diva", "Club de Nuit Untold", "Centaurus", "Delphinus"];
     const FAMILIA_MANUAL = {
       "Light Blue Pour Homme": ["Fresco"], "The One EDP": ["Especiado", "Dulce"], "Stronger With You EDT": ["Dulce", "Especiado"], "Spicebomb EDT (90 ml)": ["Especiado", "Amaderado"], "Phantom EDT": ["Fresco", "Dulce"], "Armani Code EDT (125 ml)": ["Especiado", "Dulce"], "La Bomba EDP (80 ml)": ["Dulce", "Floral"], "Light Blue Mujer EDT": ["Fresco", "Floral"], "Angel EDP": ["Dulce"], "Ange ou Démon EDP": ["Floral", "Dulce"], "Dior Addict EDP": ["Dulce", "Floral"],
       "Dior Sauvage EDP": ["Fresco", "Especiado"],
