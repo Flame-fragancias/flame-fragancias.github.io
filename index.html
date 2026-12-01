@@ -530,7 +530,7 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <p class="bf-only bf-chip">Black Friday hasta el lunes 30/11: 5% OFF en CABA y GBA y envío gratis desde $120.000</p>
+            <p class="bf-only bf-chip">Black Friday extendido hasta el miércoles 2/12: 5% OFF en CABA y GBA y envío gratis desde $120.000</p>
             <h1>El arte de<br>dejar huella</h1>
             <p class="hero-sub">Perfumes árabes, de diseñador y nicho, sellados de fábrica. Elegí por estilo, armá tu pedido y lo coordinamos por WhatsApp.</p>
             <nav class="quick" aria-label="Accesos rápidos">
@@ -1161,7 +1161,7 @@
       { nombre: "Bad Boy Cobalt Absolue", marca: "Carolina Herrera", categoria: "Diseñador", precio: 265000 },
       { nombre: "212 VIP Black Elixir", marca: "Carolina Herrera", categoria: "Diseñador", precio: 280000 },
       { nombre: "Most Wanted Parfum", marca: "Azzaro", categoria: "Diseñador", precio: 195000 },
-      { nombre: "Wanted EDT", marca: "Azzaro", categoria: "Diseñador", precio: 145000 },
+      { nombre: "Wanted EDT", marca: "Azzaro", categoria: "Diseñador", precio: 155900 },
       { nombre: "Toy Boy 2", marca: "Moschino", categoria: "Diseñador", precio: 175000 },
       { nombre: "Khamrah", marca: "Lattafa", categoria: "Árabe", precio: 85000 },
       { nombre: "Khamrah Qahwa", marca: "Lattafa", categoria: "Árabe", precio: 89000 },
@@ -1240,7 +1240,7 @@
       { nombre: "Acqua Di Gioia EDP", marca: "Giorgio Armani", categoria: "Femenino", precio: 250000 },
       { nombre: "La Belle EDP", marca: "Jean Paul Gaultier", categoria: "Femenino", precio: 280000 },
       { nombre: "Scandal Elixir", marca: "Jean Paul Gaultier", categoria: "Femenino", precio: 255000 },
-      { nombre: "The Only One Intense", marca: "Dolce \u0026 Gabbana", categoria: "Femenino", precio: 195000 },
+      { nombre: "The Only One Intense", marca: "Dolce \u0026 Gabbana", categoria: "Femenino", precio: 202900 },
       { nombre: "Burberry Her EDP", marca: "Burberry", categoria: "Femenino", precio: 225000 },
       { nombre: "Black Orchid EDP", marca: "Tom Ford", categoria: "Femenino", precio: 295000 },
       { nombre: "Yara Candy", marca: "Lattafa", categoria: "Femenino", precio: 82000 },
@@ -1407,7 +1407,7 @@
 
     /* BLACK FRIDAY: se prende y se apaga solo con estas fechas (hora Argentina).
        Para verlo antes: agregá ?bf=1 al link. Para verlo sin la promo: ?bf=0 */
-    const BF = { desde: "2026-11-27T00:00:00-03:00", hasta: "2026-12-01T00:00:00-03:00", descuento: 0.05, envioGratisDesde: 120000 };
+    const BF = { desde: "2026-11-27T00:00:00-03:00", hasta: "2026-12-03T00:00:00-03:00", descuento: 0.05, envioGratisDesde: 120000 };
 
     /* ───────── Utilidades ───────── */
     const $ = (s, el = document) => el.querySelector(s);
@@ -1463,7 +1463,7 @@
     /* Si falta una foto recortada, se usa la foto anterior. */
     document.addEventListener("error", (e) => { const t = e.target; if (t.tagName === "IMG" && t.dataset.fb) { t.src = t.dataset.fb; t.removeAttribute("data-fb"); } }, true);
     /* PRECIOS BLACK FRIDAY: rebajas por la lista especial del proveedor. Solo valen mientras dura el Black Friday; después vuelven solos los precios de siempre. */
-    const PRECIOS_BF = {"Dior Sauvage EDP": 246900, "Le Male Elixir (125 ml)": 234900, "Le Male Le Parfum (125 ml)": 218900, "Le Beau Le Parfum (125 ml)": 232900, "Le Beau Paradise Garden (125 ml)": 222900, "1 Million (Clásico)": 205900, "1 Million Elixir Parfum Intense": 240900, "Invictus Victory": 240900, "Invictus Parfum": 240900, "Invictus EDT": 205900, "Stronger With You Powerfully": 262900, "Bad Boy Cobalt Absolue": 215900, "212 VIP Black Elixir": 229900, "Toy Boy 2": 156900, "Rose Prick EDP": 474900, "Dior Sauvage EDT": 215900, "Le Male EDT (125 ml)": 202900, "Stronger With You Parfum": 242900, "Miss Dior EDP": 206900, "Good Girl EDP (Clásico 80 ml)": 240900, "Good Girl Blush (80 ml)": 250900, "212 VIP Rosé (80 ml)": 233900, "La Belle EDP": 227900, "J'adore EDP": 223900, "L'Interdit EDP (80 ml)": 232900, "Fame EDP (80 ml)": 211900, "212 NYC Mujer": 229900, "Uomo Born In Roma": 246900};
+    const PRECIOS_BF = {"Dior Sauvage EDP": 246900, "Le Male Elixir (125 ml)": 234900, "Le Male Le Parfum (125 ml)": 218900, "Le Beau Le Parfum (125 ml)": 232900, "Le Beau Paradise Garden (125 ml)": 234900, "1 Million (Clásico)": 205900, "1 Million Elixir Parfum Intense": 240900, "Invictus Victory": 240900, "Invictus Parfum": 240900, "Invictus EDT": 205900, "Stronger With You Powerfully": 262900, "Bad Boy Cobalt Absolue": 215900, "212 VIP Black Elixir": 229900, "Toy Boy 2": 156900, "Rose Prick EDP": 474900, "Dior Sauvage EDT": 215900, "Le Male EDT (125 ml)": 202900, "Stronger With You Parfum": 242900, "Miss Dior EDP": 206900, "Good Girl EDP (Clásico 80 ml)": 240900, "Good Girl Blush (80 ml)": 250900, "212 VIP Rosé (80 ml)": 233900, "La Belle EDP": 227900, "J'adore EDP": 223900, "L'Interdit EDP (80 ml)": 232900, "Fame EDP (80 ml)": 211900, "212 NYC Mujer": 229900, "Uomo Born In Roma": 246900};
     const bfParam = new URLSearchParams(location.search).get("bf");
     const BF_ON = bfParam === "1" || (bfParam !== "0" && Date.now() >= Date.parse(BF.desde) && Date.now() < Date.parse(BF.hasta));
     if (BF_ON) catalogo.forEach((p) => { if (PRECIOS_BF[p.nombre] && PRECIOS_BF[p.nombre] < p.precio) { p.antes = p.precio; p.precio = PRECIOS_BF[p.nombre]; } });
@@ -1805,8 +1805,8 @@
 
     if (BF_ON) {
       document.body.classList.add("bf");
-      $("#topbar").innerHTML = "<strong>Black Friday hasta el lunes 30/11:</strong> 5% OFF en CABA y GBA y envío gratis a todo el país desde $120.000.";
-      $("#rows-envio").insertAdjacentHTML("afterbegin", "<div><dt>Black Friday</dt><dd>Del 27 al 30/11: 5% OFF en CABA y GBA y envío gratis a todo el país en compras desde $120.000.</dd></div>");
+      $("#topbar").innerHTML = "<strong>Black Friday extendido hasta el miércoles 2/12:</strong> 5% OFF en CABA y GBA y envío gratis a todo el país desde $120.000.";
+      $("#rows-envio").insertAdjacentHTML("afterbegin", "<div><dt>Black Friday</dt><dd>Del 27/11 al 2/12: 5% OFF en CABA y GBA y envío gratis a todo el país en compras desde $120.000.</dd></div>");
     }
     pintarGrid(); pintarQuiz(); pintarPedido(); rutaHash();
   </script>
