@@ -530,7 +530,7 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <p class="bf-only bf-chip">Black Friday extendido hasta el miércoles 2/12: 5% OFF en CABA y GBA y envío gratis desde $120.000</p>
+            <p class="bf-only bf-chip">Precios de Black Friday hasta el domingo 7/12: 5% OFF en CABA y GBA y envío gratis desde $120.000</p>
             <h1>El arte de<br>dejar huella</h1>
             <p class="hero-sub">Perfumes árabes, de diseñador y nicho, sellados de fábrica. Elegí por estilo, armá tu pedido y lo coordinamos por WhatsApp.</p>
             <nav class="quick" aria-label="Accesos rápidos">
@@ -1407,7 +1407,7 @@
 
     /* BLACK FRIDAY: se prende y se apaga solo con estas fechas (hora Argentina).
        Para verlo antes: agregá ?bf=1 al link. Para verlo sin la promo: ?bf=0 */
-    const BF = { desde: "2026-11-27T00:00:00-03:00", hasta: "2026-12-03T00:00:00-03:00", descuento: 0.05, envioGratisDesde: 120000 };
+    const BF = { desde: "2026-11-27T00:00:00-03:00", hasta: "2026-12-08T00:00:00-03:00", descuento: 0.05, envioGratisDesde: 120000 };
 
     /* ───────── Utilidades ───────── */
     const $ = (s, el = document) => el.querySelector(s);
@@ -1805,8 +1805,8 @@
 
     if (BF_ON) {
       document.body.classList.add("bf");
-      $("#topbar").innerHTML = "<strong>Black Friday extendido hasta el miércoles 2/12:</strong> 5% OFF en CABA y GBA y envío gratis a todo el país desde $120.000.";
-      $("#rows-envio").insertAdjacentHTML("afterbegin", "<div><dt>Black Friday</dt><dd>Del 27/11 al 2/12: 5% OFF en CABA y GBA y envío gratis a todo el país en compras desde $120.000.</dd></div>");
+      $("#topbar").innerHTML = "<strong>Precios de Black Friday hasta el domingo 7/12:</strong> 5% OFF en CABA y GBA y envío gratis a todo el país desde $120.000.";
+      $("#rows-envio").insertAdjacentHTML("afterbegin", "<div><dt>Black Friday</dt><dd>Del 27/11 al 7/12: 5% OFF en CABA y GBA y envío gratis a todo el país en compras desde $120.000.</dd></div>");
     }
     pintarGrid(); pintarQuiz(); pintarPedido(); rutaHash();
   </script>
