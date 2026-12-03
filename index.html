@@ -221,6 +221,11 @@
 
     /* Black Friday (se activa solo del 27 al 30/11) */
     .bf-only { display: none; }
+    .nav-only { display: none; }
+    body.navidad .nav-only { display: block; }
+    body.navidad .nav-chip { display: block; }
+    #reg-chips { margin: 0 0 18px; }
+    .reg-empty { padding: 0 var(--gutter); color: var(--grafito); }
     body.bf .bf-only { display: block; }
     body.bf .topbar { background: linear-gradient(90deg, #1B1A22, #2A1A12 50%, #1B1A22); }
     body.bf .topbar strong { color: #FFB27A; }
@@ -583,6 +588,19 @@
         </div>
       </div>
       <div class="explora" id="explora"></div>
+    </section>
+
+    <section class="sec nav-only" id="regalos" aria-labelledby="reg-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="reg-title">Regalos por presupuesto</h2>
+            <p id="reg-sub">Elegí cuánto querés gastar y te mostramos los mejores para regalar.</p>
+          </div>
+        </div>
+        <div class="chips" id="reg-chips" role="toolbar" aria-label="Presupuesto"></div>
+      </div>
+      <div class="explora" id="reg-list"></div>
     </section>
 
     <section class="sec" id="catalogo" aria-labelledby="cat-title">
@@ -1466,6 +1484,11 @@
     const PRECIOS_BF = {"Dior Sauvage EDP": 246900, "Le Male Elixir (125 ml)": 234900, "Le Male Le Parfum (125 ml)": 218900, "Le Beau Le Parfum (125 ml)": 232900, "Le Beau Paradise Garden (125 ml)": 234900, "1 Million (Clásico)": 205900, "1 Million Elixir Parfum Intense": 240900, "Invictus Victory": 240900, "Invictus Parfum": 240900, "Invictus EDT": 205900, "Stronger With You Powerfully": 262900, "Bad Boy Cobalt Absolue": 215900, "212 VIP Black Elixir": 229900, "Toy Boy 2": 156900, "Rose Prick EDP": 474900, "Dior Sauvage EDT": 215900, "Le Male EDT (125 ml)": 202900, "Stronger With You Parfum": 242900, "Miss Dior EDP": 206900, "Good Girl EDP (Clásico 80 ml)": 240900, "Good Girl Blush (80 ml)": 250900, "212 VIP Rosé (80 ml)": 233900, "La Belle EDP": 227900, "J'adore EDP": 223900, "L'Interdit EDP (80 ml)": 232900, "Fame EDP (80 ml)": 211900, "212 NYC Mujer": 229900, "Uomo Born In Roma": 246900};
     const bfParam = new URLSearchParams(location.search).get("bf");
     const BF_ON = bfParam === "1" || (bfParam !== "0" && Date.now() >= Date.parse(BF.desde) && Date.now() < Date.parse(BF.hasta));
+    /* NAVIDAD: arranca solo cuando termina el Black Friday y se apaga el 23/12. Probar con ?nav=1 */
+    const NAV = { desde: BF.hasta, hasta: "2026-12-23T00:00:00-03:00", interiorHasta: "2026-12-11T00:00:00-03:00" };
+    const navParam = new URLSearchParams(location.search).get("nav");
+    const NAV_ON = !BF_ON && (navParam === "1" || (navParam !== "0" && Date.now() >= Date.parse(NAV.desde) && Date.now() < Date.parse(NAV.hasta)));
+    const NAV_INTERIOR = Date.now() < Date.parse(NAV.interiorHasta);
     if (BF_ON) catalogo.forEach((p) => { if (PRECIOS_BF[p.nombre] && PRECIOS_BF[p.nombre] < p.precio) { p.antes = p.precio; p.precio = PRECIOS_BF[p.nombre]; } });
     const precioBF = (n) => Math.round(n * Math.round((1 - BF.descuento) * 100) / 10000) * 100;
     const envioGratisBF = (p) => BF_ON && p.precio >= BF.envioGratisDesde;
@@ -1551,6 +1574,27 @@
       const b = e.target.closest("[data-exp]"); if (!b) return;
       $("#explora").scrollBy({ left: Number(b.dataset.exp) * 354, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
+
+    /* Regalos por presupuesto (solo en Navidad) */
+    const RANGOS = [["Hasta $100.000", 0, 100000], ["$100.000 a $150.000", 100000, 150000], ["$150.000 a $250.000", 150000, 250000], ["Más de $250.000", 250000, Infinity]];
+    let rango = 0;
+    function pintarRegalos() {
+      $("#reg-chips").innerHTML = RANGOS.map(([l], k) => `<button class="chip" type="button" data-rango="${k}" aria-pressed="${k === rango}">${l}</button>`).join("");
+      const [, min, max] = RANGOS[rango];
+      const lista = catalogo.filter((p) => !p.out && p.precio > min && p.precio <= max).sort((a, b) => (b.hot - a.hot) || (a.precio - b.precio)).slice(0, 14);
+      $("#reg-list").innerHTML = lista.length ? lista.map((p) => `<article class="xc" style="--c:${FAMILIAS[p.familias[0]].c}">
+        <button class="xo" type="button" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.nombre)}">
+          <span class="x-fam">${p.para === "Unisex" ? "Unisex" : "Para " + p.para.toLowerCase()}, ${p.familias.join(" y ").toLowerCase()}</span>
+          <img src="${p.img}" data-fb="${p.imgOld}" alt="${esc(p.nombre)} de ${esc(p.marca)}" loading="lazy" width="400" height="400">
+          <div class="x-name">${esc(p.nombre)}</div><div class="x-brand">${esc(p.marca)}${p.duracion ? ", dura " + p.duracion : ""}</div>
+        </button>
+        <div class="card-foot"><span class="price">${plata(p.precio)}</span><button class="add" type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.nombre)} al pedido">${icoMas}Agregar</button></div>
+      </article>`).join("") : '<p class="reg-empty">No hay perfumes en este rango por ahora.</p>';
+    }
+    if (NAV_ON) {
+      pintarRegalos();
+      $("#reg-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-rango]"); if (!b) return; rango = Number(b.dataset.rango); pintarRegalos(); $("#reg-list").scrollTo({ left: 0 }); });
+    }
 
     /* Historias de clientes */
     let svI = 0, svT;
@@ -1807,6 +1851,15 @@
       document.body.classList.add("bf");
       $("#topbar").innerHTML = "<strong>Precios de Black Friday hasta el lunes 7/12:</strong> 5% OFF en CABA y GBA y envío gratis a todo el país desde $120.000.";
       $("#rows-envio").insertAdjacentHTML("afterbegin", "<div><dt>Black Friday</dt><dd>Del 27/11 al 7/12: 5% OFF en CABA y GBA y envío gratis a todo el país en compras desde $120.000.</dd></div>");
+    }
+    if (NAV_ON) {
+      document.body.classList.add("navidad");
+      const fechas = NAV_INTERIOR ? "Interior: pedí hasta el 10/12. CABA y GBA: hasta el 22/12, con entrega en el día." : "CABA y GBA: pedí hasta el 22/12 y te llega en el día.";
+      $("#topbar").innerHTML = "<strong>Regalos de Navidad.</strong> " + fechas;
+      document.querySelector(".hero h1").insertAdjacentHTML("beforebegin", `<p class="bf-chip nav-chip">Regalos de Navidad. ${fechas}</p>`);
+      document.querySelector(".quick .q-main").insertAdjacentHTML("afterend", '<a href="#regalos">Regalos por presupuesto</a>');
+      $("#reg-sub").textContent = "Elegí cuánto querés gastar. " + fechas;
+      $("#rows-envio").insertAdjacentHTML("afterbegin", `<div><dt>Navidad</dt><dd>${fechas}</dd></div>`);
     }
     pintarGrid(); pintarQuiz(); pintarPedido(); rutaHash();
   </script>
