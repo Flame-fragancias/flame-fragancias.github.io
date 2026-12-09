@@ -1489,7 +1489,9 @@
     const navParam = new URLSearchParams(location.search).get("nav");
     const NAV_ON = !BF_ON && (navParam === "1" || (navParam !== "0" && Date.now() >= Date.parse(NAV.desde) && Date.now() < Date.parse(NAV.hasta)));
     const NAV_INTERIOR = Date.now() < Date.parse(NAV.interiorHasta);
-    if (BF_ON) catalogo.forEach((p) => { if (PRECIOS_BF[p.nombre] && PRECIOS_BF[p.nombre] < p.precio) { p.antes = p.precio; p.precio = PRECIOS_BF[p.nombre]; } });
+    /* Precios de Navidad: los mismos del BF salvo los que dejan poco margen. Para cortarlos: PRECIOS_NAV_ON = false */
+    const PRECIOS_NAV_ON = true, NAV_EXCLUIR = ["Miss Dior EDP", "Stronger With You Powerfully"];
+    if (BF_ON || (NAV_ON && PRECIOS_NAV_ON)) catalogo.forEach((p) => { if (!BF_ON && NAV_EXCLUIR.includes(p.nombre)) return; if (PRECIOS_BF[p.nombre] && PRECIOS_BF[p.nombre] < p.precio) { p.antes = p.precio; p.precio = PRECIOS_BF[p.nombre]; } });
     const precioBF = (n) => Math.round(n * Math.round((1 - BF.descuento) * 100) / 10000) * 100;
     const envioGratisBF = (p) => BF_ON && p.precio >= BF.envioGratisDesde;
     const porId = Object.fromEntries(catalogo.map((p) => [p.id, p]));
