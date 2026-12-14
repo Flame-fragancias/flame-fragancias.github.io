@@ -19,7 +19,7 @@
   <title>FLAME Fragancias | El arte de dejar huella</title>
   <meta property="og:site_name" content="FLAME Fragancias">
   <meta property="og:locale" content="es_AR">
-  <link rel="icon" type="image/jpeg" href="img/favicon.jpeg">
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
   <link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face { font-family: "Bricolage Grotesque"; src: url("fuentes/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
@@ -1914,6 +1914,20 @@
       $("#rows-envio").insertAdjacentHTML("afterbegin", `<div><dt>Navidad</dt><dd>${fechas}</dd></div>`);
     }
     pintarGrid(); pintarQuiz(); pintarPedido(); rutaHash();
+    window.FLAME_OK = true;
+  </script>
+  <script>
+    // Red de seguridad: si el código del catálogo tiene un error (por ejemplo, una coma o comilla que falta),
+    // en vez de dejar el catálogo vacío mostramos un aviso con WhatsApp. Este bloque va aparte a propósito.
+    window.addEventListener("load", function () {
+      var g = document.getElementById("grid");
+      if (window.FLAME_OK || !g || g.children.length) return;
+      g.style.display = "block";
+      g.innerHTML = '<div style="max-width:560px;margin:24px auto;padding:28px 24px;border-radius:18px;background:#FFFFFF;border:1px solid rgba(27,26,34,.12);text-align:center;color:#1B1A22;font-family:inherit">' +
+        '<p style="font-size:20px;font-weight:700;margin:0 0 8px">Estamos actualizando el catálogo</p>' +
+        '<p style="margin:0 0 18px;color:#66656E">Volvé en unos minutos o escribinos y te pasamos precios y stock al toque.</p>' +
+        '<a href="https://wa.me/541165955116?text=Hola!%20Quiero%20consultar%20por%20un%20perfume" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#FF7A2F;color:#FFFFFF;font-weight:700;text-decoration:none">Escribinos por WhatsApp</a></div>';
+    });
   </script>
 </body>
 </html>
