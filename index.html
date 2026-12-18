@@ -797,7 +797,7 @@
       "Salvo EDP": { Salida: "Bergamota, pimienta", Corazón: "Lavanda, pimienta de Sichuan, geranio", Fondo: "Ambroxan, cedro, labdano" },
       "Hawas Kobra": { Salida: "Jengibre, bergamota, mandarina", Corazón: "Canela, té verde, neroli", Fondo: "Almizcle, maderas, ámbar" },
       "Khamrah Waha": { Salida: "Bergamota, enebro, yuzu, jengibre", Corazón: "Pepino, sal marina, salvia, iris", Fondo: "Vainilla, ámbar, haba tonka, almizcle" },
-      "9 AM Dive": { Salida: "Limón, menta, grosella negra, pimienta rosa", Corazón: "Manzana, incienso, cedro", Fondo: "Jengibre, sándalo, pachulí, jazmín" },
+      "9 AM Dive (150 ml)": { Salida: "Limón, menta, grosella negra, pimienta rosa", Corazón: "Manzana, incienso, cedro", Fondo: "Jengibre, sándalo, pachulí, jazmín" },
       "Qaed Al Fursan": { Salida: "Piña, bergamota, grosella negra, manzana verde", Corazón: "Abedul, jazmín, pachulí, rosa", Fondo: "Ámbar gris, vainilla, musgo de roble, almizcle" },
       "Hayaati": { Salida: "Manzana, bergamota", Corazón: "Canela, maderas", Fondo: "Almizcle, vainilla" },
       "Philos Pura": { Salida: "Naranja, bergamota, limón", Corazón: "Frutas jugosas", Fondo: "Almizcle blanco, vainilla, ámbar" },
@@ -1060,7 +1060,7 @@
       "Salvo EDP": "6–8 h",
       "Hawas Kobra": "7–10 h",
       "Khamrah Waha": "6–9 h",
-      "9 AM Dive": "6–8 h",
+      "9 AM Dive (150 ml)": "6–8 h",
       "Qaed Al Fursan": "6–8 h",
       "Hayaati": "6–8 h",
       "Philos Pura": "5–7 h",
@@ -1225,7 +1225,7 @@
       { nombre: "Salvo EDP", marca: "Maison Alhambra", categoria: "Árabe", precio: 79000 },
       { nombre: "Hawas Kobra", marca: "Rasasi", categoria: "Árabe", precio: 114000 },
       { nombre: "Khamrah Waha", marca: "Lattafa", categoria: "Árabe", precio: 125000 },
-      { nombre: "9 AM Dive", marca: "Afnan", categoria: "Árabe", precio: 95000 },
+      { nombre: "9 AM Dive (150 ml)", marca: "Afnan", categoria: "Árabe", precio: 115000 },
       { nombre: "Qaed Al Fursan", marca: "Lattafa", categoria: "Árabe", precio: 72000 },
       { nombre: "Hayaati", marca: "Lattafa", categoria: "Árabe", precio: 72000 },
       { nombre: "Philos Pura", marca: "Maison Alhambra", categoria: "Árabe", precio: 79000 },
@@ -1332,7 +1332,7 @@
       "Althair (75 ml)": "Él", "Coco Vanille (120 ml)": "Ella", "Erba Gold": "Unisex"
     };
     const MAS_PEDIDOS = ["Khamrah", "9 PM Rebel", "Dior Sauvage EDP", "Invictus EDT", "Asad Bourbon", "Yara Pink", "Club de Nuit Untold", "Erba Pura"];
-    const NUEVOS = ["Khamrah Mira", "Musamam Black Intense", "Teriaq", "Eclaire Pistache", "Khamrah Dukhan", "Vintage Radio", "Le Male Elixir Absolu (125 ml)", "Invictus Victory Elixir", "Alien Pulp EDP (90 ml)", "Power of You EDP (90 ml)", "Althair (75 ml)", "Coco Vanille (120 ml)", "Erba Gold", "Light Blue Pour Homme", "The One EDP", "Stronger With You EDT", "Spicebomb EDT (90 ml)", "Phantom EDT", "Armani Code EDT (125 ml)", "La Bomba EDP (80 ml)", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Hawas for Him", "Phantom Intense EDP", "Azzaro Pour Homme EDT (200 ml)", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Yara Moi", "Salvo EDP", "Hawas Kobra", "Khamrah Waha", "9 AM Dive", "Qaed Al Fursan", "Hayaati", "Philos Pura", "Club de Nuit Sillage", "Hawas Pink", "Hawas Diva", "Club de Nuit Untold", "Centaurus", "Delphinus"];
+    const NUEVOS = ["Khamrah Mira", "Musamam Black Intense", "Teriaq", "Eclaire Pistache", "Khamrah Dukhan", "Vintage Radio", "Le Male Elixir Absolu (125 ml)", "Invictus Victory Elixir", "Alien Pulp EDP (90 ml)", "Power of You EDP (90 ml)", "Althair (75 ml)", "Coco Vanille (120 ml)", "Erba Gold", "Light Blue Pour Homme", "The One EDP", "Stronger With You EDT", "Spicebomb EDT (90 ml)", "Phantom EDT", "Armani Code EDT (125 ml)", "La Bomba EDP (80 ml)", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Hawas for Him", "Phantom Intense EDP", "Azzaro Pour Homme EDT (200 ml)", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Yara Moi", "Salvo EDP", "Hawas Kobra", "Khamrah Waha", "9 AM Dive (150 ml)", "Qaed Al Fursan", "Hayaati", "Philos Pura", "Club de Nuit Sillage", "Hawas Pink", "Hawas Diva", "Club de Nuit Untold", "Centaurus", "Delphinus"];
     const FAMILIA_MANUAL = {
       "Light Blue Pour Homme": ["Fresco"], "The One EDP": ["Especiado", "Dulce"], "Stronger With You EDT": ["Dulce", "Especiado"], "Spicebomb EDT (90 ml)": ["Especiado", "Amaderado"], "Phantom EDT": ["Fresco", "Dulce"], "Armani Code EDT (125 ml)": ["Especiado", "Dulce"], "La Bomba EDP (80 ml)": ["Dulce", "Floral"], "Light Blue Mujer EDT": ["Fresco", "Floral"], "Angel EDP": ["Dulce"], "Ange ou Démon EDP": ["Floral", "Dulce"], "Dior Addict EDP": ["Dulce", "Floral"],
       "Dior Sauvage EDP": ["Fresco", "Especiado"],
