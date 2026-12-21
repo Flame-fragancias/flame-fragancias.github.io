@@ -1538,14 +1538,16 @@
     const PRECIOS_BF = {"Dior Sauvage EDP": 246900, "Le Male Elixir (125 ml)": 234900, "Le Male Le Parfum (125 ml)": 218900, "Le Beau Le Parfum (125 ml)": 232900, "Le Beau Paradise Garden (125 ml)": 234900, "1 Million (Clásico)": 205900, "1 Million Elixir Parfum Intense": 240900, "Invictus Victory": 240900, "Invictus Parfum": 240900, "Invictus EDT": 205900, "Stronger With You Powerfully": 262900, "Bad Boy Cobalt Absolue": 215900, "212 VIP Black Elixir": 229900, "Toy Boy 2": 156900, "Rose Prick EDP": 474900, "Dior Sauvage EDT": 215900, "Le Male EDT (125 ml)": 202900, "Stronger With You Parfum": 242900, "Miss Dior EDP": 206900, "Good Girl EDP (Clásico 80 ml)": 240900, "Good Girl Blush (80 ml)": 250900, "212 VIP Rosé (80 ml)": 233900, "La Belle EDP": 227900, "J'adore EDP": 223900, "L'Interdit EDP (80 ml)": 232900, "Fame EDP (80 ml)": 211900, "212 NYC Mujer": 229900, "Uomo Born In Roma": 246900};
     const bfParam = new URLSearchParams(location.search).get("bf");
     const BF_ON = bfParam === "1" || (bfParam !== "0" && Date.now() >= Date.parse(BF.desde) && Date.now() < Date.parse(BF.hasta));
-    /* NAVIDAD: arranca solo cuando termina el Black Friday y se apaga el 23/12. Probar con ?nav=1 */
+    /* NAVIDAD (aviso de pedidos y regalos por presupuesto): arranca solo cuando termina el Black Friday y se apaga el 23/12. Los precios no se apagan: ver PRECIOS_ESP_ON. Probar con ?nav=1 */
     const NAV = { desde: BF.hasta, hasta: "2026-12-23T00:00:00-03:00", interiorHasta: "2026-12-11T00:00:00-03:00" };
     const navParam = new URLSearchParams(location.search).get("nav");
     const NAV_ON = !BF_ON && (navParam === "1" || (navParam !== "0" && Date.now() >= Date.parse(NAV.desde) && Date.now() < Date.parse(NAV.hasta)));
     const NAV_INTERIOR = Date.now() < Date.parse(NAV.interiorHasta);
-    /* Precios de Navidad: los mismos del BF salvo los que dejan poco margen. Para cortarlos: PRECIOS_NAV_ON = false */
+    /* Precios especiales: los mismos del BF salvo los que dejan poco margen. Arrancaron en Navidad y siguen sin fecha de fin
+       (no se apagan el 23/12) mientras la proveedora lo permita. Para cortarlos: PRECIOS_NAV_ON = false */
     const PRECIOS_NAV_ON = true, NAV_EXCLUIR = ["Miss Dior EDP", "Stronger With You Powerfully", "J'adore EDP"];
-    if (BF_ON || (NAV_ON && PRECIOS_NAV_ON)) catalogo.forEach((p) => { if (!BF_ON && NAV_EXCLUIR.includes(p.nombre)) return; if (PRECIOS_BF[p.nombre] && PRECIOS_BF[p.nombre] < p.precio) { p.antes = p.precio; p.precio = PRECIOS_BF[p.nombre]; } });
+    const PRECIOS_ESP_ON = PRECIOS_NAV_ON && Date.now() >= Date.parse(NAV.desde);
+    if (BF_ON || PRECIOS_ESP_ON) catalogo.forEach((p) => { if (!BF_ON && NAV_EXCLUIR.includes(p.nombre)) return; if (PRECIOS_BF[p.nombre] && PRECIOS_BF[p.nombre] < p.precio) { p.antes = p.precio; p.precio = PRECIOS_BF[p.nombre]; } });
     const precioBF = (n) => Math.round(n * Math.round((1 - BF.descuento) * 100) / 10000) * 100;
     const envioGratisBF = (p) => BF_ON && p.precio >= BF.envioGratisDesde;
     const porId = Object.fromEntries(catalogo.map((p) => [p.id, p]));
