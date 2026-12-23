@@ -3,6 +3,6 @@
 <body>
 <script>
 const u=new URLSearchParams(location.search);const a=(u.get("w")||"390").split(",");const y=(u.get("y")||"").split("|");
-a.forEach((w,i)=>{const f=document.createElement("iframe");f.width=w;f.setAttribute("aria-hidden","true");f.height=u.get("h")||844;f.src="index.html"+(u.get("p")||"");f.onload=()=>{const d=f.contentDocument,W=f.contentWindow;d.documentElement.style.scrollBehavior="auto";const js=(u.get("js")||"").split("~")[i];if(js)W.eval(js);if(y[0])setTimeout(()=>{const v=y[i]||y[0];const e=isNaN(v)?d.querySelector(v):null;W.scrollTo(0,e?e.getBoundingClientRect().top+W.scrollY-60:+v)},400);
-setTimeout(()=>{const de=d.documentElement;document.title="ancho "+w+" desborde "+(de.scrollWidth-de.clientWidth)+" | "+document.title},900)};document.body.append(f)});
+setTimeout(()=>a.forEach((w,i)=>{const f=document.createElement("iframe");f.width=w;f.setAttribute("aria-hidden","true");f.height=u.get("h")||844;f.src="index.html"+(u.get("p")||"");f.onload=()=>{const d=f.contentDocument,W=f.contentWindow;d.documentElement.style.scrollBehavior="auto";const js=(u.get("js")||"").split("~")[i];if(js)W.eval(js);if(y[0])setTimeout(()=>{const v=y[i]||y[0];const e=isNaN(v)?d.querySelector(v):null;W.scrollTo(0,e?e.getBoundingClientRect().top+W.scrollY-60:+v)},400);
+setTimeout(()=>{const de=d.documentElement;document.title="ancho "+w+" desborde "+(de.scrollWidth-de.clientWidth)+" | "+document.title},900)};document.body.append(f)}),2500);
 </script>
