@@ -1,5 +1,6 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>vista</title>
 <style>body{margin:0;background:#777;display:flex;gap:24px;padding:10px;font-family:sans-serif}iframe{border:0;background:#fff;flex:none}</style>
+<body>
 <script>
 const u=new URLSearchParams(location.search);const a=(u.get("w")||"390").split(",");const y=(u.get("y")||"").split("|");
 a.forEach((w,i)=>{const f=document.createElement("iframe");f.width=w;f.height=u.get("h")||844;f.src="index.html"+(u.get("p")||"");f.onload=()=>{const d=f.contentDocument,W=f.contentWindow;d.documentElement.style.scrollBehavior="auto";const js=u.get("js");if(js)W.eval(js);if(y[0])setTimeout(()=>{const v=y[i]||y[0];const e=isNaN(v)?d.querySelector(v):null;W.scrollTo(0,e?e.getBoundingClientRect().top+W.scrollY-60:+v)},400);
