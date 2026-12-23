@@ -169,8 +169,9 @@
     .xc { width: clamp(264px, 74vw, 330px); border-radius: 22px; background: color-mix(in srgb, var(--c) 24%, #fff); display: flex; flex-direction: column; overflow: hidden; }
     .xo { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; flex: 1; padding: 18px 18px 0; }
     .xo:focus-visible { outline: 3px solid var(--tinta); outline-offset: -3px; border-radius: 22px; }
-    .x-fam { font-size: 14px; font-weight: 600; }
-    .xc img { width: 100%; aspect-ratio: 1.12; object-fit: contain; mix-blend-mode: multiply; margin: 8px 0 12px; }
+    .x-fam { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+    .x-fam b { font-weight: 700; white-space: nowrap; }
+    .xc img { width: 100%; aspect-ratio: 1.24; object-fit: contain; mix-blend-mode: multiply; margin: 10px 0 14px; }
     .x-name { font-size: 27px; font-weight: 800; line-height: 1; letter-spacing: -.025em; }
     .x-brand { font-size: 14.5px; margin-top: 6px; }
     .xc dl { margin: 14px 0 0; display: grid; gap: 4px; font-size: 14px; line-height: 1.35; }
@@ -1470,6 +1471,8 @@
     const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
     const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
     const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    /* Nombre para mostrar: no corta "(125 ml)" en dos renglones. */
+    const nom = (p) => esc(p.nombre).replace(/(\d+) ml/g, "$1\u00a0ml");
     const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
     const suave = () => (quieto() ? "auto" : "smooth");
     const lista = (arr) => { const t = arr.join(" y ").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
@@ -1571,7 +1574,7 @@
           <span class="card-img">${foto(p, `${p.nombre} de ${p.marca}`)}${badge ? `<span class="badges"><span class="badge${p.hot && !p.out ? " badge-hot" : ""}">${badge}</span></span>` : ""}</span>
           <span class="card-body">
             <span class="card-brand">${esc(p.marca)}</span>
-            <span class="card-name">${esc(p.nombre)}</span>
+            <span class="card-name">${nom(p)}</span>
             ${extra || `<span class="card-fam" style="--c:${FAMILIAS[p.familias[0]].c}"><i></i>${lista(p.familias)}</span>`}
           </span>
         </button>
@@ -1611,9 +1614,9 @@
     const corta = (txt) => String(txt).split(",").slice(0, 2).join(",");
     $("#explora").innerHTML = explora.map((p) => `<article class="xc" style="--c:${FAMILIAS[p.familias[0]].c}">
         <button class="xo" type="button" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.nombre)}">
-          <span class="x-fam">${lista(p.familias)}${p.hot ? ", de los más pedidos" : p.nuevo ? ", nuevo" : ""}</span>
+          <span class="x-fam"><span>${lista(p.familias)}</span>${p.hot ? "<b>Más pedido</b>" : p.nuevo ? "<b>Nuevo</b>" : ""}</span>
           ${foto(p, `${p.nombre} de ${p.marca}`)}
-          <span class="x-name">${esc(p.nombre)}</span><span class="x-brand">${esc(p.marca)}${p.duracion ? ", dura " + p.duracion : ""}</span>
+          <span class="x-name">${nom(p)}</span><span class="x-brand">${esc(p.marca)}${p.duracion ? ", dura " + p.duracion : ""}</span>
           ${p.notas ? `<dl>${Object.entries(p.notas).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(corta(v))}</dd></div>`).join("")}</dl>` : ""}
         </button>
         <div class="card-foot"><span class="price">${plata(p.precio)}</span>${botonAdd(p)}</div>
@@ -1781,7 +1784,7 @@
       const falta = n >= 3 && n < 6 ? 6 - n : 0;
       $("#pedido-body").innerHTML = renglones().map(([p, q]) => `<div class="item">
           ${foto(p, "")}
-          <div><b>${esc(p.nombre)}</b><small>${esc(p.marca)}<br>${plata(p.precio)} c/u</small></div>
+          <div><b>${nom(p)}</b><small>${esc(p.marca)}<br>${plata(p.precio)} c/u</small></div>
           <div class="qty"><button type="button" data-menos="${p.id}" aria-label="Sacar uno de ${esc(p.nombre)}">−</button><span>${q}</span><button type="button" data-mas="${p.id}" aria-label="Sumar uno de ${esc(p.nombre)}">+</button></div>
         </div>`).join("") +
         `<div class="zona"><label for="zona">¿A dónde lo enviamos?</label>
@@ -1827,7 +1830,7 @@
       const h = horas(p.duracion), m = momento(p);
       $("#ficha-body").innerHTML = `
         <div class="f-img">${foto(p, `${p.nombre} de ${p.marca}`, "")}</div>
-        <h3 class="f-name" id="f-name">${esc(p.nombre)}</h3>
+        <h3 class="f-name" id="f-name">${nom(p)}</h3>
         <p class="f-brand">${esc(p.marca)}</p>
         <p class="f-price">${p.out ? "Sin stock por ahora" : `${p.antes ? `<s class="antes">${plata(p.antes)}</s> ` : ""}${plata(p.precio)}`}</p>
         ${p.out ? "" : '<p class="f-envio">Envío gratis en CABA y GBA. Al resto del país, desde $15.000.</p>'}
