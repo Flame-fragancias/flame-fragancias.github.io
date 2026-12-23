@@ -104,6 +104,7 @@
     .hero { background: var(--brasa); overflow: clip; }
     .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(20px, 4vw, 56px); align-items: center; padding: clamp(40px, 6vw, 76px) 0; }
     .hero-grid > * { min-width: 0; }
+    .hero-grid > :first-child { position: relative; z-index: 1; }
     .hero h1 { font-weight: 800; font-size: clamp(46px, 7.6vw, 104px); line-height: .9; letter-spacing: -.035em; }
     .hero-sub { max-width: 31em; margin-top: 20px; font-size: clamp(17px, 1.6vw, 19.5px); line-height: 1.45; font-weight: 500; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
@@ -128,7 +129,7 @@
 
     /* Datos que deciden la compra */
     .datos { border-bottom: 1px solid var(--linea); }
-    .datos ul { list-style: none; margin: 0; padding: 20px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 24px; }
+    .datos ul { list-style: none; margin-block: 0; padding: 20px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 24px; }
     .datos li { display: flex; align-items: center; gap: 11px; font-size: 15px; line-height: 1.3; font-weight: 600; }
     .datos small { display: block; font-size: 13.5px; font-weight: 400; color: var(--grafito); }
     .datos svg { width: 26px; height: 26px; flex: none; }
@@ -152,6 +153,7 @@
     /* Regalos de Reyes: se prende y se apaga solo (ver REYES en el código) */
     .solo-reyes { display: none; }
     body.reyes .solo-reyes { display: block; }
+    body.reyes .hero-nota { display: flex; }
     .reg-filtros { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 22px; }
     .reg-filtros .chips { min-width: 0; }
     .reg-empty { color: var(--grafito); }
@@ -403,7 +405,7 @@
       .hero-actions .btn { flex: 1 1 auto; }
       .hero-nota { margin-bottom: 14px; }
       .hero-art { aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .huella { inset: auto; left: -15%; top: -70%; width: 130%; height: 260%; }
+      .huella { inset: auto; left: -12%; top: -12%; width: 124%; height: 190%; }
       .hb { position: relative; width: auto; height: auto; inset: auto; border-radius: 14px; display: flex; flex-direction: column; }
       .hb img { height: auto; aspect-ratio: 1; padding: 6%; }
       .hb span { position: static; display: block; padding: 0 9px 10px; font-size: 14px; }
