@@ -105,7 +105,7 @@
     .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(20px, 4vw, 56px); align-items: center; padding: clamp(40px, 6vw, 76px) 0; }
     .hero-grid > * { min-width: 0; }
     .hero-grid > :first-child { position: relative; z-index: 1; }
-    .hero h1 { font-weight: 800; font-size: clamp(46px, 7.6vw, 104px); line-height: .9; letter-spacing: -.035em; }
+    .hero h1 { font-weight: 800; font-size: clamp(46px, 7.6vw, 104px); line-height: .92; letter-spacing: -.028em; }
     .hero-sub { max-width: 31em; margin-top: 20px; font-size: clamp(17px, 1.6vw, 19.5px); line-height: 1.45; font-weight: 500; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
     .hero-nota { display: flex; align-items: center; gap: 9px; width: fit-content; margin-bottom: 18px; padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--tinta); color: #fff; font-weight: 600; font-size: 15px; line-height: 1.3; }
@@ -115,12 +115,12 @@
     .huella path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .75; }
     .huella path:nth-child(3n) { stroke: var(--tinta); opacity: .9; }
     .hb { position: absolute; background: #fff; border-radius: 22px; overflow: hidden; text-decoration: none; transition: transform .35s var(--ease); }
-    .hb img { width: 100%; height: 100%; object-fit: contain; padding: 5% 5% 21%; }
+    .hb img { width: 100%; height: 100%; object-fit: contain; padding: 5% 5% 24%; }
     .hb span { position: absolute; left: 14px; right: 14px; bottom: 11px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-size: 15px; line-height: 1.25; font-weight: 700; }
     .hb span b { font-weight: 500; font-variant-numeric: tabular-nums; }
-    .hb-1 { width: 55%; height: 60%; left: 1%; top: 6%; }
+    .hb-1 { width: 54%; height: 60%; left: 0; top: 9%; }
     .hb-2 { width: 41%; height: 45%; right: 0; top: 0; }
-    .hb-3 { width: 47%; height: 47%; right: 3%; bottom: 2%; }
+    .hb-3 { width: 41%; height: 46%; right: 2%; bottom: 2%; }
     @media (hover: hover) { .hb:hover { transform: translateY(-4px); } }
     @media (prefers-reduced-motion: no-preference) {
       .huella path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trazo 1.6s var(--ease) forwards; animation-delay: var(--d); }
@@ -247,6 +247,7 @@
     .opt small { display: block; color: rgba(255, 255, 255, .75); font-size: 14.5px; margin-top: 2px; }
     .q-back { margin-top: 16px; background: none; border: 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
     .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .results .badges { display: none; }
     .results .card { background: #fff; color: var(--tinta); border-radius: 18px; padding: 10px 10px 14px; }
     .results-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .results-foot .btn-borde { border-color: rgba(255, 255, 255, .5); }
