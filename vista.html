@@ -1,8 +1,12 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>vista</title>
-<style>body{margin:0;background:#777;display:flex;gap:24px;padding:10px;font-family:sans-serif}iframe{border:0;background:#fff;flex:none}</style>
-<body>
+<body style="margin:0;background:#777"><p style="margin:0;font:11px sans-serif;height:14px">vista previa <span id="s"></span></p><div id="h"></div>
 <script>
-const u=new URLSearchParams(location.search);const a=(u.get("w")||"390").split(",");const y=(u.get("y")||"").split("|");
-setTimeout(()=>a.forEach((w,i)=>{const f=document.createElement("iframe");f.width=w;f.setAttribute("aria-hidden","true");f.height=u.get("h")||844;f.src="index.html"+(u.get("p")||"");f.onload=()=>{const d=f.contentDocument,W=f.contentWindow;d.documentElement.style.scrollBehavior="auto";const js=(u.get("js")||"").split("~")[i];if(js)W.eval(js);if(y[0])setTimeout(()=>{const v=y[i]||y[0];const e=isNaN(v)?d.querySelector(v):null;W.scrollTo(0,e?e.getBoundingClientRect().top+W.scrollY-60:+v)},400);
-setTimeout(()=>{const de=d.documentElement;document.title="ancho "+w+" desborde "+(de.scrollWidth-de.clientWidth)+" | "+document.title},900)};document.body.append(f)}),2500);
+const u=new URLSearchParams(location.search),g=(k,d)=>u.get(k)||d||"";
+const R=document.getElementById("h").attachShadow({mode:"closed"});
+R.innerHTML='<style>div{display:flex;gap:20px;padding:0 6px}iframe{border:0;background:#fff;flex:none}</style><div></div>';
+const y=g("y").split("|"),c=g("c").split("~");
+g("w","390").split(",").forEach((w,i)=>{const f=document.createElement("iframe");f.width=w;f.height=g("h",850);f.src=g("f","index.html")+g("p");f.onload=()=>{const d=f.contentDocument,W=f.contentWindow;W.addEventListener("error",e=>s.textContent+=" ERROR:"+e.message);d.addEventListener("securitypolicyviolation",e=>s.textContent+=" CSP:"+e.violatedDirective+" "+e.blockedURI);d.documentElement.style.scrollBehavior="auto";const st=d.createElement("style");st.textContent="::-webkit-scrollbar{display:none}";d.head.append(st);
+let t=300;(c[i]||"").split(";").filter(Boolean).forEach(x=>{setTimeout(()=>{const[q,v]=x.split("::");const e=d.querySelector(q);if(!e){s.textContent+=" NO:"+q;return}if(v!=null){e.value=v;e.dispatchEvent(new W.Event("change",{bubbles:true}));e.dispatchEvent(new W.Event("input",{bubbles:true}))}else e.click()},t);t+=200});
+setTimeout(()=>{const v=y[i];if(v){const e=isNaN(v)?d.querySelector(v):null;W.scrollTo(0,e?e.getBoundingClientRect().top+W.scrollY-60:+v)}},t+200);
+setTimeout(()=>{const e=d.documentElement;s.textContent+=` [${w}: desborde ${e.scrollWidth-e.clientWidth}, fotos rotas ${[...d.images].filter(m=>m.complete&&!m.naturalWidth).length}, letra ${d.fonts.check('16px "Bricolage Grotesque"')}]`},t+700)};R.querySelector("div").append(f)});
 </script>
