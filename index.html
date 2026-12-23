@@ -352,14 +352,14 @@
     .similar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .mini { all: unset; cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
     .mini:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 12px; }
-    .mini img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 7%; background: var(--suave); border-radius: 12px; mix-blend-mode: multiply; }
+    .mini img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 7%; border: 1px solid var(--linea); border-radius: 12px; }
     .mini span { padding-top: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
     .mini small { padding-top: 2px; font-size: 14.5px; color: var(--grafito); font-variant-numeric: tabular-nums; }
     .share { margin-top: 24px; background: none; border: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; }
     .f-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 
     .item { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linea); }
-    .item img { width: 72px; height: 72px; object-fit: contain; background: var(--suave); border-radius: 12px; padding: 5px; mix-blend-mode: multiply; }
+    .item img { width: 72px; height: 72px; object-fit: contain; border: 1px solid var(--linea); border-radius: 12px; padding: 4px; }
     .item b { display: block; font-size: 16.5px; line-height: 1.2; overflow-wrap: anywhere; }
     .item small { display: block; color: var(--grafito); font-size: 14.5px; line-height: 1.35; margin-top: 2px; }
     .qty { display: inline-flex; align-items: center; border: 1.5px solid var(--linea-fuerte); border-radius: 12px; }
