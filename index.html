@@ -114,9 +114,9 @@
     .huella { position: absolute; inset: -11% -13%; width: 126%; height: 122%; overflow: visible; }
     .huella path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .75; }
     .huella path:nth-child(3n) { stroke: var(--tinta); opacity: .9; }
-    .hb { position: absolute; background: #fff; border-radius: 22px; overflow: hidden; text-decoration: none; transition: transform .35s var(--ease); }
-    .hb img { width: 100%; height: 100%; object-fit: contain; padding: 5% 5% 24%; }
-    .hb span { position: absolute; left: 14px; right: 14px; bottom: 11px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-size: 15px; line-height: 1.25; font-weight: 700; }
+    .hb { position: absolute; display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; text-decoration: none; transition: transform .35s var(--ease); }
+    .hb img { width: 100%; height: auto; flex: 1; min-height: 0; object-fit: contain; padding: 6% 5% 3%; }
+    .hb span { padding: 0 14px 11px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-size: 15px; line-height: 1.25; font-weight: 700; }
     .hb span b { font-weight: 500; font-variant-numeric: tabular-nums; }
     .hb-1 { width: 54%; height: 60%; left: 0; top: 9%; }
     .hb-2 { width: 41%; height: 45%; right: 0; top: 0; }
@@ -390,6 +390,8 @@
     .mbar span.go { background: var(--brasa); color: var(--tinta); border-radius: 12px; padding: 13px 18px; font-weight: 700; }
     .wa-float { position: fixed; z-index: 45; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; min-height: 52px; background: var(--tinta); color: #fff; text-decoration: none; font-weight: 600; font-size: 15.5px; padding: 0 18px 0 14px; border-radius: 999px; border: 2px solid #fff; transition: bottom .25s var(--ease); }
     .wa-float svg { width: 25px; height: 25px; }
+    @media (min-width: 761px) { .tools .chips { flex-wrap: wrap; } }
+    @media (max-width: 1480px) { .wa-float span { display: none; } .wa-float { width: 54px; height: 54px; padding: 0; justify-content: center; } }
     .toast { position: fixed; z-index: 90; left: 50%; top: 74px; translate: -50% -12px; width: max-content; max-width: calc(100% - 32px); background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 15.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s var(--ease); }
     .toast.on { opacity: 1; translate: -50% 0; }
 
@@ -408,9 +410,9 @@
       .hero-nota { margin-bottom: 14px; }
       .hero-art { aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .huella { inset: auto; left: -12%; top: -12%; width: 124%; height: 190%; }
-      .hb { position: relative; width: auto; height: auto; inset: auto; border-radius: 14px; display: flex; flex-direction: column; }
-      .hb img { height: auto; aspect-ratio: 1; padding: 6%; }
-      .hb span { position: static; display: block; padding: 0 9px 10px; font-size: 14px; }
+      .hb { position: relative; width: auto; height: auto; inset: auto; border-radius: 14px; }
+      .hb img { flex: none; aspect-ratio: 1; padding: 6%; }
+      .hb span { display: block; padding: 0 9px 10px; font-size: 14px; }
       .hb span b { display: block; }
       .datos ul { padding: 16px 0; gap: 14px 12px; }
       .datos li { align-items: flex-start; font-size: 14.5px; gap: 9px; }
@@ -438,8 +440,6 @@
       .sheet { top: auto; bottom: 0; height: 92dvh; width: 100%; border-radius: 22px 22px 0 0; transform: translateY(104%); overflow: hidden; }
       .f-img { aspect-ratio: 1.6; }
       .mbar.on { display: flex; }
-      .wa-float span { display: none; }
-      .wa-float { width: 54px; height: 54px; padding: 0; justify-content: center; }
       body.con-pedido .wa-float { bottom: calc(88px + env(safe-area-inset-bottom)); }
       body.con-pedido .footer { padding-bottom: 110px; }
     }
@@ -1679,7 +1679,7 @@
     const grupos = [
       ["origen", [["Árabe", "Árabes"], ["Diseñador", "Diseñador"], ["Nicho", "Nicho"]]],
       ["para", [["Él", "Para él"], ["Ella", "Para ella"], ["Unisex", "Unisex"]]],
-      ["precio", RANGOS.map(([l], k) => [String(k), l])],
+      ["precio", RANGOS.map(([l], k) => [String(k), l.replace(/\.000/g, " mil").replace(/^(\$\d+) mil a/, "$1 a")])],
       ["familia", Object.keys(FAMILIAS).map((f) => [f, f])]
     ];
     $("#chips").innerHTML = grupos.map(([g, ops], k) => (k ? '<span class="chip-sep" aria-hidden="true"></span>' : "") + ops.map(([v, l]) =>
