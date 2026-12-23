@@ -3,7 +3,9 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const raiz = process.argv[2] || ".";
 const html = fs.readFileSync(path.join(raiz, "index.html"), "utf8");
 let errores = [];
-const bloques = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const todos = [...html.matchAll(/<script((?![^>]*\bsrc=)[^>]*)>([\s\S]*?)<\/script>/g)];
+const bloques = todos.filter(m => !/json/.test(m[1])).map(m => m[2]);
+todos.filter(m => /json/.test(m[1])).forEach(m => { try { JSON.parse(m[2]); } catch (e) { errores.push("Los datos para Google tienen un error: " + e.message); } });
 bloques.forEach((js, i) => {
   try { new vm.Script(js, { filename: `bloque-${i + 1}.js` }); }
   catch (e) {
@@ -15,5 +17,8 @@ bloques.forEach((js, i) => {
 const nombres = [...html.matchAll(/nombre:\s*"([^"]+)"/g)].map(m => m[1]);
 const repetidos = nombres.filter((n, i) => nombres.indexOf(n) !== i);
 if (repetidos.length) errores.push("Perfumes repetidos: " + [...new Set(repetidos)].join(", "));
+const slug = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const sinFoto = nombres.filter(n => !fs.existsSync(path.join(raiz, "fotos", slug(n) + ".webp")));
+if (sinFoto.length) errores.push("Perfumes sin foto en la carpeta fotos: " + sinFoto.join(", "));
 if (errores.length) { console.log("La web tiene problemas:\n- " + errores.join("\n- ")); process.exit(1); }
 console.log(`Todo bien: ${bloques.length} bloques de código sin errores y ${nombres.length} perfumes.`);
