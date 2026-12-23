@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EFEEEA">
+  <meta name="color-scheme" content="only light">
+  <meta name="supported-color-schemes" content="light">
+  <meta name="description" content="Perfumes árabes, de diseñador y nicho, sellados de fábrica. Encontrá tu perfume por estilo, armá tu pedido y lo coordinamos por WhatsApp. Envío gratis en CABA y GBA.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLAME Fragancias | El arte de dejar huella">
+  <meta property="og:description" content="Perfumes árabes, de diseñador y nicho, sellados de fábrica. Decinos qué perfume te gusta y te mostramos los que se le parecen. Envío gratis en CABA y GBA.">
+  <meta property="og:url" content="https://flame-fragancias.github.io/">
+  <meta property="og:image" content="https://flame-fragancias.github.io/og-flame.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://flame-fragancias.github.io/">
+  <title>FLAME Fragancias | El arte de dejar huella</title>
+  <meta property="og:site_name" content="FLAME Fragancias">
+  <meta property="og:locale" content="es_AR">
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg">
+  <link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; src: url("fuentes/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+    :root {
+      color-scheme: only light;
+      --humo: #EFEEEA;
+      --papel: #FFFFFF;
+      --tinta: #1B1A22;
+      --grafito: #66656E;
+      --azul: #2F3BFF;
+      --azul-hondo: #1E27C9;
+      --brasa: #FF7A2F;
+      --linea: rgba(27, 26, 34, .12);
+      --linea-fuerte: rgba(27, 26, 34, .22);
+      --f-dulce: #E9A86B;
+      --f-fresco: #6FC3D6;
+      --f-amaderado: #9A7757;
+      --f-especiado: #D9553A;
+      --f-floral: #E59BC0;
+      --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --gutter: clamp(16px, 4vw, 48px);
+      --max: 1240px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --r-card: 18px;
+      --foto: radial-gradient(120% 90% at 50% 38%, #FFFFFF 0%, #FFFFFF 38%, #F1F0EC 100%);
+      --r-btn: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { margin: 0; background: var(--humo); color: var(--tinta); font-family: var(--font); font-size: 16px; line-height: 1.5; font-variation-settings: "opsz" 14; -webkit-font-smoothing: antialiased; }
+    body.is-locked { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 6px; }
+    .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Aviso superior */
+    .topbar { background: var(--tinta); color: #fff; font-size: 13.5px; text-align: center; padding: 8px var(--gutter); }
+    .topbar strong { font-weight: 600; }
+
+    /* Header */
+    .header { position: sticky; top: 0; z-index: 40; background: rgba(239, 238, 234, .92); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--linea); }
+    .header-in { display: flex; align-items: center; gap: 20px; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 21px; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 80; }
+    .logo svg { width: 18px; height: 24px; }
+    .nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+    .nav a { text-decoration: none; color: var(--grafito); }
+    .nav a:hover { color: var(--tinta); }
+    .bag-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--linea-fuerte); background: var(--papel); border-radius: 999px; padding: 8px 14px 8px 12px; font-size: 15px; font-weight: 600; }
+    .bag-btn svg { width: 19px; height: 19px; }
+    .bag-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--azul); color: #fff; font-size: 12.5px; display: inline-grid; place-items: center; }
+    .bag-count[data-n="0"] { background: var(--linea-fuerte); color: var(--tinta); }
+    .bag-btn.bump .bag-count { animation: bump .45s var(--ease); }
+    @keyframes bump { 40% { transform: scale(1.35); } }
+
+    /* Hero */
+    .hero { padding: clamp(36px, 7vw, 84px) 0 clamp(32px, 5vw, 56px); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+    .hero h1 { margin: 0; font-weight: 800; font-size: clamp(50px, 8.4vw, 116px); line-height: .9; letter-spacing: -.025em; font-variation-settings: "opsz" 96, "wdth" 92; }
+    .hero-sub { max-width: 34em; margin: 22px 0 0; font-size: clamp(17px, 1.6vw, 19px); color: var(--grafito); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: var(--r-btn); border: 1px solid transparent; font-weight: 600; font-size: 16px; text-decoration: none; transition: background .2s, transform .2s var(--ease); }
+    .btn:active { transform: scale(.98); }
+    .btn-azul { background: var(--azul); color: #fff; }
+    .btn-azul:hover { background: var(--azul-hondo); }
+    .btn-borde { border-color: var(--linea-fuerte); background: transparent; }
+    .btn-borde:hover { background: var(--papel); }
+    .btn-tinta { background: var(--tinta); color: #fff; }
+    .btn svg { width: 18px; height: 18px; }
+
+    .hero-grid > * { min-width: 0; }
+    .hero { overflow-x: clip; }
+    .hero-art { position: relative; aspect-ratio: 1 / 1.02; }
+    .huella { position: absolute; left: -6%; top: -8%; width: 112%; height: 116%; overflow: visible; }
+    .huella path { fill: none; stroke-width: 3.4; stroke-linecap: round; opacity: .85; }
+    @media (prefers-reduced-motion: no-preference) {
+      .huella path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trazo 1.8s var(--ease) forwards; animation-delay: var(--d); }
+      @keyframes trazo { to { stroke-dashoffset: 0; } }
+    }
+    .hero-bottles { position: absolute; inset: 7%; }
+    .hb { position: absolute; background: var(--foto); border-radius: 26px; overflow: hidden; box-shadow: 0 1px 0 var(--linea), 0 24px 48px -28px rgba(27, 26, 34, .35); text-decoration: none; }
+    .hb img { width: 100%; height: 100%; object-fit: contain; padding: 4%; }
+    .hb span { position: absolute; left: 12px; bottom: 10px; font-size: 13px; font-weight: 600; background: var(--humo); padding: 3px 9px; border-radius: 999px; }
+    .hb-1 { width: 58%; height: 64%; left: 0; top: 4%; }
+    .hb-2 { width: 46%; height: 50%; right: 0; top: 0; }
+    .hb-3 { width: 46%; height: 46%; right: 4%; bottom: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hb { animation: rise .9s var(--ease) both; }
+      .hb-2 { animation-delay: .12s; }
+      .hb-3 { animation-delay: .24s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+    }
+
+    /* Familias */
+    .espectro-sec { padding-top: clamp(28px, 4vw, 44px); }
+    .mini-h { margin: 0 0 12px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+    .espectro { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .espectro::-webkit-scrollbar { display: none; }
+    .seg { flex: var(--n) 0 120px; min-height: 92px; border: 0; border-radius: 16px; background: var(--c); color: var(--tinta); text-align: left; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .25s var(--ease), filter .25s; }
+    .seg:hover { transform: translateY(-3px); filter: saturate(1.15); }
+    .seg b { font-size: 20px; font-weight: 700; letter-spacing: -.02em; font-variation-settings: "opsz" 48; }
+    .seg small { font-size: 13.5px; opacity: .8; }
+
+    /* Historias de clientes */
+    .stories-wrap { padding-top: 16px; }
+    .stories { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+    .stories::-webkit-scrollbar { display: none; }
+    .st { flex: none; width: 74px; background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; color: var(--grafito); }
+    .st span.ring { width: 70px; height: 70px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, var(--azul), var(--brasa), var(--f-floral), var(--azul)); }
+    .st img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--humo); }
+    .st em { font-style: normal; max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sv { position: fixed; inset: 0; z-index: 95; background: #0c0b10; display: none; align-items: center; justify-content: center; }
+    .sv.on { display: flex; }
+    .sv-in { position: relative; height: min(100dvh, 860px); aspect-ratio: 9 / 16; max-width: 100%; }
+    .sv-in img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+    .sv-bars { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 4px; }
+    .sv-bars span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+    .sv-bars i { display: block; height: 100%; width: 0; background: #fff; }
+    .sv-bars .done i { width: 100%; }
+    .sv-bars .now i { animation: barra 5s linear forwards; }
+    @keyframes barra { to { width: 100%; } }
+    .sv-cap { position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #fff; font-weight: 600; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+    .sv-cap a { background: #fff; color: var(--tinta); text-shadow: none; padding: 8px 12px; border-radius: 10px; text-decoration: none; font-size: 14px; }
+    .sv-x { position: absolute; right: 12px; top: 22px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .35); color: #fff; font-size: 22px; }
+    .sv-prev, .sv-next { position: absolute; top: 60px; bottom: 70px; width: 40%; background: none; border: 0; }
+    .sv-prev { left: 0; } .sv-next { right: 0; }
+
+    /* Buscador de parecidos */
+    .finder { margin-top: 26px; max-width: 520px; position: relative; }
+    .finder label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .finder input { width: 100%; height: 56px; border-radius: 16px; border: 1.5px solid var(--tinta); background: var(--papel); padding: 0 18px; font-size: 17px; }
+    .finder ul { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: var(--papel); border-radius: 16px; border: 1px solid var(--linea-fuerte); box-shadow: 0 24px 48px -24px rgba(27, 26, 34, .35); max-height: 340px; overflow-y: auto; }
+    .finder li button { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; background: none; border: 0; border-radius: 10px; padding: 8px; }
+    .finder li button:hover, .finder li button:focus-visible { background: var(--humo); }
+    .finder li img { width: 44px; height: 44px; object-fit: contain; background: var(--foto); border-radius: 10px; mix-blend-mode: multiply; }
+    .finder li b { display: block; font-size: 15.5px; } .finder li small { color: var(--grafito); font-size: 13.5px; }
+    .finder li.nada { padding: 10px; color: var(--grafito); }
+    .finder li .nota { color: var(--azul); font-weight: 600; padding: 12px 10px; }
+    .fo-t { margin: 18px 0 10px; font-weight: 600; }
+    .fo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .fo-grid .mini:first-child { outline: 2px solid var(--tinta); outline-offset: -2px; }
+    .facts { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14.5px; color: var(--grafito); }
+    .facts li { display: flex; align-items: center; gap: 7px; }
+    .facts li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--azul); }
+    .bf-chip { margin: 0 0 16px; padding: 9px 14px; border-radius: 12px; background: var(--tinta); color: #FFB27A; font-weight: 600; font-size: 15px; width: fit-content; }
+    body.bf .bf-chip { display: block; }
+
+    .mas-wrap { grid-column: 1 / -1; display: flex; justify-content: center; padding: 10px 0; }
+    .wa-float { position: fixed; z-index: 45; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; background: #1FAF54; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 16px 12px 12px; border-radius: 999px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .45); transition: bottom .25s var(--ease); }
+    .wa-float svg { width: 24px; height: 24px; }
+    body.con-pedido .wa-float { bottom: calc(86px + env(safe-area-inset-bottom)); }
+
+    /* Barra de accesos */
+    .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; max-width: 600px; }
+    .quick a { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linea-fuerte); background: var(--papel); text-decoration: none; font-weight: 600; font-size: 15px; transition: background .2s, border-color .2s; }
+    .quick a:hover { border-color: var(--tinta); }
+    .quick a.q-main { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .quick a.q-main:hover { background: var(--azul-hondo); }
+
+    /* Deslizá y descubrí */
+    .explora { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px max(var(--gutter), calc((100vw - var(--max)) / 2)) 10px; scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); }
+    .explora::-webkit-scrollbar { display: none; }
+    .xc { flex: none; width: clamp(270px, 78vw, 340px); scroll-snap-align: start; border-radius: 26px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 45%, #fff) 0%, #fff 62%); border: 1px solid var(--linea); display: flex; flex-direction: column; overflow: hidden; }
+    .xc .xo { all: unset; cursor: pointer; display: block; padding: 18px 18px 0; }
+    .xc .xo:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
+    .xc .x-fam { font-size: 13.5px; font-weight: 600; }
+    .xc img { width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; margin: 4px 0 6px; }
+    .xc .x-name { font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -.015em; font-variation-settings: "opsz" 96, "wdth" 92; }
+    .xc .x-brand { color: var(--grafito); font-size: 14px; margin-top: 4px; }
+    .xc dl { margin: 12px 0 0; display: grid; gap: 4px; font-size: 13.5px; }
+    .xc dl div { display: grid; grid-template-columns: 5em 1fr; gap: 8px; }
+    .xc dt { color: var(--grafito); } .xc dd { margin: 0; }
+    .xc .card-foot { margin-top: auto; padding: 14px 18px 18px; }
+    .exp-nav { display: flex; gap: 8px; }
+    .exp-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linea-fuerte); background: var(--papel); display: grid; place-items: center; }
+    .exp-nav svg { width: 18px; height: 18px; }
+
+    /* Secciones */    /* Secciones */
+    .sec { padding: clamp(48px, 8vw, 96px) 0 0; }
+    .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .sec-head h2 { margin: 0; font-weight: 800; font-size: clamp(34px, 5.4vw, 64px); line-height: .95; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 92; }
+    .sec-head p { margin: 8px 0 0; color: var(--grafito); max-width: 36em; }
+    .sec-head .count { color: var(--grafito); font-size: 15px; white-space: nowrap; }
+
+    /* Más pedidos */
+    .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+    .rail::-webkit-scrollbar { display: none; }
+    .rail .card { scroll-snap-align: start; }
+
+    /* Clientes */
+    .clientes { grid-auto-columns: minmax(170px, 230px); }
+    .cli { scroll-snap-align: start; margin: 0; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r-card); overflow: hidden; }
+    .cli img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+    .cli figcaption { padding: 10px 14px 12px; font-size: 14.5px; font-weight: 600; }
+    .link-ig { color: var(--azul); font-weight: 600; white-space: nowrap; text-underline-offset: 3px; }
+
+    /* Black Friday (se activa solo del 27 al 30/11) */
+    .bf-only { display: none; }
+    .nav-only { display: none; }
+    body.navidad .nav-only { display: block; }
+    body.navidad .nav-chip { display: block; }
+    #reg-chips { margin: 0 0 18px; }
+    .reg-empty { padding: 0 var(--gutter); color: var(--grafito); }
+    body.bf .bf-only { display: block; }
+    body.bf .topbar { background: linear-gradient(90deg, #1B1A22, #2A1A12 50%, #1B1A22); }
+    body.bf .topbar strong { color: #FFB27A; }
+    .badge.badge-bf { background: var(--tinta); color: #FFB27A; }
+    .badge.badge-ship { background: #E3F4EA; color: #155C33; }
+    .price-wrap { display: flex; flex-direction: column; line-height: 1.15; }
+    .antes { font-size: 13px; color: var(--grafito); }
+    .price-note { font-size: 12.5px; color: var(--grafito); margin-top: 3px; }
+    .f-bf { margin-top: 6px; font-size: 14.5px; color: var(--grafito); }
+    .mayo-hint { margin: 12px 0 0; font-size: 14px; color: var(--azul); font-weight: 600; }
+    .resumen { margin-top: 18px; display: grid; gap: 6px; font-size: 15px; }
+    .resumen div { display: flex; justify-content: space-between; gap: 12px; }
+    .resumen .ok { color: #155C33; font-weight: 600; }
+
+    /* Catálogo: barra */
+    .tools { position: sticky; top: 64px; z-index: 30; background: var(--humo); padding: 12px 0 10px; border-bottom: 1px solid var(--linea); margin-bottom: 18px; }
+    .tools-row { display: flex; gap: 10px; align-items: center; }
+    .search { position: relative; flex: 1; }
+    .search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--grafito); }
+    .search input { width: 100%; height: 46px; border: 1px solid var(--linea-fuerte); background: var(--papel); border-radius: var(--r-btn); padding: 0 14px 0 42px; font-size: 16px; }
+    .search input::placeholder { color: #8d8c94; }
+    .sort { height: 46px; border: 1px solid var(--linea-fuerte); background: var(--papel); border-radius: var(--r-btn); padding: 0 12px; font-size: 15px; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip-sep { flex: none; width: 1px; background: var(--linea-fuerte); margin: 6px 4px; }
+    .chip { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--linea-fuerte); background: transparent; font-size: 14.5px; white-space: nowrap; }
+    .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+    .chip[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+    .chip-clear { color: var(--azul); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Tarjetas */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card { container-type: inline-size; position: relative; display: flex; flex-direction: column; background: var(--papel); border-radius: var(--r-card); border: 1px solid var(--linea); overflow: hidden; }
+    .card-open { all: unset; cursor: pointer; display: flex; flex-direction: column; flex: 1; }
+    .card-open:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; border-radius: var(--r-card); }
+    .card-img { position: relative; aspect-ratio: 1; background: var(--foto); }
+    .card-img::after, .f-img::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 4.5%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 26, 34, .18), transparent); }
+    .card-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; padding: 3%; transform-origin: 50% 92%; transition: transform .5s var(--ease); }
+    .card:hover .card-img img { transform: scale(1.04); }
+    .badges { position: absolute; z-index: 2; left: 10px; top: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
+    .badge { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--humo); }
+    .badge-hot { background: var(--brasa); color: #1B1A22; }
+    .badge-new { background: var(--azul); color: #fff; }
+    .badge-out { background: var(--tinta); color: #fff; }
+    .card-img img, .hb img, .f-img img, .mini img, .item img { mix-blend-mode: multiply; }
+    .card.is-out .card-img img { filter: grayscale(1); opacity: .5; }
+    .card-body { padding: 12px 14px 0; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+    .card-fam { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--grafito); }
+    .card-fam i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+    .card-brand { font-size: 13.5px; color: var(--grafito); margin-top: 6px; }
+    .card-name { font-size: 17px; font-weight: 650; line-height: 1.2; letter-spacing: -.01em; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 14px; }
+    .price { font-weight: 700; font-size: 18px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .price-out { color: var(--grafito); font-weight: 500; font-size: 15px; }
+    .add { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--azul); color: #fff; font-weight: 600; font-size: 14.5px; transition: background .2s; }
+    .add:hover { background: var(--azul-hondo); }
+    .add.is-done { background: var(--tinta); }
+    .add-out { background: transparent; color: var(--tinta); border: 1px solid var(--linea-fuerte); text-decoration: none; }
+    .add svg { width: 16px; height: 16px; }
+    @container (max-width: 250px) { .card-foot { flex-direction: column; align-items: stretch; } .add { justify-content: center; } }
+    .empty { grid-column: 1 / -1; padding: 40px 20px; text-align: center; background: var(--papel); border-radius: var(--r-card); border: 1px dashed var(--linea-fuerte); }
+    .empty p { margin: 0 0 14px; color: var(--grafito); }
+
+    /* Test */
+    .test { margin-top: clamp(56px, 9vw, 110px); background: var(--tinta); color: #fff; padding: clamp(40px, 7vw, 88px) 0; }
+    .test-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 6vw, 80px); }
+    .test h2 { margin: 0; font-weight: 800; font-size: clamp(38px, 6vw, 76px); line-height: .92; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 92; }
+    .test-lead { color: rgba(255, 255, 255, .68); margin: 16px 0 0; max-width: 28em; }
+    .progress { display: flex; gap: 6px; margin-bottom: 22px; }
+    .progress span { flex: 1; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .16); transition: background .3s; }
+    .progress span.on { background: var(--azul); }
+    .q-step { font-size: 14px; color: rgba(255, 255, 255, .6); }
+    .q-title { font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -.02em; margin: 4px 0 18px; font-variation-settings: "opsz" 48; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .opt { text-align: left; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); color: #fff; border-radius: 14px; padding: 16px; transition: background .2s, border-color .2s; }
+    .opt:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
+    .opt b { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
+    .opt b i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+    .opt small { display: block; color: rgba(255, 255, 255, .6); font-size: 14px; margin-top: 3px; }
+    .q-back { margin-top: 16px; background: none; border: 0; color: rgba(255, 255, 255, .7); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .results .card { color: var(--tinta); border: 0; }
+    .why { font-size: 13.5px; color: var(--grafito); margin-top: 6px; }
+    .results-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
+    .results-foot .btn-borde { color: #fff; border-color: rgba(255, 255, 255, .3); }
+    .results-foot .btn-borde:hover { background: rgba(255, 255, 255, .08); }
+
+    /* Cómo comprar */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: paso; }
+    .step { background: var(--papel); border-radius: var(--r-card); border: 1px solid var(--linea); padding: 22px; }
+    .step::before { counter-increment: paso; content: counter(paso); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 700; margin-bottom: 14px; }
+    .step h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.015em; }
+    .step p { margin: 0; color: var(--grafito); }
+
+    /* Envíos + mayorista */
+    .two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; }
+    .panel { background: var(--papel); border-radius: var(--r-card); border: 1px solid var(--linea); padding: clamp(20px, 3vw, 30px); }
+    .panel h3 { margin: 0 0 14px; font-size: 24px; letter-spacing: -.02em; }
+    .rows { margin: 0; }
+    .rows div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--linea); }
+    .rows dt { font-weight: 600; }
+    .rows dd { margin: 0; color: var(--grafito); }
+    .panel-azul { background: var(--azul); color: #fff; border: 0; }
+    .panel-azul p { margin: 0 0 12px; color: rgba(255, 255, 255, .86); }
+    .tiers { list-style: none; margin: 0 0 18px; padding: 0; }
+    .tiers li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .22); }
+    .tiers b { font-weight: 700; }
+    .panel-azul .btn { background: #fff; color: var(--azul); }
+
+    /* FAQ */
+    .faq { max-width: 820px; }
+    .faq details { border-top: 1px solid var(--linea-fuerte); }
+    .faq details:last-child { border-bottom: 1px solid var(--linea-fuerte); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 18px; font-weight: 600; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--azul); transition: transform .25s var(--ease); }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 0 0 18px; color: var(--grafito); max-width: 60ch; }
+
+    /* Footer */
+    .footer { margin-top: clamp(56px, 9vw, 110px); background: var(--tinta); color: #fff; padding: 48px 0 calc(32px + env(safe-area-inset-bottom)); }
+    .footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
+    .footer-big { font-weight: 800; font-size: clamp(40px, 7vw, 88px); line-height: .9; letter-spacing: -.025em; font-variation-settings: "opsz" 96, "wdth" 92; margin: 0; }
+    .footer-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-links a { border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; padding: 10px 16px; text-decoration: none; }
+    .footer small { display: block; margin-top: 28px; color: rgba(255, 255, 255, .5); font-size: 13px; }
+
+    /* Hojas: ficha y pedido */
+    .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(27, 26, 34, .45); opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .scrim.on { opacity: 1; pointer-events: auto; }
+    .sheet { position: fixed; z-index: 70; top: 0; right: 0; height: 100%; width: min(520px, 100%); background: var(--humo); transform: translateX(104%); transition: transform .38s var(--ease); display: flex; flex-direction: column; box-shadow: -20px 0 60px -30px rgba(0, 0, 0, .4); }
+    .sheet.on { transform: none; }
+    .sheet[hidden] { display: none; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--linea); }
+    .sheet-head h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+    .x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linea-fuerte); background: var(--papel); display: grid; place-items: center; }
+    .x svg { width: 18px; height: 18px; }
+    .sheet-body { overflow-y: auto; flex: 1; padding: 0 18px 24px; overscroll-behavior: contain; }
+    .sheet-foot { padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linea); background: var(--humo); }
+
+    .f-img { margin: 0 -18px; background: var(--foto); aspect-ratio: 1.15; position: relative; }
+    .f-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; padding: 3%; }
+    .f-top { padding-top: 18px; }
+    .f-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .f-name { margin: 10px 0 0; font-size: clamp(30px, 6vw, 40px); font-weight: 800; line-height: .98; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 92; }
+    .f-brand { color: var(--grafito); margin-top: 4px; }
+    .f-price { font-size: 26px; font-weight: 700; margin-top: 12px; font-variant-numeric: tabular-nums; }
+    .f-aviso { margin-top: 8px; font-size: 14.5px; background: #FFF1E6; border-radius: 10px; padding: 8px 12px; }
+    .f-h { font-size: 15px; font-weight: 700; margin: 26px 0 10px; }
+    .pyr { display: grid; gap: 6px; }
+    .pyr div { display: grid; grid-template-columns: 4.6em 1fr; gap: 12px; align-items: center; background: var(--papel); border-radius: 12px; padding: 11px 14px; margin-inline: var(--m); }
+    .pyr dt { font-weight: 600; font-size: 14px; color: var(--grafito); }
+    .pyr dd { margin: 0; font-size: 15.5px; }
+    .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .meter { background: var(--papel); border-radius: 12px; padding: 12px 14px; }
+    .meter span { font-size: 13.5px; color: var(--grafito); }
+    .meter b { display: block; font-size: 17px; margin-top: 2px; }
+    .bar { height: 5px; background: var(--humo); border-radius: 5px; margin-top: 8px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--azul); border-radius: 5px; }
+    .similar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mini { all: unset; cursor: pointer; background: var(--papel); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .mini:focus-visible { outline: 3px solid var(--azul); }
+    .mini img { aspect-ratio: 1; object-fit: contain; padding: 4%; background: var(--foto); }
+    .mini span { padding: 8px 10px 0; font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+    .mini small { padding: 2px 10px 10px; font-size: 13px; color: var(--grafito); }
+    .f-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .f-actions .btn { width: 100%; }
+    .share { margin-top: 10px; background: none; border: 0; color: var(--azul); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; font-size: 14.5px; }
+
+    .item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+    .item img { width: 64px; height: 64px; object-fit: contain; background: var(--foto); border-radius: 12px; padding: 2px; }
+    .item b { display: block; font-size: 15.5px; line-height: 1.2; }
+    .item small { color: var(--grafito); font-size: 13.5px; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--linea-fuerte); border-radius: 10px; background: var(--papel); }
+    .qty button { width: 34px; height: 34px; border: 0; background: none; font-size: 18px; }
+    .qty span { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+    .zona { margin-top: 18px; }
+    .zona label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+    .zona select { width: 100%; height: 46px; border-radius: var(--r-btn); border: 1px solid var(--linea-fuerte); background: var(--papel); padding: 0 12px; }
+    .zona p { font-size: 14px; color: var(--grafito); margin: 8px 0 0; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-size: 16px; }
+    .total b { font-size: 24px; font-variant-numeric: tabular-nums; }
+    .foot-actions { display: grid; gap: 8px; }
+    .clear { background: none; border: 0; color: var(--grafito); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; justify-self: center; font-size: 14.5px; }
+    .bag-empty { padding: 48px 0; text-align: center; color: var(--grafito); }
+
+    /* Barra móvil de pedido */
+    .mbar { position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: none; align-items: center; justify-content: space-between; gap: 12px; background: var(--tinta); color: #fff; border-radius: 16px; padding: 10px 10px 10px 16px; box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .5); border: 0; text-align: left; }
+    .mbar.on { display: flex; }
+    .mbar small { display: block; color: rgba(255, 255, 255, .65); font-size: 13px; }
+    .mbar b { font-size: 16px; }
+    .mbar span.go { background: var(--azul); border-radius: 11px; padding: 10px 14px; font-weight: 600; font-size: 15px; }
+
+    .toast { position: fixed; z-index: 80; left: 50%; top: 76px; translate: -50% -12px; max-width: calc(100% - 32px); background: var(--tinta); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s var(--ease); }
+    .toast.on { opacity: 1; translate: -50% 0; }
+
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .test-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .bag-btn { margin-left: auto; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art { order: -1; aspect-ratio: 2.1; max-width: 420px; margin: 0 auto 10px; width: 100%; }
+      .hero { padding-top: 18px; }
+      body.bf .bf-chip { display: none; }
+      .quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); max-width: none; }
+      .quick::-webkit-scrollbar { display: none; }
+      .quick a { flex: none; }
+      .facts { display: none; }
+      .wa-float span { display: none; }
+      .wa-float { padding: 14px; }
+      .card-img .badges { left: 7px; top: 7px; gap: 4px; }
+      .card-img .badge { font-size: 11px; padding: 2px 7px; }
+      .bl { display: none; }
+      .f-img { aspect-ratio: 1.6; }
+      .sec-head { flex-wrap: wrap; align-items: flex-start; }
+      .xc img { aspect-ratio: 1.25; }
+      .facts { flex-direction: row; gap: 6px 14px; }
+      .hero-bottles { inset: 4% 2%; }
+      .fo-grid { grid-template-columns: repeat(2, 1fr); }
+      .exp-nav { display: none; }
+      .hb-1 { width: 46%; height: 92%; top: 4%; }
+      .hb-2 { width: 34%; height: 60%; right: 18%; top: 0; }
+      .hb-3 { width: 30%; height: 54%; right: 0; bottom: 0; }
+      .hb-2 { right: 21%; }
+      .hb span { display: none; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .card-body { padding: 10px 11px 0; }
+      .card-name { font-size: 15.5px; }
+      .card-foot { padding: 10px 11px 12px; flex-direction: column; align-items: stretch; }
+      .price { font-size: 17px; }
+      .add { justify-content: center; }
+      .rail { grid-auto-columns: 62%; }
+      .rail.clientes { grid-auto-columns: 46%; }
+      .steps, .two, .results { grid-template-columns: 1fr; }
+      .opts { grid-template-columns: 1fr; }
+      .results .card { flex-direction: row; }
+      .results .card .card-open { flex-direction: row; }
+      .results .card-img { width: 104px; flex: none; }
+      .results .card-foot { padding: 12px; justify-content: center; }
+      .rows div { grid-template-columns: 1fr; gap: 2px; }
+      .sheet { top: auto; bottom: 0; height: 92dvh; width: 100%; border-radius: 22px 22px 0 0; transform: translateY(104%); overflow: hidden; }
+      .sheet.on { transform: none; }
+      .tools { top: 64px; }
+      .sort { width: 46px; padding: 0; color: transparent; background: var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1A22' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center / 20px no-repeat; appearance: none; -webkit-appearance: none; }
+      .sort option { color: var(--tinta); }
+      .pyr div { margin-inline: calc(var(--m) / 2); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+      .sello{padding:18px 0 6px}
+    .sello-in{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--linea-fuerte);border-radius:14px;padding:16px 18px;background:#fff;max-width:760px}
+    .sello-ic{width:40px;height:40px;flex:none}
+    .sello h2{margin:0 0 4px;font-size:1.05rem;line-height:1.25}
+    .sello p{margin:0;font-size:.92rem;line-height:1.5;max-width:68ch}
+    .sello a{color:inherit;text-decoration:underline}
+</style>
+  <!-- Metricool: visitas a la web -->
+  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"d4c0d21e87fb36fc316f8dac40026d93"})});</script>
+  <!-- Clics en botones de WhatsApp: se registran en Metricool (páginas "?clic=...") y en el Pixel de Meta si está instalado -->
+  <script>
+    document.addEventListener("click", function (evento) {
+      var enlace = evento.target.closest && evento.target.closest('a[href*="wa.me"]');
+      if (!enlace) return;
+      var etiqueta = (enlace.getAttribute("data-clic") || enlace.getAttribute("aria-label") || enlace.textContent || "whatsapp").trim();
+      try { if (window.fbq) window.fbq("track", "Contact", { content_name: etiqueta }); } catch (e) {}
+      try {
+        if (window.beTracker) {
+          var actual = location.href;
+          history.replaceState(null, "", location.pathname + "?clic=" + encodeURIComponent(etiqueta.replace(/\s+/g, "-").toLowerCase()));
+          window.beTracker.t({ hash: "d4c0d21e87fb36fc316f8dac40026d93" });
+          history.replaceState(null, "", actual);
+        }
+      } catch (e) {}
+    }, true);
+  </script>
+</head>
+<body>
+  <div class="topbar" id="topbar"><strong>Envío gratis en CABA y GBA.</strong> Al resto del país, a calcular según destino.</div>
+
+  <header class="header">
+    <div class="wrap header-in">
+      <a class="logo" href="#top" aria-label="FLAME Fragancias, inicio">
+        <svg viewBox="0 0 18 24" aria-hidden="true"><path d="M9 1c2.2 4 6.8 6.6 6.8 12.2A6.8 6.8 0 0 1 2.2 13.2c0-3.3 1.9-5 2.8-7.2.8 2 2 2.9 2.9 2.9C7.3 6.4 7.8 3.6 9 1Z" fill="#2F3BFF"/><path d="M9 12.5c1 1.7 2.6 2.6 2.6 4.7a2.6 2.6 0 0 1-5.2 0c0-1.3.7-1.9 1.1-2.8.3.8.8 1.1 1.1 1.1-.2-1-.1-2 .4-3Z" fill="#fff"/></svg>
+        FLAME
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#test">Encontrá tu perfume</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <button class="bag-btn" id="bag-btn" type="button" aria-label="Ver tu pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        Pedido <span class="bag-count" id="bag-count" data-n="0">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap stories-wrap"><nav class="stories" id="stories" aria-label="Historias de clientes"></nav></div>
+
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="bf-only bf-chip">Precios de Black Friday hasta el lunes 7/12: 5% OFF en CABA y GBA y envío gratis desde $120.000</p>
+            <h1>El arte de<br>dejar huella</h1>
+            <p class="hero-sub">Perfumes árabes, de diseñador y nicho, sellados de fábrica. Elegí por estilo, armá tu pedido y lo coordinamos por WhatsApp.</p>
+            <nav class="quick" aria-label="Accesos rápidos">
+              <a class="q-main" href="#catalogo">Ver catálogo</a>
+              <a href="#test">Encontrá tu perfume</a>
+              <a href="#como-comprar">Cómo comprar</a>
+              <a href="#envios">Envíos y pagos</a>
+              <a href="#mayorista">Mayorista</a>
+              <a href="#preguntas">Preguntas</a>
+              <a data-clic="hero-whatsapp" href="https://wa.me/541165955116?text=Hola!%20Vi%20la%20web%20y%20tengo%20una%20consulta" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </nav>
+            <ul class="facts"><li>Envío gratis en CABA y GBA</li><li>Sellados de fábrica</li><li>Te asesoramos por WhatsApp</li></ul>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg class="huella" id="huella" viewBox="-170 -200 340 400"></svg>
+            <div class="hero-bottles" id="hero-bottles"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sello" aria-labelledby="sello-title">
+      <div class="wrap sello-in">
+        <svg class="sello-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="14" width="28" height="28" rx="3"/><path d="M18 14v-4h12v4M17 26l5 5 9-10"/></svg>
+        <div>
+          <h2 id="sello-title">Llega cerrado, como sale de fábrica</h2>
+          <p>Cada perfume viene sellado en su caja, con el código de lote impreso. Con ese código podés consultar cuándo se fabricó en <a href="https://www.checkfresh.com/" target="_blank" rel="noopener">CheckFresh</a> (en las marcas que figuran ahí). Nada de decants ni frascos abiertos: lo abrís vos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="espectro-sec" aria-labelledby="esp-title">
+      <div class="wrap">
+        <h2 class="mini-h" id="esp-title">Elegí por estilo</h2>
+        <div class="espectro" id="familias"></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="exp-title">Deslizá y descubrí</h2>
+            <p>Los más pedidos y lo nuevo, de a uno.</p>
+          </div>
+          <div class="exp-nav">
+            <button type="button" data-exp="-1" aria-label="Ver anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" data-exp="1" aria-label="Ver siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="explora" id="explora"></div>
+    </section>
+
+    <section class="sec nav-only" id="regalos" aria-labelledby="reg-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="reg-title">Regalos por presupuesto</h2>
+            <p id="reg-sub">Elegí cuánto querés gastar y te mostramos los mejores para regalar.</p>
+          </div>
+        </div>
+        <div class="chips" id="reg-chips" role="toolbar" aria-label="Presupuesto"></div>
+      </div>
+      <div class="explora" id="reg-list"></div>
+    </section>
+
+    <section class="sec" id="catalogo" aria-labelledby="cat-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="cat-title">Catálogo</h2>
+            <p>Buscá por nombre, marca o nota (probá con “vainilla” o “café”).</p>
+          </div>
+          <span class="count" id="count" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="wrap">
+          <div class="tools-row">
+            <label class="search">
+              <span class="sr-only">Buscar perfume, marca o nota</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="q" type="search" placeholder="Perfume, marca o nota" autocomplete="off" enterkeyhint="search">
+            </label>
+            <label class="sr-only" for="sort">Ordenar</label>
+            <select class="sort" id="sort" aria-label="Ordenar">
+              <option value="dest">Destacados</option>
+              <option value="asc">Menor precio</option>
+              <option value="desc">Mayor precio</option>
+              <option value="az">A a Z</option>
+            </select>
+          </div>
+          <div class="chips" id="chips" role="toolbar" aria-label="Filtros"></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="test" id="test" aria-labelledby="test-title">
+      <div class="wrap test-grid">
+        <div>
+          <h2 id="test-title">Encontrá tu perfume en 4 preguntas</h2>
+          <p class="test-lead">Te mostramos tres opciones de nuestro catálogo según para quién es, el estilo, el momento y tu presupuesto. Si dudás entre dos, escribinos y te ayudamos a elegir.</p>
+        </div>
+        <div id="quiz" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="como-comprar" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="how-title">Cómo comprar</h2></div>
+        <div class="steps">
+          <div class="step"><h3>Armá tu pedido</h3><p>Tocá “Agregar” en los perfumes que quieras. Podés combinar marcas y estilos.</p></div>
+          <div class="step"><h3>Envialo por WhatsApp</h3><p>Te llega a nuestro chat con la lista lista. Confirmamos stock y te pasamos el total con envío.</p></div>
+          <div class="step"><h3>Pagá y recibilo</h3><p>Transferencia o Mercado Pago. En CABA llega en menos de 2 días; al interior, con seguimiento.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="envios" aria-labelledby="ship-title">
+      <div class="wrap two">
+        <div class="panel">
+          <h3 id="ship-title">Envíos y pagos</h3>
+          <dl class="rows" id="rows-envio">
+            <div><dt>CABA y GBA</dt><dd>Envío gratis</dd></div>
+            <div><dt>Resto del país</dt><dd>A calcular (desde $15.000)</dd></div>
+            <div><dt>Patagonia</dt><dd>A calcular según destino</dd></div>
+            <div><dt>Formas de pago</dt><dd>Transferencia bancaria y Mercado Pago</dd></div>
+            <div><dt>Tiempo de entrega</dt><dd>CABA: menos de 2 días (pedidos antes de las 13 h llegan el mismo día). Fuera de Buenos Aires: 7 a 14 días hábiles.</dd></div>
+          </dl>
+        </div>
+        <div class="panel panel-azul" id="mayorista">
+          <h3>Ventas mayoristas</h3>
+          <p>Desde 6 unidades. Combiná fragancias y marcas.</p>
+          <ul class="tiers">
+            <li><span>Árabes desde 6 unidades</span><b>5%</b></li>
+            <li><span>Árabes desde 12 unidades</span><b>10%</b></li>
+            <li><span>Árabes desde 24 unidades (seleccionados)</span><b>15%</b></li>
+            <li><span>Diseñador y nicho desde 6 unidades</span><b>5%</b></li>
+          </ul>
+          <p class="bf-only">Los descuentos mayoristas no se suman al Black Friday.</p>
+          <a class="btn" data-clic="mayorista" href="https://wa.me/541165955116?text=Hola,%20quiero%20consultar%20por%20ventas%20mayoristas" target="_blank" rel="noopener noreferrer">Consultar por mayor</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="faq-title">Preguntas frecuentes</h2></div>
+        <div class="faq">
+          <details><summary>¿Vienen en caja cerrada?</summary><p>Sí, vienen en su caja cerrada de fábrica. La única excepción es el Baccarat Rouge 540 tester, que viene sin caja (es el mismo perfume) y lo aclaramos en su ficha.</p></details>
+          <details><summary>¿Cuánto tarda en llegar?</summary><p>En CABA, menos de 2 días; si pedís antes de las 13 h, te llega el mismo día. Fuera de Buenos Aires, entre 7 y 14 días hábiles.</p></details>
+          <details><summary>¿Cómo pago?</summary><p>Por transferencia bancaria o Mercado Pago. Te pasamos los datos por WhatsApp cuando confirmamos tu pedido.</p></details>
+          <details><summary>¿Hacen envíos al interior?</summary><p>Sí, a todo el país. En CABA y GBA es gratis. Al resto del país el envío se calcula según el destino (desde $15.000).</p></details>
+          <details><summary>¿Qué diferencia hay entre árabes, diseñador y nicho?</summary><p>Los árabes son de casas de Medio Oriente como Lattafa, Armaf o Afnan: duran mucho y tienen precios accesibles. Los de diseñador son de marcas de moda como Dior, Armani o Paco Rabanne. Los nicho son de casas especializadas en perfumería, como Creed o Xerjoff, con producción más chica y materias primas más caras.</p></details>
+          <details><summary>¿Qué pasa si el perfume no está en stock?</summary><p>Te avisamos por WhatsApp cuando confirmamos el pedido, antes de que pagues, y te recomendamos opciones parecidas. En cada ficha te mostramos los parecidos que tenemos.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-in">
+        <div><p class="footer-big">El arte de<br>dejar huella</p><p style="margin:10px 0 0;color:rgba(255,255,255,.6)">FLAME Fragancias</p></div>
+        <nav class="footer-links" aria-label="Redes y contacto">
+          <a href="https://www.instagram.com/flame.fragancias" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/@flame.fragancias" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a data-clic="footer" href="https://wa.me/541165955116" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </nav>
+      </div>
+      <small>© 2026 FLAME Fragancias. Precios en pesos argentinos para pago por transferencia o Mercado Pago. Las imágenes son de referencia.</small>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="sheet" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-name" hidden>
+    <div class="sheet-head"><h2>Ficha del perfume</h2><button class="x" type="button" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body" id="ficha-body"></div>
+    <div class="sheet-foot" id="ficha-foot"></div>
+  </aside>
+  <aside class="sheet" id="pedido" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden>
+    <div class="sheet-head"><h2 id="p-title">Tu pedido</h2><button class="x" type="button" data-close aria-label="Cerrar pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body" id="pedido-body"></div>
+    <div class="sheet-foot" id="pedido-foot"></div>
+  </aside>
+  <button class="mbar" id="mbar" type="button"><span><small id="mbar-n"></small><b id="mbar-t"></b></span><span class="go">Ver pedido</span></button>
+  <a class="wa-float" id="wa-float" data-clic="whatsapp-flotante" href="https://wa.me/541165955116?text=Hola!%20Vi%20la%20web%20y%20quiero%20que%20me%20ayuden%20a%20elegir" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span>¿Te ayudo a elegir?</span></a>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Historias de clientes">
+    <div class="sv-in">
+      <div class="sv-bars" id="sv-bars"></div>
+      <img id="sv-img" alt="">
+      <button class="sv-prev" type="button" data-sv="-1" aria-label="Historia anterior"></button>
+      <button class="sv-next" type="button" data-sv="1" aria-label="Historia siguiente"></button>
+      <button class="sv-x" type="button" data-sv="x" aria-label="Cerrar historias">×</button>
+      <div class="sv-cap"><span id="sv-cap"></span><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4OTIwNDE4MTQ4NjU5" target="_blank" rel="noopener noreferrer">Ver en Instagram</a></div>
+    </div>
+  </div>
+
+  <script>
+    const notasPorFragancia = {
+      "Light Blue Pour Homme": { Salida: "Pomelo, bergamota, enebro", Corazón: "Pimienta, romero, palo de rosa", Fondo: "Almizcle, incienso, musgo de roble" },
+      "The One EDP": { Salida: "Pomelo, cilantro, albahaca", Corazón: "Jengibre, cardamomo, azahar", Fondo: "Tabaco, ámbar, cedro" },
+      "Stronger With You EDT": { Salida: "Cardamomo, pimienta rosa, menta", Corazón: "Salvia, melón", Fondo: "Castaña, vainilla, cedro" },
+      "Spicebomb EDT (90 ml)": { Salida: "Bergamota, pomelo, pimienta rosa", Corazón: "Canela, azafrán, pimentón", Fondo: "Tabaco, cuero, vetiver" },
+      "Phantom EDT": { Salida: "Limón, lavanda", Corazón: "Manzana, pachulí", Fondo: "Vainilla, vetiver" },
+      "Armani Code EDT (125 ml)": { Salida: "Bergamota, limón", Corazón: "Anís estrellado, olivo, azahar", Fondo: "Haba tonka, cuero, tabaco" },
+      "La Bomba EDP (80 ml)": { Salida: "Pitahaya", Corazón: "Peonía, frangipani", Fondo: "Vainilla" },
+      "Light Blue Mujer EDT": { Salida: "Limón siciliano, manzana, cedro", Corazón: "Bambú, jazmín, rosa blanca", Fondo: "Cedro, ámbar, almizcle" },
+      "Angel EDP": { Salida: "Bergamota, algodón de azúcar, melón", Corazón: "Miel, frutos rojos, jazmín", Fondo: "Pachulí, chocolate, caramelo, vainilla" },
+      "Ange ou Démon EDP": { Salida: "Mandarina, azafrán", Corazón: "Lirio, ylang-ylang, orquídea", Fondo: "Vainilla, haba tonka, maderas" },
+      "Dior Addict EDP": { Salida: "Hoja de mora, mandarina", Corazón: "Azahar, jazmín, rosa", Fondo: "Vainilla de Bourbon, sándalo, haba tonka" },
+      "Dior Sauvage EDP": { Salida: "Bergamota, pimienta", Corazón: "Lavanda, anís estrellado", Fondo: "Vainilla, ambroxan, notas amaderadas" },
+      "Dior Pour Homme Intense": { Salida: "Lavanda", Corazón: "Iris, ambreta", Fondo: "Cedro de Virginia, vetiver, notas amaderadas" },
+      "Dior Sauvage Elixir (150 ml)": { Salida: "Canela, nuez moscada, cardamomo", Corazón: "Lavanda, regaliz", Fondo: "Sándalo, ámbar, pachuli" },
+      "Le Male Elixir (125 ml)": { Salida: "Lavanda, menta", Corazón: "Vainilla, benjuí", Fondo: "Miel, haba tonka, tabaco" },
+      "Le Male Le Parfum (125 ml)": { Salida: "Cardamomo", Corazón: "Lavanda, iris", Fondo: "Vainilla, notas orientales, maderas" },
+      "Le Beau Le Parfum (125 ml)": { Salida: "Piña, iris, jengibre", Corazón: "Coco, notas amaderadas", Fondo: "Haba tonka, sándalo, ámbar" },
+      "Le Beau Paradise Garden (125 ml)": { Salida: "Agua de coco, jengibre, menta", Corazón: "Higo verde, notas acuáticas", Fondo: "Sándalo, haba tonka, vainilla" },
+      "1 Million (Clásico)": { Salida: "Mandarina sanguina, menta, pomelo", Corazón: "Canela, rosa", Fondo: "Ámbar, cuero, maderas" },
+      "1 Million Elixir Parfum Intense": { Salida: "Manzana, davana, abrótano", Corazón: "Rosa de Damasco, osmanto", Fondo: "Vainilla absoluta, haba tonka, pachuli" },
+      "Invictus Victory": { Salida: "Limón, pimienta rosa, incienso", Corazón: "Lavanda, incienso", Fondo: "Vainilla, haba tonka, ámbar" },
+      "Invictus Parfum": { Salida: "Notas marinas, lavanda, pimienta rosa", Corazón: "Jabón negro, hojas de violeta", Fondo: "Ámbar, madera de guayaco, sándalo" },
+      "Y Eau de Parfum (YSL Y)": { Salida: "Manzana, jengibre, bergamota", Corazón: "Salvia, bayas de enebro", Fondo: "Amberwood, haba tonka, cedro" },
+      "Versace Eros EDP": { Salida: "Menta, limón, manzana", Corazón: "Geranio, salvia, ambroxan", Fondo: "Vainilla, cedro, pachuli" },
+      "Versace Eros EDT": { Salida: "Menta, limón, manzana verde", Corazón: "Haba tonka, geranio", Fondo: "Vainilla, cedro, musgo de roble" },
+      "Versace Dylan Blue (200 ml)": { Salida: "Bergamota, pomelo, hojas de higuera", Corazón: "Ambrox, pimienta negra, pachuli", Fondo: "Almizcle, incienso, haba tonka" },
+      "Acqua Di Gio EDP": { Salida: "Notas marinas, bergamota, mandarina verde", Corazón: "Salvia, geranio", Fondo: "Pachuli, vetiver, notas minerales" },
+      "Acqua Di Gio Profondo EDP (125 ml)": { Salida: "Notas marinas, aquozone, bergamota", Corazón: "Romero, lavanda", Fondo: "Almizcle, pachulí, ámbar" },
+      "Stronger With You Intensely": { Salida: "Pimienta rosa, enebro, violeta", Corazón: "Toffee, canela", Fondo: "Vainilla, haba tonka, gamuza" },
+      "Stronger With You Powerfully": { Salida: "Mandarina, pimienta rosa, lavanda", Corazón: "Canela, salvia", Fondo: "Vainilla, castaña, ámbar" },
+      "Uomo Born In Roma": { Salida: "Notas minerales, hojas de violeta, sal", Corazón: "Jengibre, salvia", Fondo: "Vetiver, maderas, notas minerales" },
+      "Uomo Born In Roma Intense": { Salida: "Vainilla, lavanda, vetiver", Corazón: "Lavanda, vetiver", Fondo: "Vainilla, ámbar, maderas" },
+      "Bad Boy Le Parfum": { Salida: "Cannabis, pomelo, pimienta negra", Corazón: "Pimienta negra, geranio", Fondo: "Vetiver, cuero, maderas" },
+      "Bad Boy Cobalt Absolue": { Salida: "Pimienta rosa, lavanda, ciruela", Corazón: "Geranio, trufa negra", Fondo: "Vetiver, cedro, roble" },
+      "212 VIP Black Elixir": { Salida: "Absenta, lavanda, anís", Corazón: "Vainilla, notas aromáticas", Fondo: "Almizcle, maderas, ámbar" },
+      "Most Wanted Parfum": { Salida: "Jengibre, especias, notas cítricas", Corazón: "Notas amaderadas, especias", Fondo: "Vainilla bourbon, ámbar" },
+      "Wanted EDT": { Salida: "Limón, jengibre, lavanda", Corazón: "Cardamomo, enebro", Fondo: "Haba tonka, vetiver, ámbar" },
+      "Toy Boy 2": { Salida: "Versión exacta no identificada con seguridad", Corazón: "No disponible", Fondo: "No disponible" },
+      "Khamrah": { Salida: "Canela, nuez moscada, bergamota", Corazón: "Dátiles, praliné", Fondo: "Vainilla, haba tonka, benjuí" },
+      "Khamrah Qahwa": { Salida: "Canela, cardamomo, jengibre", Corazón: "Praliné, frutas confitadas", Fondo: "Café, vainilla, haba tonka" },
+      "Asad (Clásico)": { Salida: "Pimienta negra, piña, tabaco", Corazón: "Café, pachulí, iris", Fondo: "Vainilla, ámbar, maderas secas" },
+      "Asad Bourbon": { Salida: "Pimienta rosa, lavanda, ciruela mirabel", Corazón: "Cacao, davana", Fondo: "Vainilla bourbon, ámbar, vetiver" },
+      "Asad Elixir": { Salida: "Pirámide exacta no confirmada con suficiente certeza", Corazón: "No disponible", Fondo: "No disponible" },
+      "Art of Universe": { Salida: "Bergamota, limón, notas frutales", Corazón: "Notas aromáticas, especias", Fondo: "Ámbar, almizcle, maderas" },
+      "Club de Nuit Intense Man (EDP)": { Salida: "Limón, piña, bergamota", Corazón: "Abedul, jazmín", Fondo: "Almizcle, pachulí, vainilla" },
+      "Sky Mandarin": { Salida: "Mandarina, cítricos, notas frutales", Corazón: "Notas aromáticas, especias", Fondo: "Almizcle, ámbar, maderas" },
+      "Sky Mandarin Elixir": { Salida: "Pirámide exacta no confirmada con suficiente certeza", Corazón: "No disponible", Fondo: "No disponible" },
+      "Odyssey Mega": { Salida: "Menta, naranja, limón", Corazón: "Jengibre, salvia", Fondo: "Ambroxan, haba tonka, cedro" },
+      "9 PM": { Salida: "Manzana, canela, lavanda", Corazón: "Flor de azahar, lirio de los valles", Fondo: "Vainilla, haba tonka, ámbar" },
+      "9 PM Elixir": { Salida: "Cardamomo, nuez moscada, elemí", Corazón: "Pimienta de Jamaica, cuero", Fondo: "Vainilla, pachulí, ládano" },
+      "9 PM Rebel": { Salida: "Piña, manzana Granny Smith, mandarina", Corazón: "Musgo de roble, cedro", Fondo: "Madera seca, ámbar gris, caramelo" },
+      "9 PM Night Out": { Salida: "Bergamota, manzana, notas especiadas", Corazón: "Notas aromáticas, maderas", Fondo: "Ámbar, almizcle, vainilla" },
+      "Yara Moi": { Salida: "Jazmín, durazno", Corazón: "Ámbar, caramelo", Fondo: "Pachulí, sándalo" },
+      "Salvo EDP": { Salida: "Bergamota, pimienta", Corazón: "Lavanda, pimienta de Sichuan, geranio", Fondo: "Ambroxan, cedro, labdano" },
+      "Hawas Kobra": { Salida: "Jengibre, bergamota, mandarina", Corazón: "Canela, té verde, neroli", Fondo: "Almizcle, maderas, ámbar" },
+      "Khamrah Waha": { Salida: "Bergamota, enebro, yuzu, jengibre", Corazón: "Pepino, sal marina, salvia, iris", Fondo: "Vainilla, ámbar, haba tonka, almizcle" },
+      "9 AM Dive (150 ml)": { Salida: "Limón, menta, grosella negra, pimienta rosa", Corazón: "Manzana, incienso, cedro", Fondo: "Jengibre, sándalo, pachulí, jazmín" },
+      "Qaed Al Fursan": { Salida: "Piña, bergamota, grosella negra, manzana verde", Corazón: "Abedul, jazmín, pachulí, rosa", Fondo: "Ámbar gris, vainilla, musgo de roble, almizcle" },
+      "Hayaati": { Salida: "Manzana, bergamota", Corazón: "Canela, maderas", Fondo: "Almizcle, vainilla" },
+      "Philos Pura": { Salida: "Naranja, bergamota, limón", Corazón: "Frutas jugosas", Fondo: "Almizcle blanco, vainilla, ámbar" },
+      "Club de Nuit Sillage": { Salida: "Bergamota, mandarina", Corazón: "Té verde, grosella negra", Fondo: "Almizcle, sándalo" },
+      "Hawas Pink": { Salida: "Nuez moscada, canela, neroli", Corazón: "Malvavisco, azahar, tuberosa", Fondo: "Haba tonka, vainilla, algodón de azúcar" },
+      "Hawas Diva": { Salida: "Frutos rojos, lichi, ruibarbo", Corazón: "Rosa, cedro, incienso", Fondo: "Vainilla, ámbar gris, almizcle blanco" },
+      "Phantom Intense EDP": { Salida: "Lavanda, limón, cardamomo", Corazón: "Salvia, azahar, ron", Fondo: "Vainilla, cedro" },
+      "Azzaro Pour Homme EDT (200 ml)": { Salida: "Lavanda, anís, limón, albahaca", Corazón: "Cardamomo, enebro, geranio", Fondo: "Musgo de roble, vetiver, cuero" },
+      "Wanted by Night": { Salida: "Canela, mandarina", Corazón: "Comino, cedro, incienso", Fondo: "Tabaco, cedro, ciprés" },
+      "Most Wanted EDP Intense": { Salida: "Cardamomo", Corazón: "Toffee", Fondo: "Maderas ambaradas" },
+      "Wanted Forever Elixir": { Salida: "Frambuesa, lavanda", Corazón: "Cardamomo", Fondo: "Cuero" },
+      "Wanted Forever Absolu": { Salida: "Ámbar, maderas", Corazón: "Incienso ahumado", Fondo: "Vainilla, whisky" },
+      "Hawas for Him": { Salida: "Manzana, bergamota, limón, canela", Corazón: "Ciruela, flor de azahar, notas acuáticas", Fondo: "Ámbar gris, almizcle, pachulí, maderas" },
+      "Hawas Ice": { Salida: "Manzana, limón, bergamota", Corazón: "Ciruela, flor de azahar", Fondo: "Almizcle, ámbar gris, maderas" },
+      "Hawas Malibu": { Salida: "Piña, cítricos, notas tropicales", Corazón: "Notas acuáticas, aromáticas", Fondo: "Almizcle, ámbar, maderas" },
+      "Hawas Elixir": { Salida: "Bergamota, menta, manzana", Corazón: "Notas acuáticas, especias", Fondo: "Ámbar, almizcle, maderas" },
+      "Hawas Black": { Salida: "Bergamota, limón, especias", Corazón: "Notas aromáticas, maderas", Fondo: "Ámbar, almizcle, pachuli" },
+      "Hawas Tropical": { Salida: "Cítricos, frutas tropicales, notas acuáticas", Corazón: "Notas aromáticas, florales", Fondo: "Almizcle, ámbar, maderas" },
+      "Amber Oud Gold Edition": { Salida: "Bergamota, notas verdes, cítricos", Corazón: "Melón, piña", Fondo: "Almizcle, vainilla, notas amaderadas" },
+      "Bharara King": { Salida: "Naranja, limón, bergamota", Corazón: "Notas afrutadas, especias", Fondo: "Vainilla, almizcle blanco, ámbar" },
+      "Rey de Reyes": { Salida: "Cítricos, frutas, bergamota", Corazón: "Notas afrutadas, florales", Fondo: "Ámbar, almizcle, maderas" },
+      "Veneno Negro": { Salida: "Bergamota, especias, notas frutales", Corazón: "Notas aromáticas, florales", Fondo: "Ámbar, vainilla, maderas" },
+      "Liquid Brun": { Salida: "Canela, flor de azahar, cardamomo", Corazón: "Vainilla bourbon, elemi", Fondo: "Praliné, ambroxan, almizcle" },
+      "Baccarat Rouge 540": { Salida: "Azafrán, jazmín, notas cítricas", Corazón: "Ámbar gris, notas amaderadas", Fondo: "Resina de abeto, cedro, almizcle" },
+      "Aventus Absolu": { Salida: "Piña, pomelo, bergamota", Corazón: "Pachulí, pimienta rosa", Fondo: "Musgo de roble, ámbar gris, maderas" },
+      "Aventus": { Salida: "Limón, pimienta rosa, manzana", Corazón: "Piña, pachulí", Fondo: "Abedul, almizcle, musgo de roble" },
+      "Soleil Blanc EDP": { Salida: "Pistacho, bergamota, cardamomo", Corazón: "Ylang-ylang, jazmín", Fondo: "Ámbar, haba tonka, benjuí" },
+      "Rose Prick EDP": { Salida: "Pimienta de Sichuan, cúrcuma, cúrcuma roja", Corazón: "Rosa de mayo, rosa de Bulgaria", Fondo: "Pachuli, haba tonka, notas amaderadas" },
+      "Layton Exclusif": { Salida: "Almendra, mandarina, bergamota", Corazón: "Geranio, rosa, civeta", Fondo: "Madera de guayaco, oud, vainilla" },
+      "Erba Pura": { Salida: "Naranja siciliana, bergamota, limón", Corazón: "Frutas mediterráneas", Fondo: "Almizcle blanco, ámbar, vainilla" },
+      "Centaurus": { Salida: "Canela, tabaco, cardamomo, pimienta rosa", Corazón: "Pachulí, heliotropo, sándalo, geranio, jazmín", Fondo: "Ambroxan, vainilla de Madagascar, benjuí, haba tonka, bálsamo de Tolú" },
+      "Delphinus": { Salida: "Almendra, incienso, pimienta rosa, pimienta negra", Corazón: "Iris, heliotropo, orquídea", Fondo: "Vainilla bourbon, haba tonka, cuero, madera ambarada, pachulí" },
+      "Boss Bottled EDP": { Salida: "Manzana, pimienta negra, bergamota", Corazón: "Canela, cardamomo, castaña", Fondo: "Almizcle, vetiver" },
+      "Stronger With You Parfum": { Salida: "Pimienta rosa, mandarina", Corazón: "Lavanda, salvia, canela", Fondo: "Castaña, vainilla, cuero" },
+      "Alien EDP (90 ml)": { Salida: "Jazmín sambac", Corazón: "Madera de cashmeran", Fondo: "Ámbar blanco" },
+      "Naxos": { Salida: "Lavanda, bergamota, limón", Corazón: "Miel, canela, jazmín", Fondo: "Hojas de tabaco, vainilla, haba tonka" },
+      "Miss Dior EDP": { Salida: "Iris, peonía, lirio de los valles", Corazón: "Rosa, albaricoque", Fondo: "Vainilla, almizcle, maderas" },
+      "Good Girl EDP (Clásico 80 ml)": { Salida: "Almendra, café, bergamota", Corazón: "Nardo, jazmín sambac", Fondo: "Haba tonka, cacao, vainilla" },
+      "Good Girl Blush (80 ml)": { Salida: "Bergamota, mandarina amarga, almendra", Corazón: "Peonía, ylang-ylang", Fondo: "Vainilla, haba tonka, almizcle" },
+      "212 VIP Rosé (80 ml)": { Salida: "Champagne rosé, pimienta rosa, frutas", Corazón: "Flor de durazno, rosa", Fondo: "Almizcle blanco, notas amaderadas" },
+      "My Way (Sunny Vanilla EDP)": { Salida: "Bergamota, flor de azahar", Corazón: "Tuberosa, jazmín", Fondo: "Vainilla bourbon, almizcle blanco, cedro" },
+      "Acqua Di Gioia EDP": { Salida: "Limón primofiore, menta, cítricos", Corazón: "Jazmín de agua, peonía", Fondo: "Cedro, ládano, azúcar moreno" },
+      "La Belle EDP": { Salida: "Pera, bergamota, notas frutales", Corazón: "Vetiver, notas florales", Fondo: "Vainilla, ámbar, maderas" },
+      "Scandal Elixir": { Salida: "Mora, iris, notas frutales", Corazón: "Rosa, jazmín", Fondo: "Vainilla, pachulí, sándalo" },
+      "The Only One Intense": { Salida: "Mandarina, neroli, manzana verde", Corazón: "Jazmín, flor de azahar", Fondo: "Vainilla, cedro, cachemira" },
+      "Burberry Her EDP": { Salida: "Fresa, frambuesa, cereza negra", Corazón: "Violeta, jazmín", Fondo: "Almizcle, ámbar, madera" },
+      "Black Orchid EDP": { Salida: "Trufa, gardenia, grosella negra", Corazón: "Orquídea negra, especias, loto", Fondo: "Chocolate, pachuli, incienso" },
+      "Yara Candy": { Salida: "Mandarina verde, grosella negra, cítricos", Corazón: "Caramelo efervescente de fresa, gardenia", Fondo: "Sándalo, vainilla, almizcle" },
+      "Yara Pink": { Salida: "Orquídea, heliotropo, mandarina", Corazón: "Acorde gourmand, frutas tropicales", Fondo: "Vainilla, sándalo, almizcle" },
+      "Yara Elixir": { Salida: "Fresa, grosella negra, notas frutales", Corazón: "Caramelo, flores blancas", Fondo: "Vainilla, almizcle, ámbar" },
+      "Eclaire": { Salida: "Caramelo, leche, azúcar", Corazón: "Miel, flores blancas", Fondo: "Vainilla, praliné, almizcle" },
+      "Her Confession": { Salida: "Canela, notas especiadas, incienso", Corazón: "Jazmín, tuberosa", Fondo: "Vainilla, haba tonka, incienso" },
+      "Yum Yum": { Salida: "Frutos rojos, cítricos, notas dulces", Corazón: "Flores blancas, caramelo", Fondo: "Vainilla, almizcle, ámbar" },
+      "Club de Nuit Woman": { Salida: "Naranja, pomelo, bergamota", Corazón: "Rosa, jazmín, lichi", Fondo: "Pachuli, vainilla, almizcle" },
+      "Dior Sauvage EDT": { Salida: "Bergamota de Calabria, pimienta", Corazón: "Pimienta de Sichuan, lavanda, geranio", Fondo: "Ambroxan, cedro, ládano" },
+      "Invictus EDT": { Salida: "Pomelo, notas marinas, mandarina", Corazón: "Laurel, jazmín", Fondo: "Madera de guayaco, musgo de roble, pachuli, ámbar gris" },
+      "Le Male EDT (125 ml)": { Salida: "Lavanda, menta, cardamomo, bergamota", Corazón: "Canela, flor de azahar, comino", Fondo: "Vainilla, haba tonka, sándalo, ámbar" },
+      "Acqua Di Gio EDT": { Salida: "Lima, limón, bergamota, neroli", Corazón: "Notas marinas, jazmín, romero, durazno", Fondo: "Almizcle blanco, cedro, pachuli, musgo de roble" },
+      "Versace Eros Flame EDP": { Salida: "Mandarina, pimienta negra, limón", Corazón: "Romero, geranio, rosa", Fondo: "Haba tonka, vainilla, pachuli, cedro" },
+      "CK One (200 ml, unisex)": { Salida: "Bergamota, limón, piña, cardamomo", Corazón: "Jazmín, violeta, nuez moscada, rosa", Fondo: "Almizcle, cedro, sándalo, ámbar" },
+      "212 NYC Mujer": { Salida: "Flor de cactus, bergamota, mandarina", Corazón: "Gardenia, camelia, jazmín, rosa", Fondo: "Almizcle, sándalo, vetiver" },
+      "Chanel Chance EDT": { Salida: "Pimienta rosa, limón", Corazón: "Jazmín, jacinto", Fondo: "Pachuli, almizcle blanco, vainilla, iris" },
+      "J'adore EDP": { Salida: "Pera, melón, bergamota", Corazón: "Jazmín, rosa, magnolia, lirio de los valles", Fondo: "Almizcle, vainilla, cedro" },
+      "L'Interdit EDP (80 ml)": { Salida: "Pera, bergamota", Corazón: "Tuberosa, jazmín, flor de azahar", Fondo: "Pachuli, vetiver, ámbar" },
+      "Scandal EDP (80 ml)": { Salida: "Mandarina, naranja sanguina", Corazón: "Miel, gardenia, jazmín, flor de azahar", Fondo: "Cera de abejas, caramelo, pachuli" },
+      "Fame EDP (80 ml)": { Salida: "Mango, bergamota, limón", Corazón: "Jazmín, incienso", Fondo: "Vainilla, sándalo" },
+      "Yara Tous": { Salida: "Mango, coco, maracuyá", Corazón: "Jazmín, flor de azahar, heliotropo", Fondo: "Vainilla, almizcle, cachemira" },
+      "Oud for Glory (Bade'e Al Oud)": { Salida: "Azafrán, nuez moscada, lavanda", Corazón: "Oud, pachuli", Fondo: "Oud, almizcle, pachuli" },
+      "Jean Lowe Immortal": { Salida: "Pomelo, jengibre, bergamota", Corazón: "Notas acuáticas, salvia, romero, geranio", Fondo: "Ambroxan, láudano" },
+      "Vulcan Feu": { Salida: "Frutas tropicales, pimienta", Corazón: "Especias, notas florales", Fondo: "Ámbar, vainilla, maderas" },
+      "Supremacy Not Only Intense": { Salida: "Grosella negra, bergamota, manzana", Corazón: "Rosa, pachuli, abedul", Fondo: "Almizcle, ámbar gris, oud" },
+      "Club de Nuit Iconic": { Salida: "Pomelo, limón, menta, pimienta rosa", Corazón: "Jengibre, nuez moscada, jazmín", Fondo: "Incienso, cedro, sándalo, ámbar" },
+      "Club de Nuit Untold": { Salida: "Azafrán, jazmín", Corazón: "Madera ambarada, ámbar gris", Fondo: "Resina de abeto, cedro" },
+      "Asad Zanzibar": { Salida: "Coco, pimienta, cítricos", Corazón: "Especias, notas florales", Fondo: "Vainilla, ámbar, maderas" },
+      "Mayar": { Salida: "Lichi, frambuesa, frutas rojas", Corazón: "Rosa, jazmín, peonía", Fondo: "Almizcle, vainilla" },
+      "Bianco Latte": { Salida: "Caramelo", Corazón: "Cumarina, miel", Fondo: "Leche, vainilla, almizcle blanco" },
+      "Torino21": { Salida: "Limón, menta, albahaca", Corazón: "Lavanda, verbena, tomillo", Fondo: "Almizcle, notas verdes" },
+      "Oud for Greatness (90 ml)": { Salida: "Azafrán, nuez moscada, lavanda", Corazón: "Oud", Fondo: "Pachuli, almizcle" },
+      "Instant Crush (120 ml)": { Salida: "Azafrán, jengibre, bergamota", Corazón: "Ámbar, rosa, jazmín", Fondo: "Vainilla, almizcle, sándalo" },
+      "Red Tobacco (120 ml)": { Salida: "Canela, nuez moscada, azafrán, manzana verde", Corazón: "Tabaco, pachuli, jazmín", Fondo: "Vainilla, oud, ámbar, sándalo" },
+      "Ani": { Salida: "Bergamota, jengibre, pimienta rosa", Corazón: "Grosella negra, cardamomo", Fondo: "Vainilla, benjuí, sándalo, ámbar" },
+      "Intense Café": { Salida: "Notas florales, café", Corazón: "Rosa, café", Fondo: "Vainilla, ámbar, almizcle blanco" },
+      "Musamam Black Intense": { Salida: "Salvia, lavanda, nuez moscada, bergamota", Corazón: "Geranio, cedro, rosa", Fondo: "Cacao, haba tonka, arce, pachuli, ámbar" },
+      "Teriaq": { Salida: "Pimienta rosa, caramelo, almendra amarga, damasco", Corazón: "Flores blancas, rosa, ruibarbo, miel", Fondo: "Vainilla, almizcle, vetiver, ládano, cuero" },
+      "Eclaire Pistache": { Salida: "Pistacho, crema de pistacho", Corazón: "Crema batida, coco, cacao", Fondo: "Leche, vainilla, almizcle" },
+      "Khamrah Mira": { Salida: "Grosella roja, canela, mandarina", Corazón: "Jazmín sambac, azahar, rosa, castaña", Fondo: "Benjuí, haba tonka tostada, vainilla de Madagascar, cacao, almizcle" },
+      "Khamrah Dukhan": { Salida: "Pimiento rojo, especias, mandarina", Corazón: "Pachuli, incienso, ládano, azahar", Fondo: "Ámbar, tabaco, praliné, haba tonka, benjuí" },
+      "Vintage Radio": { Salida: "Lavanda, salvia, bergamota", Corazón: "Ciruela, palo santo, pimienta negra", Fondo: "Sándalo, maderas ambaradas" },
+      "Le Male Elixir Absolu (125 ml)": { Salida: "Ciruela", Corazón: "Lavanda", Fondo: "Haba tonka, ámbar, maderas" },
+      "Invictus Victory Elixir": { Salida: "Pimienta rosa, cardamomo", Corazón: "Incienso, lavanda", Fondo: "Haba tonka, vainilla, pachuli" },
+      "Alien Pulp EDP (90 ml)": { Salida: "Acorde de frambuesa", Corazón: "Jazmín", Fondo: "Almizcle, madera de cashmeran" },
+      "Power of You EDP (90 ml)": { Salida: "Maracuyá, naranja amarga, limón", Corazón: "Frangipani", Fondo: "Vainilla de Madagascar, benjuí, cisto" },
+      "Althair (75 ml)": { Salida: "Bergamota, mandarina, elemí", Corazón: "Azahar, canela, cardamomo", Fondo: "Vainilla Bourbon, guayaco, praliné" },
+      "Coco Vanille (120 ml)": { Salida: "Coco, durazno blanco", Corazón: "Ylang-ylang, tiaré, jazmín", Fondo: "Maderas, vainilla de Madagascar, almizcle blanco" },
+      "Erba Gold": { Salida: "Limón de Amalfi, bergamota, naranja, jengibre", Corazón: "Manzana verde, melón, pera, clavo, cardamomo, canela", Fondo: "Almizcle, ámbar, vainilla, maderas" }
+    };
+  notasPorFragancia["Baccarat Rouge 540 tester"] = notasPorFragancia["Baccarat Rouge 540"];
+   const imagenesPorFragancia = {
+  "Dior Sauvage EDP": "dior-sauvage-edp.jpg",
+  "Dior Pour Homme Intense": "dior-homme-intense.jpg",
+  "Dior Sauvage Elixir (150 ml)": "dior-sauvage-elixir.jpg",
+  "Le Male Elixir (125 ml)": "jean-paul-gaultier-le-male-elixir.jpg",
+  "Le Male Le Parfum (125 ml)": "jean-paul-gaultier-le-male-le-parfum.jpg",
+  "Le Beau Le Parfum (125 ml)": "le-beau-le-parfum.jpg",
+  "Le Beau Paradise Garden (125 ml)": "paradise-garden.jpg",
+  "1 Million (Clásico)": "one-million-clasico.jpg",
+  "1 Million Elixir Parfum Intense": "one-million-elixir-parfum-intense.jpg",
+  "Invictus Victory": "rabanne-invictus-victory.jpg",
+  "Invictus Parfum": "perfume-paco-rabanne-invictus-parfuml.jpg",
+  "Y Eau de Parfum (YSL Y)": "saint-laurent-y.jpg",
+  "Versace Eros EDP": "EROS-edp.avif",
+  "Versace Eros EDT": "eros-edt.avif",
+  "Versace Dylan Blue (200 ml)": "dylan-blue.jpg",
+  "Acqua Di Gio EDP": "armani-acqua-di-gio-eau-de-parfum.jpg",
+  "Acqua Di Gio Profondo EDP (125 ml)": "aqua di gio profondo.jpg",
+  "Stronger With You Intensely": "Emporio Armani Stronger With You Intensely.jpg",
+  "Stronger With You Powerfully": "Emporio Armani Stronger With You Powerfully.jpg",
+  "Uomo Born In Roma": "perfume-valentino-born-in-roma.webp",
+  "Uomo Born In Roma Intense": "Valentino Uomo Born In Roma Intense.webp",
+  "Bad Boy Le Parfum": "carolina-herrera-bad-boy-le-parfum.jpg",
+  "Bad Boy Cobalt Absolue": "Carolina Herrera Bad Boy Cobalt Absolue.webp",
+  "212 VIP Black Elixir": "Carolina Herrera 212 VIP Black Elixir.webp",
+  "Most Wanted Parfum": "Azzaro The Most Wanted Parfum.webp",
+  "Wanted EDT": "Azzaro Wanted EDT.webp",
+  "Toy Boy 2": "Moschino Toy Boy 2.webp",
+  "Khamrah": "lattafa-khamrah.jpg",
+  "Khamrah Qahwa": "Lattafa Khamrah Qahwa.webp",
+  "Asad (Clásico)": "Lattafa Asad clásico.jpg",
+  "Asad Bourbon": "Lattafa Asad Bourbon.webp",
+  "Asad Elixir": "Lattafa Asad Elixir.webp",
+  "Art of Universe": "Lattafa Art of Universe.webp",
+  "Club de Nuit Intense Man (EDP)": "Armaf Club de Nuit Intense Man EDP.webp",
+  "Sky Mandarin": "Armaf Sky Mandarin.webp",
+  "Sky Mandarin Elixir": "mandarin sky elixir.webp",
+  "Odyssey Mega": "Armaf Odyssey Mega.webp",
+  "9 PM": "Afnan 9 PM.webp",
+  "9 PM Elixir": "9pm elixir.webp",
+  "9 PM Rebel": "afnan-9pm-rebel.webp",
+  "9 PM Night Out": "9pm night out.webp",
+  "Hawas for Him": "Rasasi Hawas for Him.webp",
+  "Hawas Ice": "Rasasi Hawas Ice.webp",
+  "Hawas Malibu": "Rasasi Hawas Malibu.webp",
+  "Hawas Elixir": "Rasasi Hawas Elixir.webp",
+  "Hawas Black": "Rasasi Hawas Black.webp",
+  "Hawas Tropical": "Rasasi Hawas Tropical.webp",
+  "Amber Oud Gold Edition": "Al Haramain Amber Oud Gold Edition.webp",
+  "Bharara King": "Bharara King.webp",
+  "Rey de Reyes": "Bharara Rey de Reyes.jpg",
+  "Veneno Negro": "French Avenue Veneno Negro.webp",
+  "Liquid Brun": "French Avenue Liquid Brun.webp",
+  "Baccarat Rouge 540 tester": "MFK Baccarat Rouge 540.webp",
+  "Aventus Absolu": "creed-absolu-aventus-edp.webp",
+  "Aventus": "Creed Aventus.jpg",
+  "Soleil Blanc EDP": "Tom Ford Soleil Blanc EDP.webp",
+  "Rose Prick EDP": "Tom Ford Rose Prick EDP.webp",
+  "Layton Exclusif": "Parfums de Marly Layton Exclusif.jpg",
+  "Erba Pura": "Xerjoff Erba Pura.webp",
+  "Centaurus": "creed-centaurus.jpg",
+  "Delphinus": "creed-delphinus.jpg",
+  "Boss Bottled EDP": "boss-bottled-edp.jpg",
+  "Stronger With You Parfum": "armani-swy-parfum.jpg",
+  "Alien EDP (90 ml)": "mugler-alien-edp.jpg",
+  "Naxos": "Xerjoff Naxos.jpg",
+  "Miss Dior EDP": "Dior Miss Dior EDP.webp",
+  "Good Girl EDP (Clásico 80 ml)": "Carolina Herrera Good Girl EDP 80 ml.jpg",
+  "Good Girl Blush (80 ml)": "Carolina Herrera Good Girl Blush 80 ml.webp",
+  "212 VIP Rosé (80 ml)": "Carolina Herrera 212 VIP Rosé 80 ml.png",
+  "My Way (Sunny Vanilla EDP)": "Giorgio Armani My Way Sunny Vanilla EDP.webp",
+  "Acqua Di Gioia EDP": "Giorgio Armani Acqua di Gioia EDP.webp",
+  "La Belle EDP": "Jean Paul Gaultier La Belle EDP.webp",
+  "Scandal Elixir": "Jean Paul Gaultier Scandal Elixir.webp",
+  "The Only One Intense": "Dolce & Gabbana The Only One Intense.webp",
+  "Burberry Her EDP": "Burberry Her EDP.webp",
+  "Black Orchid EDP": "Tom Ford Black Orchid EDP.webp",
+  "Yara Candy": "Lattafa Yara Candy.webp",
+  "Yara Pink": "Lattafa Yara Pink.webp",
+  "Yara Elixir": "Lattafa Yara Elixir.webp",
+  "Eclaire": "Lattafa Eclaire.webp",
+  "Her Confession": "Lattafa Her Confession.jpg",
+  "Yum Yum": "Armaf Yum Yum.webp",
+  "Club de Nuit Woman": "Armaf Club de Nuit Woman.webp",
+  "Dior Sauvage EDT": "dior-sauvage-edt.jpg",
+  "Invictus EDT": "invictus-edt.jpg",
+  "Le Male EDT (125 ml)": "le-male-edt.jpg",
+  "Acqua Di Gio EDT": "acqua-di-gio-edt.jpg",
+  "Versace Eros Flame EDP": "eros-flame.jpg",
+  "CK One (200 ml, unisex)": "ck-one.jpg",
+  "212 NYC Mujer": "212-nyc-mujer.jpg",
+  "Chanel Chance EDT": "chanel-chance-edt.jpg",
+  "J'adore EDP": "dior-jadore-edp.jpg",
+  "L'Interdit EDP (80 ml)": "givenchy-linterdit-edp.jpg",
+  "Scandal EDP (80 ml)": "jpg-scandal-edp.jpg",
+  "Fame EDP (80 ml)": "fame-edp.jpg",
+  "Yara Tous": "yara-tous.jpg",
+  "Oud for Glory (Bade'e Al Oud)": "lattafa-oud-for-glory.jpg",
+  "Jean Lowe Immortal": "jean-lowe-immortal.jpg",
+  "Vulcan Feu": "french-avenue-vulcan-feu.jpg",
+  "Supremacy Not Only Intense": "afnan-supremacy-not-only-intense.jpg",
+  "Club de Nuit Iconic": "armaf-cdn-iconic.jpg",
+  "Club de Nuit Untold": "armaf-cdn-untold.jpg",
+  "Asad Zanzibar": "lattafa-asad-zanzibar.jpg",
+  "Mayar": "lattafa-mayar.jpg",
+  "Bianco Latte": "bianco-latte.jpg",
+  "Torino21": "xerjoff-torino-21.jpg",
+  "Oud for Greatness (90 ml)": "initio-oud-for-greatness.jpg",
+  "Instant Crush (120 ml)": "mancera-instant-crush.jpg",
+  "Red Tobacco (120 ml)": "mancera-red-tobacco.jpg",
+  "Ani": "nishane-ani.jpg",
+  "Intense Café": "montale-intense-cafe.jpg"
+};
+
+    // Duración estimada según reseñas de sitios de perfumería (rangos, no mediciones). Sin dato confiable → "Consultá".
+    const duracionEstimada = {
+      "Light Blue Pour Homme": "6–8 h",
+      "The One EDP": "6–8 h",
+      "Stronger With You EDT": "6–8 h",
+      "Spicebomb EDT (90 ml)": "7–9 h",
+      "Phantom EDT": "6–8 h",
+      "Armani Code EDT (125 ml)": "6–8 h",
+      "La Bomba EDP (80 ml)": "7–9 h",
+      "Light Blue Mujer EDT": "5–7 h",
+      "Angel EDP": "10–12 h",
+      "Ange ou Démon EDP": "7–9 h",
+      "Dior Addict EDP": "7–9 h",
+      "Dior Sauvage EDP": "6–10 h",
+      "Dior Pour Homme Intense": "6–10 h",
+      "Dior Sauvage Elixir (150 ml)": "6–10 h",
+      "Le Male Elixir (125 ml)": "6–10 h",
+      "Le Male Le Parfum (125 ml)": "6–10 h",
+      "Le Beau Le Parfum (125 ml)": "6–10 h",
+      "Le Beau Paradise Garden (125 ml)": "4–6 h",
+      "1 Million (Clásico)": "6–10 h",
+      "1 Million Elixir Parfum Intense": "6–10 h",
+      "Invictus Victory": "4–6 h",
+      "Invictus Parfum": "4–6 h",
+      "Y Eau de Parfum (YSL Y)": "4–6 h",
+      "Versace Eros EDP": "4–6 h",
+      "Versace Eros EDT": "4–6 h",
+      "Versace Dylan Blue (200 ml)": "4–6 h",
+      "Acqua Di Gio Profondo EDP (125 ml)": "4–6 h",
+      "Stronger With You Intensely": "6–10 h",
+      "Uomo Born In Roma": "4–6 h",
+      "Bad Boy Le Parfum": "4–6 h",
+      "212 VIP Black Elixir": "4–6 h",
+      "Most Wanted Parfum": "4–6 h",
+      "Wanted EDT": "4–6 h",
+      "Khamrah": "6–10 h",
+      "Khamrah Qahwa": "6–10 h",
+      "Asad (Clásico)": "4–6 h",
+      "Asad Bourbon": "4–6 h",
+      "Asad Elixir": "+10 h",
+      "Art of Universe": "4–6 h",
+      "Club de Nuit Intense Man (EDP)": "6–10 h",
+      "Sky Mandarin": "4–6 h",
+      "Sky Mandarin Elixir": "6–10 h",
+      "Odyssey Mega": "4–6 h",
+      "9 PM": "6–10 h",
+      "9 PM Rebel": "6–10 h",
+      "Yara Moi": "6–8 h",
+      "Salvo EDP": "6–8 h",
+      "Hawas Kobra": "7–10 h",
+      "Khamrah Waha": "6–9 h",
+      "9 AM Dive (150 ml)": "6–8 h",
+      "Qaed Al Fursan": "6–8 h",
+      "Hayaati": "6–8 h",
+      "Philos Pura": "5–7 h",
+      "Club de Nuit Sillage": "6–9 h",
+      "Hawas Pink": "6–8 h",
+      "Hawas Diva": "7–9 h",
+      "Phantom Intense EDP": "7–9 h",
+      "Azzaro Pour Homme EDT (200 ml)": "5–7 h",
+      "Wanted by Night": "7–9 h",
+      "Most Wanted EDP Intense": "7–9 h",
+      "Wanted Forever Elixir": "7–8 h",
+      "Wanted Forever Absolu": "7–9 h",
+      "Hawas for Him": "6–8 h",
+      "Hawas Ice": "6–10 h",
+      "Hawas Malibu": "4–6 h",
+      "Hawas Elixir": "6–10 h",
+      "Hawas Black": "6–10 h",
+      "Hawas Tropical": "4–6 h",
+      "Amber Oud Gold Edition": "6–10 h",
+      "Bharara King": "6–10 h",
+      "Liquid Brun": "6–10 h",
+      "Baccarat Rouge 540 tester": "6–10 h",
+      "Aventus Absolu": "4–6 h",
+      "Aventus": "4–6 h",
+      "Soleil Blanc EDP": "4–6 h",
+      "Rose Prick EDP": "4–6 h",
+      "Layton Exclusif": "6–10 h",
+      "Erba Pura": "8–10 h",
+      "Centaurus": "8–10 h",
+      "Delphinus": "8–10 h",
+      "Boss Bottled EDP": "6–8 h",
+      "Stronger With You Parfum": "8–10 h",
+      "Alien EDP (90 ml)": "8–10 h",
+      "Naxos": "8–10 h",
+      "Miss Dior EDP": "4–6 h",
+      "Good Girl EDP (Clásico 80 ml)": "4–6 h",
+      "Good Girl Blush (80 ml)": "4–6 h",
+      "212 VIP Rosé (80 ml)": "4–6 h",
+      "Acqua Di Gioia EDP": "4–6 h",
+      "La Belle EDP": "4–6 h",
+      "The Only One Intense": "4–6 h",
+      "Yara Candy": "4–6 h",
+      "Yara Pink": "4–6 h",
+      "Eclaire": "4–6 h",
+      "Her Confession": "4–6 h",
+      "Yum Yum": "4–6 h",
+      "Club de Nuit Woman": "4–6 h",
+      "Dior Sauvage EDT": "6–10 h",
+      "Invictus EDT": "4–6 h",
+      "Le Male EDT (125 ml)": "6–10 h",
+      "Acqua Di Gio EDT": "4–6 h",
+      "Versace Eros Flame EDP": "6–10 h",
+      "CK One (200 ml, unisex)": "4–6 h",
+      "212 NYC Mujer": "4–6 h",
+      "Chanel Chance EDT": "6–10 h",
+      "J'adore EDP": "6–10 h",
+      "L'Interdit EDP (80 ml)": "6–10 h",
+      "Scandal EDP (80 ml)": "6–10 h",
+      "Fame EDP (80 ml)": "6–10 h",
+      "Yara Tous": "6–10 h",
+      "Oud for Glory (Bade'e Al Oud)": "6–10 h",
+      "Jean Lowe Immortal": "6–10 h",
+      "Vulcan Feu": "6–10 h",
+      "Supremacy Not Only Intense": "6–10 h",
+      "Club de Nuit Iconic": "6–10 h",
+      "Club de Nuit Untold": "10–12 h",
+      "Asad Zanzibar": "6–10 h",
+      "Mayar": "6–10 h",
+      "Bianco Latte": "8–12 h",
+      "Torino21": "6–10 h",
+      "Oud for Greatness (90 ml)": "8–12 h",
+      "Instant Crush (120 ml)": "8–12 h",
+      "Red Tobacco (120 ml)": "8–12 h",
+      "Ani": "8–12 h",
+      "Intense Café": "8–12 h",
+      "Musamam Black Intense": "8–12 h",
+      "Teriaq": "8–12 h",
+      "Eclaire Pistache": "6–10 h",
+      "Khamrah Mira": "6–10 h",
+      "Khamrah Dukhan": "8–12 h",
+      "Vintage Radio": "6–10 h",
+      "Le Male Elixir Absolu (125 ml)": "8–12 h",
+      "Invictus Victory Elixir": "8–12 h",
+      "Alien Pulp EDP (90 ml)": "6–10 h",
+      "Power of You EDP (90 ml)": "6–8 h",
+      "Althair (75 ml)": "8–12 h",
+      "Coco Vanille (120 ml)": "6–10 h",
+      "Erba Gold": "6–10 h"
+    };
+
+    // femeninos de casas árabes: también aparecen en el filtro "Árabes"
+    const arabesFemeninos = new Set(["Yara Candy", "Yara Pink", "Yara Elixir", "Eclaire", "Her Confession", "Yum Yum", "Club de Nuit Woman", "Yara Tous", "Mayar", "Eclaire Pistache", "Khamrah Mira"]);
+
+    const avisosPorFragancia = {
+      "Baccarat Rouge 540 tester": "Tester: sin caja, mismo perfume"
+    };
+
+    // Perfumes SIN STOCK: se muestran al final, sin precio y solo con el botón de consultar.
+    // Para volver a venderlo, borralo de esta lista (el nombre tiene que estar igual que abajo).
+    const sinStock = ["Torino21", "Versace Eros EDT", "Soleil Blanc EDP", "Aventus Absolu", "Aventus", "My Way (Sunny Vanilla EDP)", "Art of Universe", "Baccarat Rouge 540 tester", "Acqua Di Gioia EDP", "Bad Boy Le Parfum", "Acqua Di Gio Profondo EDP (125 ml)", "Burberry Her EDP", "Veneno Negro", "Black Orchid EDP", "Chanel Chance EDT", "Versace Dylan Blue (200 ml)", "Light Blue Pour Homme", "Armani Code EDT (125 ml)", "Club de Nuit Intense Man (EDP)", "Hayaati", "Mayar", "Red Tobacco (120 ml)", "Bianco Latte"];
+
+    const perfumes = [
+      { nombre: "Light Blue Pour Homme", marca: "Dolce & Gabbana", categoria: "Diseñador", precio: 159900 },
+      { nombre: "The One EDP", marca: "Dolce & Gabbana", categoria: "Diseñador", precio: 159900 },
+      { nombre: "Stronger With You EDT", marca: "Giorgio Armani", categoria: "Diseñador", precio: 231900 },
+      { nombre: "Spicebomb EDT (90 ml)", marca: "Viktor & Rolf", categoria: "Diseñador", precio: 169900 },
+      { nombre: "Phantom EDT", marca: "Paco Rabanne", categoria: "Diseñador", precio: 191900 },
+      { nombre: "Armani Code EDT (125 ml)", marca: "Giorgio Armani", categoria: "Diseñador", precio: 221900 },
+      { nombre: "La Bomba EDP (80 ml)", marca: "Carolina Herrera", categoria: "Femenino", precio: 245900 },
+      { nombre: "Light Blue Mujer EDT", marca: "Dolce & Gabbana", categoria: "Femenino", precio: 179900 },
+      { nombre: "Angel EDP", marca: "Mugler", categoria: "Femenino", precio: 219900 },
+      { nombre: "Ange ou Démon EDP", marca: "Givenchy", categoria: "Femenino", precio: 231900 },
+      { nombre: "Dior Addict EDP", marca: "Dior", categoria: "Femenino", precio: 259900 },
+      { nombre: "Dior Sauvage EDP", marca: "Dior", categoria: "Diseñador", precio: 250000 },
+      { nombre: "Dior Pour Homme Intense", marca: "Dior", categoria: "Diseñador", precio: 285000 },
+      { nombre: "Dior Sauvage Elixir (150 ml)", marca: "Dior", categoria: "Diseñador", precio: 449900 },
+      { nombre: "Le Male Elixir (125 ml)", marca: "Jean Paul Gaultier", categoria: "Diseñador", precio: 285000 },
+      { nombre: "Le Male Le Parfum (125 ml)", marca: "Jean Paul Gaultier", categoria: "Diseñador", precio: 239900 },
+      { nombre: "Le Beau Le Parfum (125 ml)", marca: "Jean Paul Gaultier", categoria: "Diseñador", precio: 285000 },
+      { nombre: "Le Beau Paradise Garden (125 ml)", marca: "Jean Paul Gaultier", categoria: "Diseñador", precio: 275000 },
+      { nombre: "1 Million (Clásico)", marca: "Paco Rabanne", categoria: "Diseñador", precio: 250000 },
+      { nombre: "1 Million Elixir Parfum Intense", marca: "Paco Rabanne", categoria: "Diseñador", precio: 275000 },
+      { nombre: "Invictus Victory", marca: "Paco Rabanne", categoria: "Diseñador", precio: 295000 },
+      { nombre: "Invictus Parfum", marca: "Paco Rabanne", categoria: "Diseñador", precio: 275000 },
+      { nombre: "Y Eau de Parfum (YSL Y)", marca: "Yves Saint Laurent (YSL)", categoria: "Diseñador", precio: 265000 },
+      { nombre: "Versace Eros EDP", marca: "Versace", categoria: "Diseñador", precio: 205000 },
+      { nombre: "Versace Eros EDT", marca: "Versace", categoria: "Diseñador", precio: 185000 },
+      { nombre: "Versace Dylan Blue (200 ml)", marca: "Versace", categoria: "Diseñador", precio: 189800 },
+      { nombre: "Dior Sauvage EDT", marca: "Dior", categoria: "Diseñador", precio: 223000 },
+      { nombre: "Invictus EDT", marca: "Paco Rabanne", categoria: "Diseñador", precio: 237000 },
+      { nombre: "Le Male EDT (125 ml)", marca: "Jean Paul Gaultier", categoria: "Diseñador", precio: 249000 },
+      { nombre: "Acqua Di Gio EDT", marca: "Giorgio Armani", categoria: "Diseñador", precio: 205000 },
+      { nombre: "Versace Eros Flame EDP", marca: "Versace", categoria: "Diseñador", precio: 195000 },
+      { nombre: "CK One (200 ml, unisex)", marca: "Calvin Klein", categoria: "Diseñador", precio: 125000 },
+      { nombre: "Acqua Di Gio EDP", marca: "Giorgio Armani", categoria: "Diseñador", precio: 225000 },
+      { nombre: "Acqua Di Gio Profondo EDP (125 ml)", marca: "Giorgio Armani", categoria: "Diseñador", precio: 235000 },
+      { nombre: "Stronger With You Intensely", marca: "Giorgio Armani", categoria: "Diseñador", precio: 240000 },
+      { nombre: "Stronger With You Powerfully", marca: "Giorgio Armani", categoria: "Diseñador", precio: 285000 },
+      { nombre: "Uomo Born In Roma", marca: "Valentino", categoria: "Diseñador", precio: 259000 },
+      { nombre: "Uomo Born In Roma Intense", marca: "Valentino", categoria: "Diseñador", precio: 275000 },
+      { nombre: "Bad Boy Le Parfum", marca: "Carolina Herrera", categoria: "Diseñador", precio: 220000 },
+      { nombre: "Bad Boy Cobalt Absolue", marca: "Carolina Herrera", categoria: "Diseñador", precio: 265000 },
+      { nombre: "212 VIP Black Elixir", marca: "Carolina Herrera", categoria: "Diseñador", precio: 280000 },
+      { nombre: "Most Wanted Parfum", marca: "Azzaro", categoria: "Diseñador", precio: 195000 },
+      { nombre: "Wanted EDT", marca: "Azzaro", categoria: "Diseñador", precio: 155900 },
+      { nombre: "Toy Boy 2", marca: "Moschino", categoria: "Diseñador", precio: 175000 },
+      { nombre: "Khamrah", marca: "Lattafa", categoria: "Árabe", precio: 85000 },
+      { nombre: "Khamrah Qahwa", marca: "Lattafa", categoria: "Árabe", precio: 89000 },
+      { nombre: "Asad (Clásico)", marca: "Lattafa", categoria: "Árabe", precio: 93000 },
+      { nombre: "Asad Bourbon", marca: "Lattafa", categoria: "Árabe", precio: 108000 },
+      { nombre: "Asad Elixir", marca: "Lattafa", categoria: "Árabe", precio: 101000 },
+      { nombre: "Art of Universe", marca: "Lattafa", categoria: "Árabe", precio: 93000 },
+      { nombre: "Club de Nuit Intense Man (EDP)", marca: "Armaf", categoria: "Árabe", precio: 100000 },
+      { nombre: "Sky Mandarin", marca: "Armaf", categoria: "Árabe", precio: 85000 },
+      { nombre: "Sky Mandarin Elixir", marca: "Armaf", categoria: "Árabe", precio: 129000 },
+      { nombre: "Odyssey Mega", marca: "Armaf", categoria: "Árabe", precio: 86000 },
+      { nombre: "9 PM", marca: "Afnan", categoria: "Árabe", precio: 99000 },
+      { nombre: "9 PM Elixir", marca: "Afnan", categoria: "Árabe", precio: 103000 },
+      { nombre: "9 PM Rebel", marca: "Afnan", categoria: "Árabe", precio: 113900 },
+      { nombre: "9 PM Night Out", marca: "Afnan", categoria: "Árabe", precio: 143000 },
+      { nombre: "Yara Moi", marca: "Lattafa", categoria: "Femenino", precio: 79000 },
+      { nombre: "Salvo EDP", marca: "Maison Alhambra", categoria: "Árabe", precio: 79000 },
+      { nombre: "Hawas Kobra", marca: "Rasasi", categoria: "Árabe", precio: 114000 },
+      { nombre: "Khamrah Waha", marca: "Lattafa", categoria: "Árabe", precio: 125000 },
+      { nombre: "9 AM Dive (150 ml)", marca: "Afnan", categoria: "Árabe", precio: 115000 },
+      { nombre: "Qaed Al Fursan", marca: "Lattafa", categoria: "Árabe", precio: 72000 },
+      { nombre: "Hayaati", marca: "Lattafa", categoria: "Árabe", precio: 72000 },
+      { nombre: "Philos Pura", marca: "Maison Alhambra", categoria: "Árabe", precio: 79000 },
+      { nombre: "Club de Nuit Sillage", marca: "Armaf", categoria: "Árabe", precio: 105000 },
+      { nombre: "Hawas Pink", marca: "Rasasi", categoria: "Femenino", precio: 95000 },
+      { nombre: "Hawas Diva", marca: "Rasasi", categoria: "Femenino", precio: 114000 },
+      { nombre: "Phantom Intense EDP", marca: "Paco Rabanne", categoria: "Diseñador", precio: 189900 },
+      { nombre: "Azzaro Pour Homme EDT (200 ml)", marca: "Azzaro", categoria: "Diseñador", precio: 137900 },
+      { nombre: "Wanted by Night", marca: "Azzaro", categoria: "Diseñador", precio: 177900 },
+      { nombre: "Most Wanted EDP Intense", marca: "Azzaro", categoria: "Diseñador", precio: 187900 },
+      { nombre: "Wanted Forever Elixir", marca: "Azzaro", categoria: "Diseñador", precio: 214900 },
+      { nombre: "Wanted Forever Absolu", marca: "Azzaro", categoria: "Diseñador", precio: 210900 },
+      { nombre: "Hawas for Him", marca: "Rasasi", categoria: "Árabe", precio: 89000 },
+      { nombre: "Hawas Ice", marca: "Rasasi", categoria: "Árabe", precio: 114000 },
+      { nombre: "Hawas Malibu", marca: "Rasasi", categoria: "Árabe", precio: 119000 },
+      { nombre: "Hawas Elixir", marca: "Rasasi", categoria: "Árabe", precio: 105000 },
+      { nombre: "Hawas Black", marca: "Rasasi", categoria: "Árabe", precio: 109000 },
+      { nombre: "Hawas Tropical", marca: "Rasasi", categoria: "Árabe", precio: 116000 },
+      { nombre: "Amber Oud Gold Edition", marca: "Al Haramain", categoria: "Árabe", precio: 129900 },
+      { nombre: "Bharara King", marca: "Bharara", categoria: "Árabe", precio: 139900 },
+      { nombre: "Rey de Reyes", marca: "Bharara", categoria: "Árabe", precio: 161000 },
+      { nombre: "Veneno Negro", marca: "French Avenue (Fragrance World)", categoria: "Árabe", precio: 119000 },
+      { nombre: "Liquid Brun", marca: "French Avenue (Fragrance World)", categoria: "Árabe", precio: 116000 },
+      { nombre: "Oud for Glory (Bade'e Al Oud)", marca: "Lattafa", categoria: "Árabe", precio: 79000 },
+      { nombre: "Jean Lowe Immortal", marca: "Maison Alhambra", categoria: "Árabe", precio: 80000 },
+      { nombre: "Vulcan Feu", marca: "French Avenue (Fragrance World)", categoria: "Árabe", precio: 110000 },
+      { nombre: "Supremacy Not Only Intense", marca: "Afnan", categoria: "Árabe", precio: 120000 },
+      { nombre: "Club de Nuit Iconic", marca: "Armaf", categoria: "Árabe", precio: 110000 },
+      { nombre: "Club de Nuit Untold", marca: "Armaf", categoria: "Árabe", precio: 102000 },
+      { nombre: "Asad Zanzibar", marca: "Lattafa", categoria: "Árabe", precio: 79000 },
+      { nombre: "Baccarat Rouge 540 tester", marca: "Maison Francis Kurkdjian", categoria: "Nicho", precio: 480000 },
+      { nombre: "Aventus Absolu", marca: "Creed", categoria: "Nicho", precio: 920000 },
+      { nombre: "Aventus", marca: "Creed", categoria: "Nicho", precio: 820000 },
+      { nombre: "Soleil Blanc EDP", marca: "Tom Ford", categoria: "Nicho", precio: 630000 },
+      { nombre: "Rose Prick EDP", marca: "Tom Ford", categoria: "Nicho", precio: 575000 },
+      { nombre: "Layton Exclusif", marca: "Parfums de Marly", categoria: "Nicho", precio: 601000 },
+      { nombre: "Erba Pura", marca: "Xerjoff", categoria: "Nicho", precio: 421000 },
+      { nombre: "Centaurus", marca: "Creed", categoria: "Nicho", precio: 637000 },
+      { nombre: "Delphinus", marca: "Creed", categoria: "Nicho", precio: 691000 },
+      { nombre: "Boss Bottled EDP", marca: "Hugo Boss", categoria: "Diseñador", precio: 158900 },
+      { nombre: "Stronger With You Parfum", marca: "Giorgio Armani", categoria: "Diseñador", precio: 246900 },
+      { nombre: "Alien EDP (90 ml)", marca: "Mugler", categoria: "Femenino", precio: 209900 },
+      { nombre: "Naxos", marca: "Xerjoff", categoria: "Nicho", precio: 432000 },
+      { nombre: "Bianco Latte", marca: "Giardini di Toscana", categoria: "Nicho", precio: 432000 },
+      { nombre: "Torino21", marca: "Xerjoff", categoria: "Nicho", precio: 493000 },
+      { nombre: "Oud for Greatness (90 ml)", marca: "Initio", categoria: "Nicho", precio: 529000 },
+      { nombre: "Instant Crush (120 ml)", marca: "Mancera", categoria: "Nicho", precio: 261000 },
+      { nombre: "Red Tobacco (120 ml)", marca: "Mancera", categoria: "Nicho", precio: 263000 },
+      { nombre: "Ani", marca: "Nishane", categoria: "Nicho", precio: 477000 },
+      { nombre: "Intense Café", marca: "Montale", categoria: "Nicho", precio: 231000 },
+      { nombre: "Miss Dior EDP", marca: "Dior", categoria: "Femenino", precio: 240000 },
+      { nombre: "Good Girl EDP (Clásico 80 ml)", marca: "Carolina Herrera", categoria: "Femenino", precio: 305000 },
+      { nombre: "Good Girl Blush (80 ml)", marca: "Carolina Herrera", categoria: "Femenino", precio: 265000 },
+      { nombre: "212 VIP Rosé (80 ml)", marca: "Carolina Herrera", categoria: "Femenino", precio: 265000 },
+      { nombre: "My Way (Sunny Vanilla EDP)", marca: "Giorgio Armani", categoria: "Femenino", precio: 315000 },
+      { nombre: "Acqua Di Gioia EDP", marca: "Giorgio Armani", categoria: "Femenino", precio: 250000 },
+      { nombre: "La Belle EDP", marca: "Jean Paul Gaultier", categoria: "Femenino", precio: 280000 },
+      { nombre: "Scandal Elixir", marca: "Jean Paul Gaultier", categoria: "Femenino", precio: 255000 },
+      { nombre: "The Only One Intense", marca: "Dolce \u0026 Gabbana", categoria: "Femenino", precio: 229900 },
+      { nombre: "Burberry Her EDP", marca: "Burberry", categoria: "Femenino", precio: 225000 },
+      { nombre: "Black Orchid EDP", marca: "Tom Ford", categoria: "Femenino", precio: 295000 },
+      { nombre: "Yara Candy", marca: "Lattafa", categoria: "Femenino", precio: 82000 },
+      { nombre: "Yara Pink", marca: "Lattafa", categoria: "Femenino", precio: 85000 },
+      { nombre: "Yara Elixir", marca: "Lattafa", categoria: "Femenino", precio: 97000 },
+      { nombre: "Eclaire", marca: "Lattafa", categoria: "Femenino", precio: 102000 },
+      { nombre: "Her Confession", marca: "Lattafa", categoria: "Femenino", precio: 96000 },
+      { nombre: "Yum Yum", marca: "Armaf", categoria: "Femenino", precio: 124000 },
+      { nombre: "Club de Nuit Woman", marca: "Armaf", categoria: "Femenino", precio: 104000 },
+      { nombre: "212 NYC Mujer", marca: "Carolina Herrera", categoria: "Femenino", precio: 235000 },
+      { nombre: "Chanel Chance EDT", marca: "Chanel", categoria: "Femenino", precio: 265000 },
+      { nombre: "J'adore EDP", marca: "Dior", categoria: "Femenino", precio: 265000 },
+      { nombre: "L'Interdit EDP (80 ml)", marca: "Givenchy", categoria: "Femenino", precio: 277000 },
+      { nombre: "Scandal EDP (80 ml)", marca: "Jean Paul Gaultier", categoria: "Femenino", precio: 232000 },
+      { nombre: "Fame EDP (80 ml)", marca: "Paco Rabanne", categoria: "Femenino", precio: 245000 },
+      { nombre: "Yara Tous", marca: "Lattafa", categoria: "Femenino", precio: 82000 },
+      { nombre: "Mayar", marca: "Lattafa", categoria: "Femenino", precio: 79000 },
+      { nombre: "Musamam Black Intense", marca: "Lattafa", categoria: "Árabe", precio: 119000 },
+      { nombre: "Teriaq", marca: "Lattafa", categoria: "Árabe", precio: 89000 },
+      { nombre: "Eclaire Pistache", marca: "Lattafa", categoria: "Femenino", precio: 82000 },
+      { nombre: "Khamrah Mira", marca: "Lattafa", categoria: "Femenino", precio: 125000 },
+      { nombre: "Khamrah Dukhan", marca: "Lattafa", categoria: "Árabe", precio: 82000 },
+      { nombre: "Vintage Radio", marca: "Lattafa", categoria: "Árabe", precio: 98000 },
+      { nombre: "Le Male Elixir Absolu (125 ml)", marca: "Jean Paul Gaultier", categoria: "Diseñador", precio: 239900 },
+      { nombre: "Invictus Victory Elixir", marca: "Paco Rabanne", categoria: "Diseñador", precio: 232900 },
+      { nombre: "Alien Pulp EDP (90 ml)", marca: "Mugler", categoria: "Femenino", precio: 239900 },
+      { nombre: "Power of You EDP (90 ml)", marca: "Giorgio Armani", categoria: "Femenino", precio: 229900 },
+      { nombre: "Althair (75 ml)", marca: "Parfums de Marly", categoria: "Nicho", precio: 469000 },
+      { nombre: "Coco Vanille (120 ml)", marca: "Mancera", categoria: "Nicho", precio: 229000 },
+      { nombre: "Erba Gold", marca: "Xerjoff", categoria: "Nicho", precio: 495000 }
+    ];
+
+
+    /* ───────── Datos extra de la página nueva ─────────
+       PARA: a quién apunta cada árabe/nicho (Él, Ella o Unisex). Diseñador = Él, Femenino = Ella.
+       MAS_PEDIDOS y NUEVOS: etiquetas en las tarjetas. FAMILIA_MANUAL: corrige el estilo si el automático no convence. */
+    const PARA = {
+      "Khamrah": "Unisex", "Khamrah Qahwa": "Unisex", "Art of Universe": "Unisex", "9 PM Rebel": "Unisex",
+      "Amber Oud Gold Edition": "Unisex", "Oud for Glory (Bade'e Al Oud)": "Unisex", "Vulcan Feu": "Unisex",
+      "Club de Nuit Untold": "Unisex", "Baccarat Rouge 540 tester": "Unisex", "Soleil Blanc EDP": "Unisex",
+      "Rose Prick EDP": "Unisex", "Erba Pura": "Unisex", "Centaurus": "Él", "Delphinus": "Unisex", "Naxos": "Unisex",
+      "Bianco Latte": "Unisex", "Torino21": "Unisex", "Oud for Greatness (90 ml)": "Unisex", "Instant Crush (120 ml)": "Unisex",
+      "Red Tobacco (120 ml)": "Unisex", "Ani": "Unisex", "Intense Café": "Unisex", "CK One (200 ml, unisex)": "Unisex",
+      "Musamam Black Intense": "Él", "Teriaq": "Unisex", "Khamrah Dukhan": "Unisex", "Vintage Radio": "Unisex",
+      "Althair (75 ml)": "Él", "Coco Vanille (120 ml)": "Ella", "Erba Gold": "Unisex"
+    };
+    const MAS_PEDIDOS = ["Khamrah", "9 PM Rebel", "Dior Sauvage EDP", "Invictus EDT", "Asad Bourbon", "Yara Pink", "Club de Nuit Untold", "Erba Pura"];
+    const NUEVOS = ["Khamrah Mira", "Musamam Black Intense", "Teriaq", "Eclaire Pistache", "Khamrah Dukhan", "Vintage Radio", "Le Male Elixir Absolu (125 ml)", "Invictus Victory Elixir", "Alien Pulp EDP (90 ml)", "Power of You EDP (90 ml)", "Althair (75 ml)", "Coco Vanille (120 ml)", "Erba Gold", "Light Blue Pour Homme", "The One EDP", "Stronger With You EDT", "Spicebomb EDT (90 ml)", "Phantom EDT", "Armani Code EDT (125 ml)", "La Bomba EDP (80 ml)", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Hawas for Him", "Phantom Intense EDP", "Azzaro Pour Homme EDT (200 ml)", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Yara Moi", "Salvo EDP", "Hawas Kobra", "Khamrah Waha", "9 AM Dive (150 ml)", "Qaed Al Fursan", "Hayaati", "Philos Pura", "Club de Nuit Sillage", "Hawas Pink", "Hawas Diva", "Club de Nuit Untold", "Centaurus", "Delphinus"];
+    const FAMILIA_MANUAL = {
+      "Light Blue Pour Homme": ["Fresco"], "The One EDP": ["Especiado", "Dulce"], "Stronger With You EDT": ["Dulce", "Especiado"], "Spicebomb EDT (90 ml)": ["Especiado", "Amaderado"], "Phantom EDT": ["Fresco", "Dulce"], "Armani Code EDT (125 ml)": ["Especiado", "Dulce"], "La Bomba EDP (80 ml)": ["Dulce", "Floral"], "Light Blue Mujer EDT": ["Fresco", "Floral"], "Angel EDP": ["Dulce"], "Ange ou Démon EDP": ["Floral", "Dulce"], "Dior Addict EDP": ["Dulce", "Floral"],
+      "Dior Sauvage EDP": ["Fresco", "Especiado"],
+      "Dior Pour Homme Intense": ["Amaderado", "Floral"],
+      "Dior Sauvage Elixir (150 ml)": ["Especiado", "Amaderado"],
+      "Le Male Elixir (125 ml)": ["Dulce", "Especiado"],
+      "Le Male Le Parfum (125 ml)": ["Dulce", "Especiado"],
+      "Le Beau Le Parfum (125 ml)": ["Dulce", "Fresco"],
+      "Le Beau Paradise Garden (125 ml)": ["Fresco", "Dulce"],
+      "1 Million (Clásico)": ["Especiado", "Dulce"],
+      "1 Million Elixir Parfum Intense": ["Dulce", "Amaderado"],
+      "Invictus Victory": ["Dulce", "Especiado"],
+      "Invictus Parfum": ["Fresco", "Amaderado"],
+      "Y Eau de Parfum (YSL Y)": ["Fresco", "Amaderado"],
+      "Versace Eros EDP": ["Dulce", "Fresco"],
+      "Versace Eros EDT": ["Dulce", "Fresco"],
+      "Versace Dylan Blue (200 ml)": ["Fresco", "Amaderado"],
+      "Dior Sauvage EDT": ["Fresco", "Especiado"],
+      "Invictus EDT": ["Fresco", "Amaderado"],
+      "Le Male EDT (125 ml)": ["Dulce", "Fresco"],
+      "Acqua Di Gio EDT": ["Fresco"],
+      "Versace Eros Flame EDP": ["Especiado", "Fresco"],
+      "CK One (200 ml, unisex)": ["Fresco"],
+      "Acqua Di Gio EDP": ["Fresco"],
+      "Acqua Di Gio Profondo EDP (125 ml)": ["Fresco"],
+      "Stronger With You Intensely": ["Dulce", "Especiado"],
+      "Stronger With You Powerfully": ["Dulce", "Especiado"],
+      "Uomo Born In Roma": ["Fresco", "Amaderado"],
+      "Uomo Born In Roma Intense": ["Dulce", "Amaderado"],
+      "Bad Boy Le Parfum": ["Especiado", "Amaderado"],
+      "Bad Boy Cobalt Absolue": ["Fresco", "Especiado"],
+      "212 VIP Black Elixir": ["Dulce", "Especiado"],
+      "Most Wanted Parfum": ["Especiado", "Dulce"],
+      "Wanted EDT": ["Especiado", "Fresco"],
+      "Toy Boy 2": ["Especiado", "Amaderado"],
+      "Khamrah": ["Dulce", "Especiado"],
+      "Khamrah Qahwa": ["Dulce", "Especiado"],
+      "Asad (Clásico)": ["Especiado", "Amaderado"],
+      "Asad Bourbon": ["Especiado", "Dulce"],
+      "Asad Elixir": ["Especiado", "Amaderado"],
+      "Art of Universe": ["Dulce", "Fresco"],
+      "Club de Nuit Intense Man (EDP)": ["Fresco", "Amaderado"],
+      "Sky Mandarin": ["Fresco", "Dulce"],
+      "Sky Mandarin Elixir": ["Dulce", "Fresco"],
+      "Odyssey Mega": ["Fresco", "Dulce"],
+      "9 PM": ["Dulce", "Especiado"],
+      "9 PM Elixir": ["Dulce", "Especiado"],
+      "9 PM Rebel": ["Dulce", "Fresco"],
+      "9 PM Night Out": ["Dulce", "Amaderado"],
+      "Hawas Ice": ["Fresco"],
+      "Hawas Malibu": ["Fresco", "Dulce"],
+      "Hawas Elixir": ["Fresco", "Dulce"],
+      "Hawas Black": ["Especiado", "Amaderado"],
+      "Hawas Tropical": ["Fresco", "Dulce"],
+      "Amber Oud Gold Edition": ["Dulce", "Fresco"],
+      "Bharara King": ["Fresco", "Dulce"],
+      "Liquid Brun": ["Dulce", "Especiado"],
+      "Oud for Glory (Bade'e Al Oud)": ["Amaderado", "Especiado"],
+      "Jean Lowe Immortal": ["Fresco", "Amaderado"],
+      "Supremacy Not Only Intense": ["Fresco", "Amaderado"],
+      "Club de Nuit Iconic": ["Fresco", "Especiado"],
+      "Club de Nuit Untold": ["Dulce", "Amaderado"],
+      "Baccarat Rouge 540 tester": ["Dulce", "Amaderado"],
+      "Aventus Absolu": ["Fresco", "Amaderado"],
+      "Aventus": ["Fresco", "Amaderado"],
+      "Soleil Blanc EDP": ["Floral", "Dulce"],
+      "Rose Prick EDP": ["Floral", "Especiado"],
+      "Layton Exclusif": ["Dulce", "Amaderado"],
+      "Erba Pura": ["Dulce", "Fresco"],
+      "Boss Bottled EDP": ["Amaderado", "Especiado"],
+      "Stronger With You Parfum": ["Dulce", "Especiado"],
+      "Alien EDP (90 ml)": ["Floral", "Amaderado"],
+      "Naxos": ["Dulce", "Especiado"],
+      "Bianco Latte": ["Dulce"],
+      "Torino21": ["Fresco"],
+      "Oud for Greatness (90 ml)": ["Amaderado", "Especiado"],
+      "Instant Crush (120 ml)": ["Dulce", "Especiado"],
+      "Red Tobacco (120 ml)": ["Especiado", "Dulce"],
+      "Ani": ["Dulce", "Especiado"],
+      "Intense Café": ["Dulce", "Floral"],
+      "Miss Dior EDP": ["Floral"],
+      "Good Girl EDP (Clásico 80 ml)": ["Dulce", "Floral"],
+      "Good Girl Blush (80 ml)": ["Floral", "Dulce"],
+      "212 VIP Rosé (80 ml)": ["Floral", "Fresco"],
+      "My Way (Sunny Vanilla EDP)": ["Dulce", "Floral"],
+      "Acqua Di Gioia EDP": ["Fresco", "Floral"],
+      "La Belle EDP": ["Dulce", "Fresco"],
+      "Scandal Elixir": ["Dulce", "Floral"],
+      "The Only One Intense": ["Dulce", "Floral"],
+      "Burberry Her EDP": ["Dulce", "Floral"],
+      "Black Orchid EDP": ["Especiado", "Dulce"],
+      "Yara Candy": ["Dulce", "Fresco"],
+      "Yara Pink": ["Dulce", "Floral"],
+      "Yara Elixir": ["Dulce"],
+      "Eclaire": ["Dulce"],
+      "Her Confession": ["Dulce", "Especiado"],
+      "Yum Yum": ["Dulce"],
+      "Club de Nuit Woman": ["Floral", "Fresco"],
+      "212 NYC Mujer": ["Floral", "Amaderado"],
+      "Chanel Chance EDT": ["Floral", "Fresco"],
+      "J'adore EDP": ["Floral"],
+      "L'Interdit EDP (80 ml)": ["Floral", "Dulce"],
+      "Scandal EDP (80 ml)": ["Dulce", "Floral"],
+      "Fame EDP (80 ml)": ["Floral", "Fresco"],
+      "Yara Tous": ["Dulce", "Fresco"],
+      "Mayar": ["Floral", "Fresco"],
+      "Musamam Black Intense": ["Especiado", "Dulce"],
+      "Teriaq": ["Dulce", "Floral"],
+      "Eclaire Pistache": ["Dulce"],
+      "Khamrah Mira": ["Dulce", "Floral"],
+      "Khamrah Dukhan": ["Especiado", "Dulce"],
+      "Vintage Radio": ["Amaderado", "Especiado"],
+      "Le Male Elixir Absolu (125 ml)": ["Dulce", "Amaderado"],
+      "Invictus Victory Elixir": ["Dulce", "Amaderado"],
+      "Alien Pulp EDP (90 ml)": ["Dulce", "Floral"],
+      "Power of You EDP (90 ml)": ["Dulce", "Floral"],
+      "Althair (75 ml)": ["Dulce", "Especiado"],
+      "Coco Vanille (120 ml)": ["Dulce", "Floral"],
+      "Erba Gold": ["Fresco", "Dulce"]
+    };
+    const MARCAS_ARABES = ["Lattafa", "Armaf", "Afnan", "Rasasi", "Al Haramain", "Bharara", "French Avenue (Fragrance World)", "Maison Alhambra"];
+    const WHATSAPP = "541165955116";
+
+    const FAMILIAS = {
+      Dulce:     { c: "var(--f-dulce)",     notas: "Vainilla, caramelo, café", dia: false, noche: true,
+                   claves: ["vainilla", "praline", "caramelo", "tonka", "miel", "chocolate", "cacao", "cafe", "azucar", "malvavisco", "dulce", "leche", "almendra", "datil", "coco", "regaliz", "gourmand", "toffee", "galleta", "crema", "frutos rojos", "ron", "benjui", "pistacho", "avellana"] },
+      Fresco:    { c: "var(--f-fresco)",    notas: "Cítricos, marinas, menta", dia: true, noche: false,
+                   claves: ["bergamota", "limon", "pomelo", "mandarina", "naranja", "marin", "acuatic", "menta", "lavanda", "manzana", "ozon", "sal", "pepino", "te verde", "citric", "neroli", "petitgrain", "romero", "salvia", "agua", "pina", "lima", "jengibre", "geranio", "hierba", "hoja", "verde", "frescas", "melon", "sandia"] },
+      Amaderado: { c: "var(--f-amaderado)", notas: "Cedro, oud, sándalo", dia: true, noche: true,
+                   claves: ["cedro", "vetiver", "sandalo", "oud", "pachuli", "madera", "amaderad", "abedul", "ambroxan", "musgo", "guayaco", "cipres", "papiro", "cachemir", "ambar gris", "ambrox", "cashmeran", "akigala"] },
+      Especiado: { c: "var(--f-especiado)", notas: "Canela, tabaco, cuero", dia: false, noche: true,
+                   claves: ["canela", "pimienta", "cardamomo", "nuez moscada", "clavo", "azafran", "tabaco", "cuero", "incienso", "anis", "comino", "especia", "ambar", "labdano", "resina", "humo", "whisky", "bourbon"] },
+      Floral:    { c: "var(--f-floral)",    notas: "Rosa, jazmín, azahar", dia: true, noche: false,
+                   claves: ["rosa", "jazmin", "iris", "flor", "azahar", "tuberosa", "peonia", "violeta", "lirio", "orquidea", "gardenia", "magnolia", "ylang", "heliotropo", "frangipani", "fresia", "lavandin", "osmanto", "mimosa", "lila"] }
+    };
+
+    /* CLIENTES: fotos de la carpeta clientes/ del repo. Para sumar una, agregá una línea. */
+    const CLIENTES = [
+      { foto: "fotos/cliente-1.jpg", texto: "@ema_digioia" },
+      { foto: "fotos/cliente-2.jpg", texto: "9 PM Rebel" },
+      { foto: "fotos/cliente-3.jpg", texto: "Versace Eros EDT" },
+      { foto: "fotos/cliente-4.jpg", texto: "Her Secret Temptation" }
+    ];
+
+    /* BLACK FRIDAY: se prende y se apaga solo con estas fechas (hora Argentina).
+       Para verlo antes: agregá ?bf=1 al link. Para verlo sin la promo: ?bf=0 */
+    const BF = { desde: "2026-11-27T00:00:00-03:00", hasta: "2026-12-08T00:00:00-03:00", descuento: 0.05, envioGratisDesde: 120000 };
+
+    /* ───────── Utilidades ───────── */
+    const $ = (s, el = document) => el.querySelector(s);
+    const norm = (t) => (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const plata = (n) => "$" + n.toLocaleString("es-AR");
+    const slug = (t) => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+    const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+    function clasificar(notas) {
+      const pts = {};
+      const peso = { Salida: .8, "Corazón": 1.1, Fondo: 1.25 };
+      Object.entries(notas || {}).forEach(([nivel, txt]) => {
+        norm(txt).split(/,|\sy\s/).map((x) => x.trim()).filter(Boolean).forEach((nota) => {
+          for (const [fam, def] of Object.entries(FAMILIAS)) {
+            if (def.claves.some((k) => nota.includes(k))) pts[fam] = (pts[fam] || 0) + (peso[nivel] || 1);
+          }
+        });
+      });
+      const orden = Object.entries(pts).sort((a, b) => b[1] - a[1]);
+      if (!orden.length) return ["Amaderado"];
+      const res = [orden[0][0]];
+      if (orden[1] && orden[1][1] >= orden[0][1] * .6) res.push(orden[1][0]);
+      return res;
+    }
+    function horas(d) { const m = String(d || "").match(/(\d+)/g); if (!m) return null; return Math.max(...m.map(Number)); }
+
+    /* ───────── Catálogo armado ───────── */
+    const catalogo = perfumes.map((p, i) => {
+      const origen = MARCAS_ARABES.includes(p.marca) ? "Árabe" : p.categoria === "Nicho" ? "Nicho" : "Diseñador";
+      const para = PARA[p.nombre] || (p.categoria === "Femenino" ? "Ella" : p.categoria === "Diseñador" ? "Él" : "Él");
+      const notas = notasPorFragancia[p.nombre] || null;
+      const familias = FAMILIA_MANUAL[p.nombre] || clasificar(notas);
+      const tokens = new Set(Object.values(notas || {}).join(",").split(",").map((x) => norm(x).replace(/^notas?\s+/, "").trim()).filter(Boolean));
+      return {
+        ...p, i, origen, para, notas, familias, tokens,
+        id: slug(p.nombre),
+        img: "fotos/" + slug(p.nombre) + ".webp",
+        imgOld: imagenesPorFragancia[p.nombre] ? encodeURI(imagenesPorFragancia[p.nombre]) : "",
+        duracion: duracionEstimada[p.nombre] || null,
+        aviso: avisosPorFragancia[p.nombre] || null,
+        out: sinStock.includes(p.nombre),
+        hot: MAS_PEDIDOS.includes(p.nombre),
+        nuevo: NUEVOS.includes(p.nombre),
+        texto: norm([p.nombre, p.marca, origen, para, ...familias, ...Object.values(notas || {})].join(" "))
+      };
+    });
+    /* Fuera de GitHub Pages (por ejemplo, abriendo el archivo en la compu) las fotos se cargan desde la página publicada. */
+    const BASE_IMG = /github\.io$/.test(location.hostname) ? "" : "https://flame-fragancias.github.io/";
+    catalogo.forEach((p) => { p.img = BASE_IMG + p.img; if (p.imgOld && !/^https?:/.test(p.imgOld)) p.imgOld = BASE_IMG + p.imgOld; });
+    /* Si falta una foto recortada, se usa la foto anterior. */
+    document.addEventListener("error", (e) => { const t = e.target; if (t.tagName === "IMG" && t.dataset.fb) { t.src = t.dataset.fb; t.removeAttribute("data-fb"); } }, true);
+    /* PRECIOS BLACK FRIDAY: rebajas por la lista especial del proveedor. Solo valen mientras dura el Black Friday; después vuelven solos los precios de siempre. */
+    const PRECIOS_BF = {"Dior Sauvage EDP": 246900, "Le Male Elixir (125 ml)": 234900, "Le Male Le Parfum (125 ml)": 218900, "Le Beau Le Parfum (125 ml)": 232900, "Le Beau Paradise Garden (125 ml)": 234900, "1 Million (Clásico)": 205900, "1 Million Elixir Parfum Intense": 240900, "Invictus Victory": 240900, "Invictus Parfum": 240900, "Invictus EDT": 205900, "Stronger With You Powerfully": 262900, "Bad Boy Cobalt Absolue": 215900, "212 VIP Black Elixir": 229900, "Toy Boy 2": 156900, "Rose Prick EDP": 474900, "Dior Sauvage EDT": 215900, "Le Male EDT (125 ml)": 202900, "Stronger With You Parfum": 242900, "Miss Dior EDP": 206900, "Good Girl EDP (Clásico 80 ml)": 240900, "Good Girl Blush (80 ml)": 250900, "212 VIP Rosé (80 ml)": 233900, "La Belle EDP": 227900, "J'adore EDP": 223900, "L'Interdit EDP (80 ml)": 232900, "Fame EDP (80 ml)": 211900, "212 NYC Mujer": 229900, "Uomo Born In Roma": 246900};
+    const bfParam = new URLSearchParams(location.search).get("bf");
+    const BF_ON = bfParam === "1" || (bfParam !== "0" && Date.now() >= Date.parse(BF.desde) && Date.now() < Date.parse(BF.hasta));
+    /* NAVIDAD (aviso de pedidos y regalos por presupuesto): arranca solo cuando termina el Black Friday y se apaga el 23/12. Los precios no se apagan: ver PRECIOS_ESP_ON. Probar con ?nav=1 */
+    const NAV = { desde: BF.hasta, hasta: "2026-12-23T00:00:00-03:00", interiorHasta: "2026-12-11T00:00:00-03:00" };
+    const navParam = new URLSearchParams(location.search).get("nav");
+    const NAV_ON = !BF_ON && (navParam === "1" || (navParam !== "0" && Date.now() >= Date.parse(NAV.desde) && Date.now() < Date.parse(NAV.hasta)));
+    const NAV_INTERIOR = Date.now() < Date.parse(NAV.interiorHasta);
+    /* Precios especiales: los mismos del BF salvo los que dejan poco margen. Arrancaron en Navidad y siguen sin fecha de fin
+       (no se apagan el 23/12) mientras la proveedora lo permita. Para cortarlos: PRECIOS_NAV_ON = false */
+    const PRECIOS_NAV_ON = true, NAV_EXCLUIR = ["Miss Dior EDP", "Stronger With You Powerfully", "J'adore EDP"];
+    const PRECIOS_ESP_ON = PRECIOS_NAV_ON && Date.now() >= Date.parse(NAV.desde);
+    if (BF_ON || PRECIOS_ESP_ON) catalogo.forEach((p) => { if (!BF_ON && NAV_EXCLUIR.includes(p.nombre)) return; if (PRECIOS_BF[p.nombre] && PRECIOS_BF[p.nombre] < p.precio) { p.antes = p.precio; p.precio = PRECIOS_BF[p.nombre]; } });
+    const precioBF = (n) => Math.round(n * Math.round((1 - BF.descuento) * 100) / 10000) * 100;
+    const envioGratisBF = (p) => BF_ON && p.precio >= BF.envioGratisDesde;
+    const porId = Object.fromEntries(catalogo.map((p) => [p.id, p]));
+    const momento = (p) => {
+      const d = p.familias.some((f) => FAMILIAS[f].dia), n = p.familias.some((f) => FAMILIAS[f].noche);
+      return d && n ? "Día y noche" : d ? "Día" : "Noche";
+    };
+    function parecidos(p, n = 3) {
+      return catalogo.filter((o) => o !== p && !o.out).map((o) => {
+        let inter = 0; p.tokens.forEach((t) => { if (o.tokens.has(t)) inter++; });
+        const jac = inter / (new Set([...p.tokens, ...o.tokens]).size || 1);
+        let s = jac * 12;
+        if (o.familias[0] === p.familias[0]) s += 3; else if (o.familias.includes(p.familias[0])) s += 1.5;
+        if (o.para === p.para || o.para === "Unisex" || p.para === "Unisex") s += 1; else s -= 3;
+        return [o, s];
+      }).sort((a, b) => b[1] - a[1]).slice(0, n).map((x) => x[0]);
+    }
+
+    /* ───────── Tarjetas ───────── */
+    const icoMas = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    function tarjeta(p, extra = "") {
+      const badges = p.out ? '<span class="badge badge-out">Sin stock</span>' : BF_ON
+        ? [p.antes ? '<span class="badge badge-hot">Rebajado</span>' : "", '<span class="badge badge-bf">-5%<span class="bl"> CABA y GBA</span></span>', envioGratisBF(p) ? '<span class="badge badge-ship">Envío gratis</span>' : ""].join("")
+        : [p.hot ? '<span class="badge badge-hot">Más pedido</span>' : "", p.nuevo ? '<span class="badge badge-new">Nuevo</span>' : ""].join("");
+      const f = p.familias[0];
+      const accion = p.out
+        ? `<a class="add add-out" data-clic="avisame-${p.id}" href="${wa(`Hola! Quiero que me avisen cuando vuelva el ${p.nombre} (${p.marca}). Lo vi en la web.`)}" target="_blank" rel="noopener noreferrer" aria-label="Avisame cuando vuelva ${esc(p.nombre)}">Avisame</a>`
+        : `<button class="add" type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.nombre)} al pedido">${icoMas}Agregar</button>`;
+      return `<article class="card${p.out ? " is-out" : ""}">
+        <button class="card-open" type="button" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.nombre)}">
+          <div class="card-img"><img src="${p.img}" data-fb="${p.imgOld}" alt="${esc(p.nombre)} de ${esc(p.marca)}" loading="lazy" decoding="async" width="400" height="400"><div class="badges">${badges}</div></div>
+          <div class="card-body">
+            <span class="card-fam" style="--c:${FAMILIAS[f].c}"><i></i>${p.familias.join(" y ").toLowerCase().replace(/^./, (c) => c.toUpperCase())}</span>
+            <span class="card-brand">${esc(p.marca)}</span>
+            <span class="card-name">${esc(p.nombre)}</span>
+            ${extra}
+          </div>
+        </button>
+        <div class="card-foot">${p.out ? '<span class="price price-out">Sin stock</span>' : BF_ON ? `<span class="price-wrap">${p.antes ? `<s class="antes">${plata(p.antes)}</s>` : ""}<span class="price">${plata(precioBF(p.precio))}</span><small class="price-note">CABA y GBA. Resto: ${plata(p.precio)}</small></span>` : `<span class="price">${plata(p.precio)}</span>`}${accion}</div>
+      </article>`;
+    }
+
+    /* ───────── Hero, familias, rail ───────── */
+    const heroIds = ["Khamrah", "Dior Sauvage EDP", "9 PM Rebel"].map((n) => catalogo.find((p) => p.nombre === n)).filter(Boolean);
+    $("#hero-bottles").innerHTML = heroIds.map((p, k) => `<a class="hb hb-${k + 1}" tabindex="-1" href="#perfume/${p.id}" aria-label="Ver ${esc(p.nombre)}"><img src="${p.img}" data-fb="${p.imgOld}" alt="" width="500" height="500"><span>${esc(p.nombre)}</span></a>`).join("");
+    $("#familias").innerHTML = Object.entries(FAMILIAS).map(([f, d]) => {
+      const n = catalogo.filter((p) => !p.out && p.familias.includes(f)).length;
+      return `<button class="seg" type="button" data-fam="${f}" style="--c:${d.c};--n:${n}"><b>${f}</b><small>${d.notas}. ${n} perfumes</small></button>`;
+    }).join("");
+
+    /* Huella: líneas tipo huella digital con los colores de cada familia */
+    (function () {
+      const cols = Object.values(FAMILIAS).map((d) => d.c);
+      let html = "";
+      for (let i = 0; i < 17; i++) {
+        const rx = 14 + i * 9, ry = 18 + i * 10.6;
+        const hueco = 0.35 + ((i * 47) % 70) / 100;
+        const a0 = (i * 61) % 360 * Math.PI / 180, a1 = a0 + Math.PI * 2 - hueco;
+        let d = "";
+        for (let a = a0; a <= a1; a += 0.06) {
+          const w = 1 + 0.035 * Math.sin(3 * a + i);
+          d += (d ? "L" : "M") + (rx * Math.cos(a) * w).toFixed(1) + " " + (ry * Math.sin(a) * w).toFixed(1);
+        }
+        html += `<path d="${d}" pathLength="1" style="stroke:${cols[i % cols.length]};--d:${i * 70}ms"/>`;
+      }
+      $("#huella").innerHTML = html;
+    })();
+
+    /* Deslizá y descubrí */
+    const explora = [...new Set([...MAS_PEDIDOS, ...NUEVOS])].map((n) => catalogo.find((p) => p.nombre === n)).filter((p) => p && !p.out);
+    const corta = (txt) => String(txt).split(",").slice(0, 2).join(",");
+    $("#explora").innerHTML = explora.map((p) => `<article class="xc" style="--c:${FAMILIAS[p.familias[0]].c}">
+        <button class="xo" type="button" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.nombre)}">
+          <span class="x-fam">${p.familias.join(" y ").toLowerCase().replace(/^./, (c) => c.toUpperCase())}${p.hot ? ", de los más pedidos" : p.nuevo ? ", nuevo" : ""}</span>
+          <img src="${p.img}" data-fb="${p.imgOld}" alt="${esc(p.nombre)} de ${esc(p.marca)}" loading="lazy" width="400" height="400">
+          <div class="x-name">${esc(p.nombre)}</div><div class="x-brand">${esc(p.marca)}${p.duracion ? ", dura " + p.duracion : ""}</div>
+          ${p.notas ? `<dl>${Object.entries(p.notas).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(corta(v))}</dd></div>`).join("")}</dl>` : ""}
+        </button>
+        <div class="card-foot">${BF_ON ? `<span class="price-wrap">${p.antes ? `<s class="antes">${plata(p.antes)}</s>` : ""}<span class="price">${plata(precioBF(p.precio))}</span><small class="price-note">CABA y GBA. Resto: ${plata(p.precio)}</small></span>` : `<span class="price">${plata(p.precio)}</span>`}<button class="add" type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.nombre)} al pedido">${icoMas}Agregar</button></div>
+      </article>`).join("");
+    document.querySelector(".exp-nav").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-exp]"); if (!b) return;
+      $("#explora").scrollBy({ left: Number(b.dataset.exp) * 354, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+
+    /* Regalos por presupuesto (solo en Navidad) */
+    const RANGOS = [["Hasta $100.000", 0, 100000], ["$100.000 a $150.000", 100000, 150000], ["$150.000 a $250.000", 150000, 250000], ["Más de $250.000", 250000, Infinity]];
+    let rango = 0;
+    function pintarRegalos() {
+      $("#reg-chips").innerHTML = RANGOS.map(([l], k) => `<button class="chip" type="button" data-rango="${k}" aria-pressed="${k === rango}">${l}</button>`).join("");
+      const [, min, max] = RANGOS[rango];
+      const lista = catalogo.filter((p) => !p.out && p.precio > min && p.precio <= max).sort((a, b) => (b.hot - a.hot) || (a.precio - b.precio)).slice(0, 14);
+      $("#reg-list").innerHTML = lista.length ? lista.map((p) => `<article class="xc" style="--c:${FAMILIAS[p.familias[0]].c}">
+        <button class="xo" type="button" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.nombre)}">
+          <span class="x-fam">${p.para === "Unisex" ? "Unisex" : "Para " + p.para.toLowerCase()}, ${p.familias.join(" y ").toLowerCase()}</span>
+          <img src="${p.img}" data-fb="${p.imgOld}" alt="${esc(p.nombre)} de ${esc(p.marca)}" loading="lazy" width="400" height="400">
+          <div class="x-name">${esc(p.nombre)}</div><div class="x-brand">${esc(p.marca)}${p.duracion ? ", dura " + p.duracion : ""}</div>
+        </button>
+        <div class="card-foot"><span class="price">${plata(p.precio)}</span><button class="add" type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.nombre)} al pedido">${icoMas}Agregar</button></div>
+      </article>`).join("") : '<p class="reg-empty">No hay perfumes en este rango por ahora.</p>';
+    }
+    if (NAV_ON) {
+      pintarRegalos();
+      $("#reg-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-rango]"); if (!b) return; rango = Number(b.dataset.rango); pintarRegalos(); $("#reg-list").scrollTo({ left: 0 }); });
+    }
+
+    /* Historias de clientes */
+    let svI = 0, svT;
+    $("#stories").innerHTML = CLIENTES.map((c, k) => `<button class="st" type="button" data-st="${k}"><span class="ring"><img src="${BASE_IMG + c.foto}" alt="" width="64" height="64"></span><em>${esc(c.texto)}</em></button>`).join("");
+    function verHistoria(k) {
+      if (k < 0 || k >= CLIENTES.length) { $("#sv").classList.remove("on"); document.body.classList.remove("is-locked"); clearTimeout(svT); return; }
+      svI = k; $("#sv-img").src = BASE_IMG + CLIENTES[k].foto; $("#sv-img").alt = "Historia de cliente: " + CLIENTES[k].texto; $("#sv-cap").textContent = CLIENTES[k].texto;
+      $("#sv-bars").innerHTML = CLIENTES.map((_, j) => `<span class="${j < k ? "done" : j === k ? "now" : ""}"><i></i></span>`).join("");
+      $("#sv").classList.add("on"); document.body.classList.add("is-locked");
+      clearTimeout(svT); svT = setTimeout(() => verHistoria(svI + 1), 5000);
+    }
+    $("#stories").addEventListener("click", (e) => { const b = e.target.closest("[data-st]"); if (b) verHistoria(Number(b.dataset.st)); });
+    $("#sv").addEventListener("click", (e) => { const b = e.target.closest("[data-sv]"); if (!b) return; if (b.dataset.sv === "x") verHistoria(-1); else verHistoria(svI + Number(b.dataset.sv)); });
+    document.addEventListener("keydown", (e) => { if ($("#sv").classList.contains("on")) { if (e.key === "Escape") verHistoria(-1); if (e.key === "ArrowRight") verHistoria(svI + 1); if (e.key === "ArrowLeft") verHistoria(svI - 1); } });
+
+    /* ───────── Filtros ───────── */
+    const estado = { q: "", envio: null, origen: null, para: null, familia: null, orden: "dest" };
+    const grupos = [
+      ...(BF_ON ? [["envio", [["si", "Envío gratis a todo el país"]]]] : []),
+      ["origen", [["Árabe", "Árabes"], ["Diseñador", "Diseñador"], ["Nicho", "Nicho"]]],
+      ["para", [["Él", "Para él"], ["Ella", "Para ella"], ["Unisex", "Unisex"]]],
+      ["familia", Object.keys(FAMILIAS).map((f) => [f, f])]
+    ];
+    function pintarChips() {
+      const hay = estado.envio || estado.origen || estado.para || estado.familia || estado.q;
+      $("#chips").innerHTML = grupos.map(([g, ops], k) => (k ? '<span class="chip-sep" aria-hidden="true"></span>' : "") + ops.map(([v, l]) =>
+        `<button class="chip" type="button" data-g="${g}" data-v="${v}" aria-pressed="${estado[g] === v}" ${g === "familia" ? `style="--c:${FAMILIAS[v].c}"` : ""}>${g === "envio" ? "🚚 " : ""}${g === "familia" ? "<i></i>" : ""}${l}</button>`).join("")).join("")
+        + (hay ? '<button class="chip chip-clear" type="button" data-clear>Limpiar</button>' : "");
+    }
+    function filtrar() {
+      const q = norm(estado.q).trim();
+      let lista = catalogo.filter((p) =>
+        (!estado.envio || (!p.out && p.precio >= BF.envioGratisDesde)) &&
+        (!estado.origen || p.origen === estado.origen) &&
+        (!estado.para || p.para === estado.para || (estado.para !== "Unisex" && p.para === "Unisex")) &&
+        (!estado.familia || p.familias.includes(estado.familia)) &&
+        (!q || q.split(/\s+/).every((w) => p.texto.includes(w))));
+      const o = estado.orden;
+      lista.sort((a, b) => (a.out - b.out) ||
+        (o === "asc" ? a.precio - b.precio : o === "desc" ? b.precio - a.precio : o === "az" ? a.nombre.localeCompare(b.nombre, "es") :
+          ((b.hot * 2 + b.nuevo + (b.antes ? 3 : 0)) - (a.hot * 2 + a.nuevo + (a.antes ? 3 : 0))) || a.i - b.i));
+      return lista;
+    }
+    let mostrar = 12;
+    function pintarGrid(seguir) {
+      if (!seguir) mostrar = 12;
+      const lista = filtrar();
+      const enStock = lista.filter((p) => !p.out).length;
+      $("#count").textContent = `${enStock} ${enStock === 1 ? "perfume" : "perfumes"} en stock`;
+      const visibles = lista.slice(0, mostrar);
+      const quedan = lista.length - visibles.length;
+      $("#grid").innerHTML = lista.length ? visibles.map((p) => tarjeta(p)).join("") + (quedan > 0 ? `<div class="mas-wrap"><button class="btn btn-tinta" type="button" data-mas-cat>Ver ${Math.min(12, quedan)} perfumes más (quedan ${quedan})</button></div>` : "") :
+        `<div class="empty"><p>No encontramos perfumes con esos filtros. Probá sacar alguno o escribinos: si no lo tenemos, te recomendamos uno parecido.</p><a class="btn btn-azul" data-clic="busqueda-sin-resultado" href="${wa(`Hola! Busco un perfume ${estado.q ? "tipo " + estado.q + " " : ""}y no lo encontré en la web. ¿Me recomiendan algo?`)}" target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp</a></div>`;
+      pintarChips();
+    }
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-mas-cat]")) { mostrar += 12; pintarGrid(true); } });
+    let tq;
+    $("#q").addEventListener("input", (e) => { clearTimeout(tq); tq = setTimeout(() => { estado.q = e.target.value; pintarGrid(); }, 120); });
+    $("#sort").addEventListener("change", (e) => { estado.orden = e.target.value; pintarGrid(); });
+    $("#chips").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-clear")) { estado.envio = estado.origen = estado.para = estado.familia = null; estado.q = ""; $("#q").value = ""; }
+      else { const g = b.dataset.g; estado[g] = estado[g] === b.dataset.v ? null : b.dataset.v; }
+      pintarGrid();
+    });
+    $("#familias").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-fam]"); if (!b) return;
+      estado.familia = b.dataset.fam; pintarGrid();
+      $("#catalogo").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+
+    /* ───────── Pedido ───────── */
+    let pedido = leer("flame-pedido", {});
+    Object.keys(pedido).forEach((id) => { if (!porId[id] || porId[id].out) delete pedido[id]; });
+    let zona = leer("flame-zona", "");
+    const unidades = () => Object.values(pedido).reduce((a, b) => a + b, 0);
+    const conDescuento = () => BF_ON && (zona === "CABA" || zona === "GBA");
+    /* MAYORISTA: árabes 5% desde 6 unidades, 10% desde 12 y 15% desde 24 (Rey de Reyes y 9 PM Night Out, hasta 10%). Diseñador y nicho: 5% desde 6.
+       No se suma al Black Friday: se aplica el descuento más alto de los dos. */
+    const TOPE_10 = ["Rey de Reyes", "9 PM Night Out"];
+    function tasaMayorista(p) {
+      const u = unidades(); if (u < 6) return 0;
+      if (p.origen !== "Árabe") return 0.05;
+      const t = u >= 24 ? 0.15 : u >= 12 ? 0.10 : 0.05;
+      return TOPE_10.includes(p.nombre) ? Math.min(t, 0.10) : t;
+    }
+    const hayMayorista = () => Object.keys(pedido).some((id) => tasaMayorista(porId[id]) > (conDescuento() ? BF.descuento : 0));
+    const precioPedido = (p) => { const m = tasaMayorista(p), b = conDescuento() ? BF.descuento : 0; return m > b ? Math.round(p.precio * (1 - m) / 100) * 100 : b ? precioBF(p.precio) : p.precio; };
+    const subtotal = () => Object.entries(pedido).reduce((a, [id, n]) => a + porId[id].precio * n, 0);
+    const total = () => Object.entries(pedido).reduce((a, [id, n]) => a + precioPedido(porId[id]) * n, 0);
+    const envioGratisPedido = () => zona === "CABA" || zona === "GBA" || (BF_ON && total() >= BF.envioGratisDesde);
+    function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1800); }
+    function agregar(id, boton) {
+      pedido[id] = (pedido[id] || 0) + 1; guardar("flame-pedido", pedido); pintarPedido();
+      const bb = $("#bag-btn"); bb.classList.remove("bump"); void bb.offsetWidth; bb.classList.add("bump");
+      if (boton) { boton.classList.add("is-done"); boton.innerHTML = "Agregado"; setTimeout(() => { boton.classList.remove("is-done"); boton.innerHTML = icoMas + "Agregar"; }, 1400); }
+      toast(`${porId[id].nombre} agregado al pedido`);
+    }
+    function mensajePedido() {
+      const lineas = Object.entries(pedido).map(([id, n]) => `• ${n} x ${porId[id].nombre} (${porId[id].marca}): ${plata(precioPedido(porId[id]) * n)}`);
+      const extra = [];
+      if (hayMayorista()) extra.push(`Descuento mayorista aplicado (${unidades()} unidades)`); else if (conDescuento()) extra.push("Black Friday: 5% OFF CABA y GBA aplicado");
+      if (zona) extra.push(`Envío a: ${zona}${envioGratisPedido() ? " (gratis" + (BF_ON && zona !== "CABA" && zona !== "GBA" ? " por Black Friday)" : ")") : ""}`);
+      return `Hola FLAME! Quiero hacer este pedido (lo armé en la web):\n\n${lineas.join("\n")}\n\nTotal: ${plata(total())}${extra.length ? "\n" + extra.join("\n") : ""}\n\n¿Me confirman stock y cómo sigo?`;
+    }
+    function pintarPedido() {
+      const n = unidades();
+      $("#bag-count").textContent = n; $("#bag-count").dataset.n = n;
+      $("#mbar").classList.toggle("on", n > 0 && !$("#pedido").classList.contains("on"));
+      document.body.classList.toggle("con-pedido", n > 0);
+      $("#mbar-n").textContent = `Tu pedido: ${n} ${n === 1 ? "perfume" : "perfumes"}`;
+      $("#mbar-t").textContent = plata(total());
+      if (!n) {
+        $("#pedido-body").innerHTML = '<div class="bag-empty"><p>Todavía no agregaste perfumes.</p><p>Tocá “Agregar” en el catálogo y armá tu pedido acá.</p></div>';
+        $("#pedido-foot").innerHTML = '<button class="btn btn-azul" type="button" data-close style="width:100%">Ir al catálogo</button>';
+        return;
+      }
+      $("#pedido-body").innerHTML = Object.entries(pedido).map(([id, q]) => { const p = porId[id]; return `<div class="item">
+          <img src="${p.img}" data-fb="${p.imgOld}" alt="" width="64" height="64">
+          <div><b>${esc(p.nombre)}</b><small>${esc(p.marca)}, ${plata(p.precio)} c/u</small></div>
+          <div class="qty"><button type="button" data-menos="${id}" aria-label="Sacar uno de ${esc(p.nombre)}">−</button><span>${q}</span><button type="button" data-mas="${id}" aria-label="Sumar uno de ${esc(p.nombre)}">+</button></div>
+        </div>`; }).join("") +
+        `<div class="zona"><label for="zona">¿A dónde lo enviamos?</label>
+          <select id="zona"><option value="">Elegí tu zona</option>${["CABA", "GBA", "Interior del país", "Patagonia"].map((z) => `<option ${z === zona ? "selected" : ""}>${z}</option>`).join("")}</select>
+          <p>${!zona ? (BF_ON ? "Elegí tu zona: en CABA y GBA tenés 5% OFF por Black Friday." : "En CABA y GBA el envío es gratis.") : envioGratisPedido() ? "Envío gratis." : `El envío lo calculamos según tu ciudad (desde $15.000) y te lo pasamos por WhatsApp.${BF_ON ? ` Si tu pedido llega a $120.000, el envío es gratis (te faltan ${plata(Math.max(0, BF.envioGratisDesde - total()))}).` : ""}`}</p></div>
+        ${(zona || hayMayorista()) ? `<div class="resumen">${subtotal() > total() ? `<div><span>Subtotal</span><span>${plata(subtotal())}</span></div><div class="ok"><span>${hayMayorista() ? "Descuento mayorista" : "Black Friday 5% OFF"}</span><span>−${plata(subtotal() - total())}</span></div>` : ""}${zona ? `<div${envioGratisPedido() ? ' class="ok"' : ""}><span>Envío</span><span>${envioGratisPedido() ? "Gratis" : "A calcular"}</span></div>` : ""}</div>` : ""}
+        ${unidades() >= 3 && unidades() < 6 ? `<p class="mayo-hint">Sumá ${6 - unidades()} ${6 - unidades() === 1 ? "perfume más" : "perfumes más"} y tenés precio mayorista.</p>` : unidades() >= 6 && unidades() < 12 ? `<p class="mayo-hint">Con ${12 - unidades()} más, los árabes pasan a 10% OFF.</p>` : ""}`;
+      $("#pedido-foot").innerHTML = `<div class="total"><span>Total (${n} ${n === 1 ? "perfume" : "perfumes"})</span><b>${plata(total())}</b></div>
+        <div class="foot-actions"><a class="btn btn-azul" id="enviar" data-clic="enviar-pedido" href="${wa(mensajePedido())}" target="_blank" rel="noopener noreferrer">Enviar pedido por WhatsApp</a>
+        <button class="clear" type="button" data-vaciar>Vaciar el pedido</button></div>`;
+    }
+    document.addEventListener("change", (e) => { if (e.target.id === "zona") { zona = e.target.value; guardar("flame-zona", zona); pintarPedido(); } });
+
+    /* ───────── Hojas ───────── */
+    let ultimoFoco = null;
+    function abrir(sheet) {
+      ultimoFoco = document.activeElement;
+      document.querySelectorAll(".sheet.on").forEach((s) => { if (s !== sheet) { s.classList.remove("on"); s.hidden = true; } });
+      sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add("on"));
+      $("#scrim").classList.add("on"); document.body.classList.add("is-locked"); $("#mbar").classList.remove("on");
+      setTimeout(() => sheet.querySelector(".x").focus({ preventScroll: true }), 60);
+    }
+    function cerrar() {
+      document.querySelectorAll(".sheet.on").forEach((s) => { s.classList.remove("on"); setTimeout(() => { if (!s.classList.contains("on")) s.hidden = true; }, 400); });
+      $("#scrim").classList.remove("on"); document.body.classList.remove("is-locked");
+      if (location.hash.startsWith("#perfume/")) history.replaceState(null, "", location.pathname + location.search);
+      pintarPedido(); if (ultimoFoco) ultimoFoco.focus({ preventScroll: true });
+    }
+    function ficha(id) {
+      const p = porId[id]; if (!p) return;
+      const h = horas(p.duracion);
+      const sim = parecidos(p);
+      const piso = { Salida: "18%", "Corazón": "8%", Fondo: "0%" };
+      $("#ficha-body").innerHTML = `
+        <div class="f-img"><img src="${p.img}" data-fb="${p.imgOld}" alt="${esc(p.nombre)} de ${esc(p.marca)}"><div class="badges">${p.out ? '<span class="badge badge-out">Sin stock</span>' : ""}${p.hot && !p.out ? '<span class="badge badge-hot">Más pedido</span>' : ""}${p.nuevo && !p.out ? '<span class="badge badge-new">Nuevo</span>' : ""}</div></div>
+        <div class="f-top">
+          <div class="f-meta">${BF_ON && !p.out ? '<span class="badge badge-bf">-5% CABA y GBA</span>' : ""}${envioGratisBF(p) ? '<span class="badge badge-ship">Envío gratis</span>' : ""}<span class="badge">${p.origen === "Árabe" ? "Árabe" : p.origen}</span><span class="badge">${p.para === "Unisex" ? "Unisex" : "Para " + p.para.toLowerCase()}</span>${p.familias.map((f) => `<span class="badge" style="background:color-mix(in srgb, ${FAMILIAS[f].c} 35%, white)">${f}</span>`).join("")}</div>
+          <h3 class="f-name" id="f-name">${esc(p.nombre)}</h3>
+          <div class="f-brand">${esc(p.marca)}</div>
+          <div class="f-price">${p.antes && !p.out ? `<s class="antes" style="font-size:17px">${plata(p.antes)}</s> ` : ""}${p.out ? "Sin stock por ahora" : plata(BF_ON ? precioBF(p.precio) : p.precio)}</div>
+          ${BF_ON && !p.out ? `<div class="f-bf">Precio Black Friday en CABA y GBA. Resto del país: ${plata(p.precio)}.${envioGratisBF(p) ? " Envío gratis a todo el país." : ""}</div>` : ""}
+          ${p.aviso ? `<div class="f-aviso">${esc(p.aviso)}</div>` : ""}
+        </div>
+        ${p.notas ? `<div class="f-h">Cómo huele</div><dl class="pyr">${Object.entries(p.notas).map(([k, v]) => `<div style="--m:${piso[k] || "0%"}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+        <div class="f-h">Cuándo y cuánto dura</div>
+        <div class="meters">
+          <div class="meter"><span>Duración aproximada</span><b>${p.duracion || "Consultanos"}</b>${h ? `<div class="bar"><i style="width:${Math.min(100, h / 12 * 100)}%"></i></div>` : ""}</div>
+          <div class="meter"><span>Ideal para</span><b>${momento(p)}</b><div class="bar"><i style="width:${momento(p) === "Día y noche" ? 100 : 50}%;${momento(p) === "Noche" ? "margin-left:50%" : ""}"></i></div></div>
+        </div>
+        <div class="f-h">${p.out ? "Mientras tanto, estos se parecen" : "Si te gusta, mirá también"}</div>
+        <div class="similar">${sim.map((o) => `<button class="mini" type="button" data-open="${o.id}"><img src="${o.img}" data-fb="${o.imgOld}" alt="" loading="lazy" width="200" height="200"><span>${esc(o.nombre)}</span><small>${plata(o.precio)}</small></button>`).join("")}</div>
+        <button class="share" type="button" data-share="${p.id}">Copiar link de este perfume</button>`;
+      $("#ficha-foot").innerHTML = p.out
+        ? `<a class="btn btn-azul" style="width:100%" data-clic="avisame-${p.id}" href="${wa(`Hola! Quiero que me avisen cuando vuelva el ${p.nombre} (${p.marca}). Lo vi en la web.`)}" target="_blank" rel="noopener noreferrer">Avisame cuando vuelva</a>`
+        : `<div class="f-actions"><button class="btn btn-azul" type="button" data-add="${p.id}">Agregar al pedido</button><a class="btn btn-borde" data-clic="consulta-${p.id}" href="${wa(`Hola! Tengo una consulta sobre el ${p.nombre} (${p.marca}) que vi en la web.`)}" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp sobre ${esc(p.nombre)}">Consultar</a></div>`;
+      $("#ficha-body").scrollTop = 0;
+      const ruta = "#perfume/" + p.id;
+      if (location.hash !== ruta) history.replaceState(null, "", ruta);
+      if (!$("#ficha").classList.contains("on")) abrir($("#ficha"));
+    }
+
+    /* ───────── Test ───────── */
+    const preguntas = [
+      { k: "para", t: "¿Para quién es?", o: [["Él", "Para él", ""], ["Ella", "Para ella", ""], ["Unisex", "Para compartir", "Que sirva para los dos"], ["", "Me da igual", "Mostrame de todo"]] },
+      { k: "fam", t: "¿Qué estilo te gusta más?", o: Object.entries(FAMILIAS).map(([f, d]) => [f, f, d.notas]) },
+      { k: "mom", t: "¿Cuándo lo vas a usar?", o: [["Día", "De día", "Facultad, trabajo, calor"], ["Noche", "De noche", "Salidas, citas, invierno"], ["Siempre", "Para todo", "Uno que funcione siempre"]] },
+      { k: "pre", t: "¿Cuánto querés gastar?", o: [["120000", "Hasta $120.000", ""], ["250000", "Hasta $250.000", ""], ["0", "Sin tope", ""]] }
+    ];
+    let resp = {}, paso = 0;
+    function recomendar() {
+      const base = catalogo.filter((p) => !p.out && (!resp.para || p.para === resp.para || p.para === "Unisex"));
+      const puntuar = (p) => {
+        let s = 0;
+        if (p.familias[0] === resp.fam) s += 5; else if (p.familias.includes(resp.fam)) s += 2.5;
+        const m = momento(p);
+        if (resp.mom === "Siempre" ? m === "Día y noche" : m === resp.mom || m === "Día y noche") s += 2;
+        if (resp.para && p.para === resp.para) s += .5;
+        if (p.hot) s += 1;
+        s += (horas(p.duracion) || 6) / 12;
+        return s;
+      };
+      const tope = Number(resp.pre);
+      let lista = base.filter((p) => !tope || p.precio <= tope);
+      if (lista.length < 3) lista = base;
+      return lista.map((p) => [p, puntuar(p)]).sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);
+    }
+    function pintarQuiz() {
+      const barra = `<div class="progress" aria-hidden="true">${preguntas.map((_, k) => `<span class="${k <= paso ? "on" : ""}"></span>`).join("")}</div>`;
+      if (paso < preguntas.length) {
+        const q = preguntas[paso];
+        $("#quiz").innerHTML = `${barra}<div class="q-step">Pregunta ${paso + 1} de ${preguntas.length}</div><div class="q-title">${q.t}</div>
+          <div class="opts">${q.o.map(([v, l, d]) => `<button class="opt" type="button" data-resp="${v}" ${q.k === "fam" ? `style="--c:${FAMILIAS[v].c}"` : ""}><b>${q.k === "fam" ? "<i></i>" : ""}${l}</b>${d ? `<small>${d}</small>` : ""}</button>`).join("")}</div>
+          ${paso ? '<button class="q-back" type="button" data-atras>Volver a la pregunta anterior</button>' : ""}`;
+        return;
+      }
+      const recs = recomendar();
+      const resumen = [resp.fam?.toLowerCase(), resp.mom === "Siempre" ? "para todo momento" : resp.mom === "Día" ? "de día" : "de noche"].filter(Boolean).join(", ");
+      $("#quiz").innerHTML = `${barra}<div class="q-title">Para vos: ${resumen}</div>
+        <div class="results">${recs.map((p) => tarjeta(p, `<span class="why">${p.familias.join(" y ").toLowerCase().replace(/^./, (c) => c.toUpperCase())}, ${momento(p).toLowerCase()}${p.duracion ? ", dura " + p.duracion : ""}</span>`)).join("")}</div>
+        <div class="results-foot"><a class="btn btn-azul" data-clic="test-asesoramiento" href="${wa(`Hola! Hice el test en la web (${resumen}) y me salieron: ${recs.map((p) => p.nombre).join(", ")}. ¿Cuál me recomiendan?`)}" target="_blank" rel="noopener noreferrer">Preguntar cuál me conviene</a><button class="btn btn-borde" type="button" data-reset>Hacer el test de nuevo</button></div>`;
+    }
+    $("#quiz").addEventListener("click", (e) => {
+      const o = e.target.closest("[data-resp]");
+      if (o) { resp[preguntas[paso].k] = o.dataset.resp; paso++; pintarQuiz(); $("#quiz").querySelector("button")?.focus({ preventScroll: true }); return; }
+      if (e.target.closest("[data-atras]")) { paso = Math.max(0, paso - 1); pintarQuiz(); }
+      if (e.target.closest("[data-reset]")) { resp = {}; paso = 0; pintarQuiz(); }
+    });
+
+    /* ───────── Eventos globales ───────── */
+    document.addEventListener("click", (e) => {
+      const add = e.target.closest("[data-add]");
+      if (add) { e.preventDefault(); agregar(add.dataset.add, add.classList.contains("add") ? add : null); return; }
+      const op = e.target.closest("[data-open]");
+      if (op) { ficha(op.dataset.open); return; }
+      const hb = e.target.closest(".hb");
+      if (hb) { e.preventDefault(); ficha(hb.getAttribute("href").split("/")[1]); return; }
+      if (e.target.closest("[data-close]") || e.target.id === "scrim") { cerrar(); if (e.target.closest("#pedido-foot [data-close]")) $("#catalogo").scrollIntoView(); return; }
+      const mas = e.target.closest("[data-mas]"), menos = e.target.closest("[data-menos]");
+      if (mas) { pedido[mas.dataset.mas]++; guardar("flame-pedido", pedido); pintarPedido(); return; }
+      if (menos) { const id = menos.dataset.menos; pedido[id]--; if (pedido[id] <= 0) delete pedido[id]; guardar("flame-pedido", pedido); pintarPedido(); return; }
+      if (e.target.closest("[data-vaciar]")) { pedido = {}; guardar("flame-pedido", pedido); pintarPedido(); return; }
+      if (e.target.closest("#bag-btn") || e.target.closest("#mbar")) { pintarPedido(); abrir($("#pedido")); return; }
+      const sh = e.target.closest("[data-share]");
+      if (sh) {
+        const url = location.origin + location.pathname + "#perfume/" + sh.dataset.share;
+        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("Link copiado"), () => { window.prompt("Copiá este link:", url); });
+      }
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".sheet.on")) cerrar(); });
+    function rutaHash() { const m = location.hash.match(/^#perfume\/(.+)$/); if (m && porId[m[1]]) ficha(m[1]); }
+    window.addEventListener("hashchange", rutaHash);
+
+    if (BF_ON) {
+      document.body.classList.add("bf");
+      $("#topbar").innerHTML = "<strong>Precios de Black Friday hasta el lunes 7/12:</strong> 5% OFF en CABA y GBA y envío gratis a todo el país desde $120.000.";
+      $("#rows-envio").insertAdjacentHTML("afterbegin", "<div><dt>Black Friday</dt><dd>Del 27/11 al 7/12: 5% OFF en CABA y GBA y envío gratis a todo el país en compras desde $120.000.</dd></div>");
+    }
+    if (NAV_ON) {
+      document.body.classList.add("navidad");
+      const fechas = NAV_INTERIOR ? "Interior: pedí hasta el 10/12. CABA y GBA: hasta el 22/12, con entrega en el día." : "CABA y GBA: pedí hasta el 22/12 y te llega en el día.";
+      $("#topbar").innerHTML = "<strong>Regalos de Navidad.</strong> " + fechas;
+      document.querySelector(".hero h1").insertAdjacentHTML("beforebegin", `<p class="bf-chip nav-chip">Regalos de Navidad. ${fechas}</p>`);
+      document.querySelector(".quick .q-main").insertAdjacentHTML("afterend", '<a href="#regalos">Regalos por presupuesto</a>');
+      $("#reg-sub").textContent = "Elegí cuánto querés gastar. " + fechas;
+      $("#rows-envio").insertAdjacentHTML("afterbegin", `<div><dt>Navidad</dt><dd>${fechas}</dd></div>`);
+    }
+    pintarGrid(); pintarQuiz(); pintarPedido(); rutaHash();
+    window.FLAME_OK = true;
+  </script>
+  <script>
+    // Red de seguridad: si el código del catálogo tiene un error (por ejemplo, una coma o comilla que falta),
+    // en vez de dejar el catálogo vacío mostramos un aviso con WhatsApp. Este bloque va aparte a propósito.
+    window.addEventListener("load", function () {
+      var g = document.getElementById("grid");
+      if (window.FLAME_OK || !g || g.children.length) return;
+      g.style.display = "block";
+      g.innerHTML = '<div style="max-width:560px;margin:24px auto;padding:28px 24px;border-radius:18px;background:#FFFFFF;border:1px solid rgba(27,26,34,.12);text-align:center;color:#1B1A22;font-family:inherit">' +
+        '<p style="font-size:20px;font-weight:700;margin:0 0 8px">Estamos actualizando el catálogo</p>' +
+        '<p style="margin:0 0 18px;color:#66656E">Volvé en unos minutos o escribinos y te pasamos precios y stock al toque.</p>' +
+        '<a href="https://wa.me/541165955116?text=Hola!%20Quiero%20consultar%20por%20un%20perfume" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#FF7A2F;color:#FFFFFF;font-weight:700;text-decoration:none">Escribinos por WhatsApp</a></div>';
+    });
+  </script>
+</body>
+</html>
