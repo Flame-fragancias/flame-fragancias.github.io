@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FLAME Fragancias</title>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>FLAME Fragancias</title>
 <script>
-  var p = location.pathname;
-  var viejo = "/Flame-fragancias-catalogo";
-  location.replace("/" + (p.indexOf(viejo) === 0 ? p.slice(viejo.length).replace(/^\//, "") : "") + location.search + location.hash);
+  /* Los links viejos (/Flame-fragancias-catalogo/...) pasan a la dirección nueva. Siempre dentro de esta web:
+     se sacan todas las barras del principio para que nadie pueda armar un link nuestro que termine en otro sitio. */
+  var p = location.pathname, viejo = "/Flame-fragancias-catalogo";
+  var resto = p.indexOf(viejo + "/") === 0 ? p.slice(viejo.length).replace(/^[\/\\]+/, "") : "";
+  location.replace(location.origin + "/" + resto + location.search + location.hash);
 </script></head>
-<body style="font-family:sans-serif;background:#EFEEEA;padding:24px"><p><a href="/">Ir a FLAME Fragancias</a></p></body></html>
+<body style="font-family:sans-serif;background:#fff;color:#1B1A22;padding:24px"><p><a href="/">Ir a FLAME Fragancias</a></p></body></html>
