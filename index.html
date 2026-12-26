@@ -494,32 +494,33 @@
     .pagar button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
     .pagar button[aria-pressed="true"] small { color: rgba(255, 255, 255, .78); }
     .total-nota { margin: -6px 0 12px; font-size: 14.5px; color: var(--grafito); }
-    /* Portada baja y catálogo enseguida: la lista de perfumes se ve sin bajar casi nada */
-    .hero-grid { padding: 26px 0; grid-template-columns: 1.25fr .75fr; }
-    .hero h1 { font-size: clamp(46px, 5.6vw, 76px); }
-    .hero-sub { margin-top: 12px; text-wrap: balance; }
-    .hero-actions { margin-top: 18px; }
-    .hero-art { aspect-ratio: auto; height: 236px; width: min(100%, 420px); justify-self: end; }
-    .tarj { left: 0; top: 14px; width: auto; height: 200px; border-radius: 20px; transform: rotate(-5deg); }
-    .tarj-logo { font-size: 22px; } .tarj-pie { font-size: 16px; } .tarj-pie b { font-size: 38px; }
-    .hb-1 { width: 146px; height: 164px; right: 0; bottom: 0; border-radius: 16px; }
-    .hb-1 span { padding: 0 11px 9px; font-size: 14px; }
-    .hb-2 { display: none; }
-    #catalogo { padding-top: 26px; }
-    #catalogo .sec-head { margin-bottom: 8px; }
-    #catalogo .sec-head h2 { font-size: 34px; }
-    #catalogo .tools { margin-bottom: 10px; }
-    #catalogo .cat-info { margin-bottom: 8px; }
-    .datos { border-top: 1px solid var(--linea); margin-top: var(--sec); }
+    /* Dos pantallas antes de la lista: la portada llena la primera; los datos y cómo pagar, la segunda. */
+    .hero-grid { min-height: clamp(520px, calc(100svh - 96px), 800px); padding: 32px 0; }
+    .hero h1 { font-size: clamp(56px, 7.4vw, 104px); }
+    .hero-art { aspect-ratio: 1.2; }
+    .tarj { top: 14%; }
+    .datos { border-top: 0; margin-top: 0; }
+    #pagos { padding-top: clamp(32px, 4.8vw, 66px); }
+    #pagos .pago { padding: clamp(20px, 2.4vw, 30px); }
+    #pagos .pago h3 { margin-top: 20px; }
+    #catalogo { padding-top: clamp(36px, 5.4vw, 74px); }
+    #catalogo .sec-head { margin-bottom: 12px; }
+    #catalogo .sec-head h2 { font-size: clamp(34px, 4vw, 48px); }
     @media (max-width: 760px) {
-      .hero-grid { grid-template-columns: 1fr; padding: 18px 0 20px; }
-      .hero h1 { font-size: clamp(38px, 11.4vw, 60px); }
-      .hero-sub { margin-top: 8px; font-size: 16px; }
-      .hero-actions { margin-top: 14px; gap: 8px; flex-wrap: nowrap; }
-      .hero-actions .btn { min-height: 46px; padding: 0 10px; font-size: 15px; }
-      .hero-art { display: none; }
-      #catalogo { padding-top: 14px; }
-      #catalogo .sec-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+      .hero-grid { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 22px; min-height: clamp(560px, calc(100svh - 115px), 780px); padding: 28px 0 26px; }
+      .hero h1 { font-size: clamp(46px, calc(20vw - 11px), 92px); }
+      .hero-sub { margin-top: 16px; font-size: 18.5px; }
+      .hero-actions { margin-top: 20px; flex-wrap: nowrap; gap: 8px; }
+      .hero-actions .btn { padding: 0 10px; }
+      .hero-art { display: block; aspect-ratio: auto; width: min(100%, calc((100svh - 480px) * 1.5), 440px); min-width: 270px; height: auto; aspect-ratio: 1.45; margin: auto; }
+      .tarj { left: 0; top: 8%; width: 90%; border-radius: 20px; transform: rotate(-5deg); }
+      .tarj .huella { left: auto; top: auto; inset: -38% -16% auto auto; width: 78%; height: 176%; }
+      .hb { position: absolute; }
+      .hb-1 { width: 40%; height: auto; right: 0; bottom: 0; top: auto; }
+      .hb-2 { display: none; }
+      #pagos .pago { padding: 18px 20px; }
+      #pagos .pago h3 { margin-top: 14px; }
+      #pagos .sec-head { margin-bottom: 16px; }
       #catalogo .tools { padding-top: 0; }
       .pagos { grid-template-columns: 1fr; gap: 10px; }
       .pago h3 { margin-top: 16px; }
@@ -583,7 +584,7 @@
       <div class="wrap hero-grid">
         <div>
           <h1>Tu perfume, en 3 cuotas</h1>
-          <p class="hero-sub">Con interés, con tarjeta de crédito. O de contado, al precio que ves.</p>
+          <p class="hero-sub">Con interés, con tarjeta de crédito. O de contado, al precio que ves en cada perfume.</p>
           <div class="hero-actions">
             <a class="btn btn-tinta" href="#catalogo">Ver perfumes</a>
             <a class="btn btn-borde" id="hero-dos" href="#pagos">Cómo son las cuotas</a>
@@ -592,6 +593,33 @@
         <div class="hero-art">
           <div class="tarj" aria-hidden="true"><svg class="huella" id="huella" viewBox="-170 -200 340 400"></svg><span class="tarj-logo">FLAME</span><i class="tarj-chip"></i><span class="tarj-pie"><b>3 cuotas</b>con interés</span></div>
           <!-- acá van los tres perfumes de portada -->
+        </div>
+      </div>
+    </section>
+
+    <section class="datos" aria-label="Por qué comprar en FLAME">
+      <ul class="wrap">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9.5h4l4 3.5v3h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span>Envío gratis en CABA y GBA<small>Al resto del país, a calcular</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v13H4zM8 8V4h8v4M8.5 14.5l2.5 2.5 4.5-5"/></svg><span>Sellados de fábrica<small>En su caja, con código de lote</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>3 cuotas con interés<small>Con tarjeta de crédito</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg><span>Te ayudamos a elegir<small>Escribinos por WhatsApp</small></span></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="pagos" aria-labelledby="pagos-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="pagos-title">De contado o en 3 cuotas</h2></div>
+        <div class="pagos">
+          <div class="pago">
+            <div class="pago-bar" aria-hidden="true"><i></i></div>
+            <h3>De contado</h3>
+            <p>Pagás el precio que ves en cada perfume, sin nada más. Por transferencia o Mercado Pago.</p>
+          </div>
+          <div class="pago pago-cuo">
+            <div class="pago-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>En 3 cuotas con interés</h3>
+            <p>Con tarjeta de crédito, por Mercado Pago. El total es más alto que de contado, y el valor de cada cuota lo ves antes de confirmar el pago.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -626,33 +654,6 @@
         <div class="cat-info"><span id="count" role="status"></span><button class="limpiar" id="limpiar" type="button" hidden>Limpiar filtros</button></div>
         <div class="grid" id="grid"></div>
         <noscript><p>Para ver el catálogo activá JavaScript, o escribinos por WhatsApp al +54 11 6595-5116.</p></noscript>
-      </div>
-    </section>
-
-    <section class="datos" aria-label="Por qué comprar en FLAME">
-      <ul class="wrap">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9.5h4l4 3.5v3h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span>Envío gratis en CABA y GBA<small>Al resto del país, a calcular</small></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v13H4zM8 8V4h8v4M8.5 14.5l2.5 2.5 4.5-5"/></svg><span>Sellados de fábrica<small>En su caja, con código de lote</small></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>3 cuotas con interés<small>Con tarjeta de crédito</small></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg><span>Te ayudamos a elegir<small>Escribinos por WhatsApp</small></span></li>
-      </ul>
-    </section>
-
-    <section class="sec" id="pagos" aria-labelledby="pagos-title">
-      <div class="wrap">
-        <div class="sec-head"><h2 id="pagos-title">De contado o en 3 cuotas</h2></div>
-        <div class="pagos">
-          <div class="pago">
-            <div class="pago-bar" aria-hidden="true"><i></i></div>
-            <h3>De contado</h3>
-            <p>Pagás el precio que ves en cada perfume, sin nada más. Por transferencia o Mercado Pago.</p>
-          </div>
-          <div class="pago pago-cuo">
-            <div class="pago-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <h3>En 3 cuotas con interés</h3>
-            <p>Con tarjeta de crédito, por Mercado Pago. El total es más alto que de contado, y el valor de cada cuota lo ves antes de confirmar el pago.</p>
-          </div>
-        </div>
       </div>
     </section>
 
