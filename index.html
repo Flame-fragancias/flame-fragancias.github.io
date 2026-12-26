@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#1B1A22">
   <meta name="color-scheme" content="only light">
   <title>FLAME Fragancias | Perfumes árabes, de diseñador y nicho</title>
-  <meta name="description" content="Perfumes árabes, de diseñador y nicho, sellados de fábrica. Encontrá tu perfume por estilo, armá tu pedido y lo coordinamos por WhatsApp. Envío gratis en CABA y GBA.">
+  <meta name="description" content="Perfumes árabes, de diseñador y nicho, sellados de fábrica. Pagá de contado o en 3 cuotas con interés con tarjeta de crédito. Envío gratis en CABA y GBA.">
   <link rel="canonical" href="https://flame-fragancias.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FLAME Fragancias">
@@ -454,6 +454,80 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
+    /* CUOTAS: tarjeta de la portada, sección de pagos y línea de cuotas en cada perfume */
+    .hero h1 { font-size: clamp(46px, 7.2vw, 98px); }
+    .tarj { position: absolute; left: 3%; top: 17%; width: 94%; aspect-ratio: 1.586; border-radius: 26px; background: var(--tinta); color: #fff; overflow: hidden; transform: rotate(-7deg); }
+    .tarj .huella { inset: -38% -16% auto auto; width: 78%; height: 176%; }
+    .tarj .huella path { stroke: var(--brasa); opacity: .8; }
+    .tarj .huella path:nth-child(3n) { stroke: #fff; opacity: .55; }
+    .tarj-logo { position: absolute; left: 6%; top: 8%; font-weight: 800; font-size: clamp(20px, 2.3vw, 30px); letter-spacing: -.02em; }
+    .tarj-chip { position: absolute; left: 6%; top: 33%; width: 11%; aspect-ratio: 1.3; border-radius: 8px; background: var(--brasa); }
+    .tarj-pie { position: absolute; left: 6%; bottom: 8%; font-size: clamp(16px, 1.5vw, 20px); font-weight: 600; line-height: 1.1; }
+    .tarj-pie b { display: block; font-size: clamp(34px, 4.2vw, 58px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+    .hb-1 { width: 40%; height: 46%; left: auto; right: 0; top: auto; bottom: -3%; }
+    .hb-2 { width: 32%; height: 37%; right: 2%; top: -3%; }
+    .hb-3 { display: none; }
+    .pagos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pago { border-radius: 22px; background: var(--suave); padding: clamp(20px, 3vw, 34px); }
+    .pago-cuo { background: var(--tinta); color: #fff; }
+    .pago h3 { font-size: clamp(25px, 3vw, 36px); font-weight: 800; line-height: 1; letter-spacing: -.025em; margin-top: 24px; }
+    .pago p { margin-top: 10px; max-width: 30em; }
+    .pago-bar { display: flex; gap: 8px; }
+    .pago-bar i { flex: 1; height: 34px; border-radius: 9px; background: var(--tinta); }
+    .pago-cuo .pago-bar i { background: var(--brasa); }
+    .price small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--grafito); }
+    .cuo { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 10px; border-radius: 10px; background: #FFE9DC; color: var(--tinta); font-size: 14px; line-height: 1.25; }
+    .cuo svg { width: 19px; height: 19px; flex: none; }
+    .cuo b { font-weight: 700; }
+    .card-foot { flex-wrap: wrap; }
+    .card-foot .price { line-height: 1.15; flex: 1 1 0; }
+    .card-foot .cuo { order: 3; flex: 1 0 100%; }
+    .xc .cuo { background: #fff; }
+    .f-price small { font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--grafito); }
+    .f-cuo { margin-top: 12px; padding: 12px 14px; font-size: 15px; }
+    .f-cuo svg { width: 24px; height: 24px; }
+    .pagar { border: 0; margin: 22px 0 0; padding: 0; min-width: 0; }
+    .pagar legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+    .pagar div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pagar button { min-height: 60px; border-radius: var(--r-btn); border: 1.5px solid var(--linea-fuerte); background: var(--blanco); padding: 9px 12px; text-align: left; font-weight: 700; line-height: 1.2; }
+    .pagar button small { display: block; font-size: 14px; font-weight: 400; color: var(--grafito); margin-top: 2px; }
+    .pagar button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+    .pagar button[aria-pressed="true"] small { color: rgba(255, 255, 255, .78); }
+    .total-nota { margin: -6px 0 12px; font-size: 14.5px; color: var(--grafito); }
+    /* Portada baja y catálogo enseguida: la lista de perfumes se ve sin bajar casi nada */
+    .hero-grid { padding: 26px 0; grid-template-columns: 1.25fr .75fr; }
+    .hero h1 { font-size: clamp(46px, 5.6vw, 76px); }
+    .hero-sub { margin-top: 12px; text-wrap: balance; }
+    .hero-actions { margin-top: 18px; }
+    .hero-art { aspect-ratio: auto; height: 236px; width: min(100%, 420px); justify-self: end; }
+    .tarj { left: 0; top: 14px; width: auto; height: 200px; border-radius: 20px; transform: rotate(-5deg); }
+    .tarj-logo { font-size: 22px; } .tarj-pie { font-size: 16px; } .tarj-pie b { font-size: 38px; }
+    .hb-1 { width: 146px; height: 164px; right: 0; bottom: 0; border-radius: 16px; }
+    .hb-1 span { padding: 0 11px 9px; font-size: 14px; }
+    .hb-2 { display: none; }
+    #catalogo { padding-top: 26px; }
+    #catalogo .sec-head { margin-bottom: 8px; }
+    #catalogo .sec-head h2 { font-size: 34px; }
+    #catalogo .tools { margin-bottom: 10px; }
+    #catalogo .cat-info { margin-bottom: 8px; }
+    .datos { border-top: 1px solid var(--linea); margin-top: var(--sec); }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; padding: 18px 0 20px; }
+      .hero h1 { font-size: clamp(38px, 11.4vw, 60px); }
+      .hero-sub { margin-top: 8px; font-size: 16px; }
+      .hero-actions { margin-top: 14px; gap: 8px; flex-wrap: nowrap; }
+      .hero-actions .btn { min-height: 46px; padding: 0 10px; font-size: 15px; }
+      .hero-art { display: none; }
+      #catalogo { padding-top: 14px; }
+      #catalogo .sec-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+      #catalogo .tools { padding-top: 0; }
+      .pagos { grid-template-columns: 1fr; gap: 10px; }
+      .pago h3 { margin-top: 16px; }
+      .pago-bar i { height: 26px; }
+      .grid .card-foot, .rail > .card .card-foot { flex-wrap: nowrap; }
+      .grid .card-foot > *, .rail > .card .card-foot > * { order: 0; flex: none; }
+      .cuo { padding: 7px 9px; gap: 7px; }
+    }
   </style>
   <!-- Metricool: visitas y clics en botones de WhatsApp (páginas "?clic=..."). Solo cuenta en la web publicada. -->
   <script>
@@ -480,7 +554,7 @@
 </head>
 <body>
   <a class="saltar" href="#catalogo">Ir al catálogo</a>
-  <div class="topbar" id="topbar"><strong>Envío gratis en CABA y GBA.</strong> Al resto del país, desde $15.000.</div>
+  <div class="topbar" id="topbar"><strong>3 cuotas con interés con tarjeta.</strong> Envío gratis en CABA y GBA.</div>
 
   <header class="header">
     <div class="wrap header-in">
@@ -490,6 +564,7 @@
       </a>
       <nav class="nav" aria-label="Secciones">
         <a href="#catalogo">Catálogo</a>
+        <a href="#pagos">Cuotas</a>
         <a href="#test">Encontrá tu perfume</a>
         <a href="#como-comprar">Cómo comprar</a>
         <a href="#mayorista">Mayorista</a>
@@ -507,18 +582,50 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="hero-nota solo-reyes" id="reyes-nota" hidden></p>
-          <h1>El arte de dejar huella</h1>
-          <p class="hero-sub">Perfumes árabes, de diseñador y nicho, sellados de fábrica. Armás tu pedido acá y lo coordinamos por WhatsApp.</p>
+          <h1>Tu perfume, en 3 cuotas</h1>
+          <p class="hero-sub">Con interés, con tarjeta de crédito. O de contado, al precio que ves.</p>
           <div class="hero-actions">
-            <a class="btn btn-tinta" id="hero-cta" href="#catalogo">Ver catálogo</a>
-            <a class="btn btn-borde" href="#test">Encontrá tu perfume</a>
+            <a class="btn btn-tinta" href="#catalogo">Ver perfumes</a>
+            <a class="btn btn-borde" id="hero-dos" href="#pagos">Cómo son las cuotas</a>
           </div>
         </div>
         <div class="hero-art">
-          <svg class="huella" id="huella" viewBox="-170 -200 340 400" aria-hidden="true"></svg>
+          <div class="tarj" aria-hidden="true"><svg class="huella" id="huella" viewBox="-170 -200 340 400"></svg><span class="tarj-logo">FLAME</span><i class="tarj-chip"></i><span class="tarj-pie"><b>3 cuotas</b>con interés</span></div>
           <!-- acá van los tres perfumes de portada -->
         </div>
+      </div>
+    </section>
+
+    <section class="sec" id="catalogo" aria-labelledby="cat-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="cat-title">Catálogo</h2>
+          </div>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="wrap">
+          <div class="tools-row">
+            <label class="search">
+              <span class="sr-only">Buscar perfume, marca o nota</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <input id="q" type="search" placeholder="Perfume, marca o nota" autocomplete="off" enterkeyhint="search" maxlength="60">
+            </label>
+            <span class="sort-w"><select class="sel" id="sort" aria-label="Ordenar el catálogo">
+              <option value="dest">Destacados</option>
+              <option value="asc">Menor precio</option>
+              <option value="desc">Mayor precio</option>
+              <option value="az">A a Z</option>
+            </select></span>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Filtros"></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="cat-info"><span id="count" role="status"></span><button class="limpiar" id="limpiar" type="button" hidden>Limpiar filtros</button></div>
+        <div class="grid" id="grid"></div>
+        <noscript><p>Para ver el catálogo activá JavaScript, o escribinos por WhatsApp al +54 11 6595-5116.</p></noscript>
       </div>
     </section>
 
@@ -526,9 +633,27 @@
       <ul class="wrap">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9.5h4l4 3.5v3h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span>Envío gratis en CABA y GBA<small>Al resto del país, a calcular</small></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v13H4zM8 8V4h8v4M8.5 14.5l2.5 2.5 4.5-5"/></svg><span>Sellados de fábrica<small>En su caja, con código de lote</small></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>Transferencia o Mercado Pago<small>Pagás con el stock confirmado</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>3 cuotas con interés<small>Con tarjeta de crédito</small></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg><span>Te ayudamos a elegir<small>Escribinos por WhatsApp</small></span></li>
       </ul>
+    </section>
+
+    <section class="sec" id="pagos" aria-labelledby="pagos-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="pagos-title">De contado o en 3 cuotas</h2></div>
+        <div class="pagos">
+          <div class="pago">
+            <div class="pago-bar" aria-hidden="true"><i></i></div>
+            <h3>De contado</h3>
+            <p>Pagás el precio que ves en cada perfume, sin nada más. Por transferencia o Mercado Pago.</p>
+          </div>
+          <div class="pago pago-cuo">
+            <div class="pago-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>En 3 cuotas con interés</h3>
+            <p>Con tarjeta de crédito, por Mercado Pago. El total es más alto que de contado, y el valor de cada cuota lo ves antes de confirmar el pago.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="sec solo-reyes" id="regalos" aria-labelledby="reg-title">
@@ -568,40 +693,6 @@
       <div class="rail" id="explora"></div>
     </section>
 
-    <section class="sec" id="catalogo" aria-labelledby="cat-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2 id="cat-title">Catálogo</h2>
-            <p>Buscá por nombre, marca o nota. Probá con “vainilla” o “café”.</p>
-          </div>
-        </div>
-      </div>
-      <div class="tools">
-        <div class="wrap">
-          <div class="tools-row">
-            <label class="search">
-              <span class="sr-only">Buscar perfume, marca o nota</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-              <input id="q" type="search" placeholder="Perfume, marca o nota" autocomplete="off" enterkeyhint="search" maxlength="60">
-            </label>
-            <span class="sort-w"><select class="sel" id="sort" aria-label="Ordenar el catálogo">
-              <option value="dest">Destacados</option>
-              <option value="asc">Menor precio</option>
-              <option value="desc">Mayor precio</option>
-              <option value="az">A a Z</option>
-            </select></span>
-          </div>
-          <div class="chips" id="chips" role="group" aria-label="Filtros"></div>
-        </div>
-      </div>
-      <div class="wrap">
-        <div class="cat-info"><span id="count" role="status"></span><button class="limpiar" id="limpiar" type="button" hidden>Limpiar filtros</button></div>
-        <div class="grid" id="grid"></div>
-        <noscript><p>Para ver el catálogo activá JavaScript, o escribinos por WhatsApp al +54 11 6595-5116.</p></noscript>
-      </div>
-    </section>
-
     <section class="test" id="test" aria-labelledby="test-title">
       <div class="wrap test-grid">
         <div>
@@ -618,7 +709,7 @@
         <ol class="steps">
           <li class="step"><h3>Armá tu pedido</h3><p>Tocá “Agregar” en los perfumes que quieras. Podés combinar marcas y estilos.</p></li>
           <li class="step"><h3>Envialo por WhatsApp</h3><p>Nos llega la lista completa. Confirmamos stock y te pasamos el total con envío.</p></li>
-          <li class="step"><h3>Pagá y recibilo</h3><p>Transferencia o Mercado Pago. En CABA llega en menos de 2 días; al interior, con seguimiento.</p></li>
+          <li class="step"><h3>Pagá y recibilo</h3><p>De contado o en 3 cuotas con interés, con tarjeta. En CABA llega en menos de 2 días; al interior, con seguimiento.</p></li>
         </ol>
       </div>
     </section>
@@ -665,7 +756,7 @@
         <div class="faq">
           <details><summary>¿Vienen en caja cerrada?</summary><p>Sí, vienen en su caja cerrada de fábrica. La única excepción es el Baccarat Rouge 540 tester, que viene sin caja (es el mismo perfume) y lo aclaramos en su ficha.</p></details>
           <details><summary>¿Cuánto tarda en llegar?</summary><p>En CABA, menos de 2 días; si pedís antes de las 13 h, te llega el mismo día. Fuera de Buenos Aires, entre 7 y 14 días hábiles.</p></details>
-          <details><summary>¿Cómo pago?</summary><p>Por transferencia, Mercado Pago o 3 cuotas con interés con tarjeta de crédito. Te pasamos los datos por WhatsApp cuando confirmamos tu pedido.</p></details>
+          <details><summary>¿Cómo pago?</summary><p>De contado, por transferencia o Mercado Pago, o en 3 cuotas con interés con tarjeta de crédito. En cuotas el total es más alto que de contado: te pasamos un link de Mercado Pago y ahí ves el valor de cada cuota antes de confirmar el pago. Los datos te llegan por WhatsApp cuando confirmamos tu pedido.</p></details>
           <details><summary>¿Hacen envíos al interior?</summary><p>Sí, a todo el país. En CABA y GBA es gratis. Al resto del país el envío se calcula según el destino (desde $15.000).</p></details>
           <details><summary>¿Qué diferencia hay entre árabes, diseñador y nicho?</summary><p>Los árabes son de casas de Medio Oriente como Lattafa, Armaf o Afnan: duran mucho y tienen precios accesibles. Los de diseñador son de marcas de moda como Dior, Armani o Paco Rabanne. Los nicho son de casas especializadas en perfumería, como Creed o Xerjoff, con producción más chica y materias primas más caras.</p></details>
           <details><summary>¿Qué pasa si el perfume no está en stock?</summary><p>Te avisamos por WhatsApp cuando confirmamos el pedido, antes de que pagues, y te recomendamos opciones parecidas. En cada ficha te mostramos los parecidos que tenemos.</p></details>
@@ -684,7 +775,7 @@
           <a data-clic="footer" href="https://wa.me/541165955116" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </nav>
       </div>
-      <small>© <span id="anio">2026</span> FLAME Fragancias. Precios en pesos argentinos para pago por transferencia o Mercado Pago. Las imágenes son de referencia.</small>
+      <small>© <span id="anio">2026</span> FLAME Fragancias. Precios de contado en pesos argentinos, por transferencia o Mercado Pago. En 3 cuotas con interés el total es más alto. Las imágenes son de referencia.</small>
     </div>
   </footer>
 
@@ -1457,6 +1548,9 @@
     const REYES = { hasta: "2027-01-07T00:00:00-03:00", limite: "" };
     const REYES_ON = Date.now() < Date.parse(REYES.hasta);
 
+    /* CUOTAS: el texto que se repite en cada perfume. Si cambia la cantidad de cuotas, se cambia acá (y en los textos fijos de la portada y de pagos). */
+    const CUOTAS = "3 cuotas con interés";
+
     /* PRECIOS ESPECIALES: pisan al precio de la lista de arriba cuando son más bajos. No tienen fecha de fin.
        Para volver a los precios de lista: PRECIOS_NAV_ON = false. NAV_EXCLUIR: perfumes que van siempre a precio de lista. */
     const PRECIOS_BF = {"Le Beau Paradise Garden (125 ml)":  234900, "Stronger With You Powerfully":  262900, "Rose Prick EDP":  474900, "Miss Dior EDP":  206900, "Good Girl EDP (Clásico 80 ml)":  240900};
@@ -1478,6 +1572,8 @@
     const suave = () => (quieto() ? "auto" : "smooth");
     const lista = (arr) => { const t = arr.join(" y ").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
     const icoMas = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    const icoTarjeta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
+    const lineaCuotas = (clase = "") => `<p class="cuo${clase}">${icoTarjeta}<span>o en <b>${CUOTAS.replace('con ', 'con&nbsp;')}</b></span></p>`;
     const icoOk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     const icoWa = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${$("#wa-float path").getAttribute("d")}"/></svg>`;
 
@@ -1562,6 +1658,7 @@
       Object.entries(g).forEach(([id, n]) => { const p = porId.get(id); if (p && !p.out && Number.isInteger(n) && n > 0) pedido[id] = Math.min(n, TOPE); });
     })();
     let zona = leer("flame-zona", ""); if (!ZONAS.includes(zona)) zona = "";
+    let pago = leer("flame-pago", ""); if (!["contado", "cuotas"].includes(pago)) pago = "";
 
     /* ───────── Tarjetas ───────── */
     const foto = (p, alt, extra = 'loading="lazy"') => `<img src="${esc(p.img)}" data-fb="${esc(p.imgOld)}" alt="${esc(alt)}" ${extra} decoding="async" width="400" height="400">`;
@@ -1581,7 +1678,7 @@
         </button>
         <div class="card-foot">${p.out
           ? `<span class="price price-out">Sin stock</span><a class="add add-out" data-clic="avisame-${p.id}" href="${avisame(p)}" target="_blank" rel="noopener noreferrer" aria-label="Avisame cuando vuelva ${esc(p.nombre)}">Avisame</a>`
-          : `<span class="price">${plata(p.precio)}</span>${botonAdd(p)}`}</div>
+          : `<span class="price">${plata(p.precio)} <small>contado</small></span>${lineaCuotas()}${botonAdd(p)}`}</div>
       </article>`;
     }
 
@@ -1620,7 +1717,7 @@
           <span class="x-name">${nom(p)}</span><span class="x-brand">${esc(p.marca)}${p.duracion ? ", dura " + p.duracion : ""}</span>
           ${p.notas ? `<dl>${Object.entries(p.notas).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(corta(v))}</dd></div>`).join("")}</dl>` : ""}
         </button>
-        <div class="card-foot"><span class="price">${plata(p.precio)}</span>${botonAdd(p)}</div>
+        <div class="card-foot"><span class="price">${plata(p.precio)} <small>contado</small></span>${lineaCuotas()}${botonAdd(p)}</div>
       </article>`).join("");
     document.querySelectorAll(".flechas").forEach((f) => {
       const cual = f.dataset.rail === "explora" ? "" : " regalos";
@@ -1646,9 +1743,7 @@
       const limite = REYES.limite ? " " + REYES.limite : "";
       document.body.classList.add("reyes");
       $("#topbar").innerHTML = `<strong>Reyes es el miércoles 6 de enero.</strong> Envío gratis en CABA y GBA.${esc(limite)}`;
-      $("#reyes-nota").hidden = false;
-      $("#reyes-nota").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v10H4zM2.5 7h19v4h-19zM12 7v14M12 7S10.5 2.5 8 2.5 5.5 7 8 7h4Zm0 0s1.500-4.500 4-4.500S18.500 7 16 7h-4Z"/></svg>Regalos para el 6 de enero';
-      $("#hero-cta").textContent = "Ver regalos de Reyes"; $("#hero-cta").href = "#regalos";
+      $("#hero-dos").textContent = "Regalos de Reyes"; $("#hero-dos").href = "#regalos";
       $("#reg-sub").textContent = "Elegí para quién es y cuánto querés gastar. Fuera de CABA y GBA el envío tarda de 7 a 14 días hábiles: si es para Reyes, consultanos antes de pedir." + limite;
       $("#rows-envio").insertAdjacentHTML("afterbegin", `<div><dt>Para Reyes</dt><dd>${REYES.limite ? esc(REYES.limite) : "Si es un regalo para el 6 de enero, contanos dónde estás y te decimos si llega."}</dd></div>`);
       pintarRegalos();
@@ -1675,11 +1770,10 @@
     $("#sv").addEventListener("click", (e) => { const b = e.target.closest("[data-sv]"); if (!b) return; if (b.dataset.sv === "x") verHistoria(-1); else verHistoria(Math.max(0, svI + Number(b.dataset.sv))); });
 
     /* ───────── Filtros ───────── */
-    const estado = { q: "", origen: null, para: null, familia: null, precio: null, orden: "dest" };
+    const estado = { q: "", origen: null, para: null, familia: null, orden: "dest" };
     const grupos = [
       ["origen", [["Árabe", "Árabes"], ["Diseñador", "Diseñador"], ["Nicho", "Nicho"]]],
       ["para", [["Él", "Para él"], ["Ella", "Para ella"], ["Unisex", "Unisex"]]],
-      ["precio", RANGOS.map(([l], k) => [String(k), l.replace(/\.000/g, " mil").replace(/^(\$\d+) mil a/, "$1 a")])],
       ["familia", Object.keys(FAMILIAS).map((f) => [f, f])]
     ];
     $("#chips").innerHTML = grupos.map(([g, ops], k) => (k ? '<span class="chip-sep" aria-hidden="true"></span>' : "") + ops.map(([v, l]) =>
@@ -1687,16 +1781,15 @@
     function pintarChips() {
       document.querySelectorAll("#chips .chip").forEach((b) => b.setAttribute("aria-pressed", estado[b.dataset.g] === b.dataset.v));
       document.querySelectorAll("#familias .seg").forEach((b) => b.setAttribute("aria-pressed", estado.familia === b.dataset.fam));
-      $("#limpiar").hidden = !(estado.origen || estado.para || estado.familia || estado.precio || estado.q);
+      $("#limpiar").hidden = !(estado.origen || estado.para || estado.familia || estado.q);
     }
     function filtrar() {
-      const q = norm(estado.q).trim(), r = estado.precio && RANGOS[estado.precio], o = estado.orden;
+      const q = norm(estado.q).trim(), o = estado.orden;
       const peso = (p) => p.hot * 2 + p.nuevo + (p.antes ? 3 : 0);
       return catalogo.filter((p) =>
         (!estado.origen || p.origen === estado.origen) &&
         (!estado.para || p.para === estado.para || (estado.para !== "Unisex" && p.para === "Unisex")) &&
         (!estado.familia || p.familias.includes(estado.familia)) &&
-        (!r || (!p.out && p.precio > r[1] && p.precio <= r[2])) &&
         (!q || q.split(/\s+/).every((w) => p.texto.includes(w))))
         .sort((a, b) => (a.out - b.out) ||
           (o === "asc" ? a.precio - b.precio : o === "desc" ? b.precio - a.precio : o === "az" ? a.nombre.localeCompare(b.nombre, "es") : (peso(b) - peso(a)) || a.i - b.i));
@@ -1712,7 +1805,7 @@
         `<div class="empty"><p>No encontramos perfumes con esos filtros. Probá sacar alguno o escribinos: si no lo tenemos, te recomendamos uno parecido.</p><a class="btn btn-brasa" data-clic="busqueda-sin-resultado" href="${wa(`Hola! Busco un perfume ${estado.q ? "tipo " + estado.q + " " : ""}y no lo encontré en la web. ¿Me recomiendan algo?`)}" target="_blank" rel="noopener noreferrer">${icoWa}Preguntar por WhatsApp</a></div>`;
       pintarChips();
     }
-    function limpiar() { estado.origen = estado.para = estado.familia = estado.precio = null; estado.q = ""; $("#q").value = ""; pintarGrid(); }
+    function limpiar() { estado.origen = estado.para = estado.familia = null; estado.q = ""; $("#q").value = ""; pintarGrid(); }
     /* Al filtrar con la barra pegada arriba, los resultados arrancan desde el principio. */
     function alCatalogo() { const t = $(".tools"), y = $(".cat-info").getBoundingClientRect().top; if (y < t.getBoundingClientRect().bottom) window.scrollBy({ top: y - t.offsetHeight - $(".header").offsetHeight - 12, behavior: "auto" }); }
     let tq;
@@ -1766,7 +1859,8 @@
       const extra = [];
       if (hayMayorista()) extra.push(`Descuento mayorista aplicado (${unidades()} unidades)`);
       if (zona) extra.push(`Envío a: ${zona}${envioGratis() ? " (gratis)" : ""}`);
-      return `Hola FLAME! Quiero hacer este pedido (lo armé en la web):\n\n${lineas.join("\n")}\n\nTotal: ${plata(total())}${extra.length ? "\n" + extra.join("\n") : ""}\n\n¿Me confirman stock y cómo sigo?`;
+      if (pago) extra.push(pago === "cuotas" ? `Pago: ${CUOTAS}, con tarjeta de crédito` : "Pago: de contado");
+      return `Hola FLAME! Quiero hacer este pedido (lo armé en la web):\n\n${lineas.join("\n")}\n\nTotal${pago === "cuotas" ? " de contado" : ""}: ${plata(total())}${extra.length ? "\n" + extra.join("\n") : ""}\n\n¿Me confirman stock y cómo sigo?`;
     }
     function pintarPedido() {
       const n = unidades(), t = `${n} ${n === 1 ? "perfume" : "perfumes"}`;
@@ -1791,9 +1885,11 @@
         `<div class="zona"><label for="zona">¿A dónde lo enviamos?</label>
           <select class="sel" id="zona"><option value="">Elegí tu zona</option>${ZONAS.map((z) => `<option${z === zona ? " selected" : ""}>${z}</option>`).join("")}</select>
           <p>${!zona ? "En CABA y GBA el envío es gratis." : envioGratis() ? "Envío gratis." : "El envío lo calculamos según tu ciudad (desde $15.000) y te lo pasamos por WhatsApp."}</p></div>
+        <fieldset class="pagar"><legend>¿Cómo querés pagar?</legend><div><button type="button" data-pago="contado" aria-pressed="${pago === "contado"}">De contado<small>Transferencia o Mercado Pago</small></button><button type="button" data-pago="cuotas" aria-pressed="${pago === "cuotas"}">3 cuotas<small>Con interés, con tarjeta</small></button></div></fieldset>
         ${zona || hayMayorista() ? `<div class="resumen">${subtotal() > total() ? `<div><span>Subtotal</span><span>${plata(subtotal())}</span></div><div class="ok"><span>Descuento mayorista</span><span>−${plata(subtotal() - total())}</span></div>` : ""}${zona ? `<div${envioGratis() ? ' class="ok"' : ""}><span>Envío</span><span>${envioGratis() ? "Gratis" : "A calcular"}</span></div>` : ""}</div>` : ""}
         ${falta ? `<p class="mayo-hint">Sumá ${falta} ${falta === 1 ? "perfume más" : "perfumes más"} y tenés precio mayorista.</p>` : n >= 6 && n < 12 ? `<p class="mayo-hint">Con ${12 - n} más, los árabes pasan a 10% OFF.</p>` : ""}`;
-      $("#pedido-foot").innerHTML = `<div class="total"><span>Total (${t})</span><b>${plata(total())}</b></div>
+      $("#pedido-foot").innerHTML = `<div class="total"><span>Total${pago === "cuotas" ? " de contado" : ""} (${t})</span><b>${plata(total())}</b></div>
+        ${pago === "cuotas" ? '<p class="total-nota">En 3 cuotas el total es más alto. El valor de cada cuota lo ves en Mercado Pago antes de confirmar el pago.</p>' : ""}
         <div class="foot-actions"><a class="btn btn-brasa" id="enviar" data-clic="enviar-pedido" href="${wa(mensajePedido())}" target="_blank" rel="noopener noreferrer">${icoWa}Enviar pedido por WhatsApp</a>
         <p class="foot-nota">Se abre WhatsApp con tu lista. Confirmamos stock y total antes de que pagues.</p>
         <button class="clear" type="button" data-vaciar>Vaciar el pedido</button></div>`;
@@ -1833,7 +1929,8 @@
         <div class="f-img">${foto(p, `${p.nombre} de ${p.marca}`, "")}</div>
         <h3 class="f-name" id="f-name">${nom(p)}</h3>
         <p class="f-brand">${esc(p.marca)}</p>
-        <p class="f-price">${p.out ? "Sin stock por ahora" : `${p.antes ? `<s class="antes">${plata(p.antes)}</s> ` : ""}${plata(p.precio)}`}</p>
+        <p class="f-price">${p.out ? "Sin stock por ahora" : `${p.antes ? `<s class="antes">${plata(p.antes)}</s> ` : ""}${plata(p.precio)} <small>de contado</small>`}</p>
+        ${p.out ? "" : `<p class="cuo f-cuo">${icoTarjeta}<span>o en <b>${CUOTAS}</b> con tarjeta de crédito. El total es más alto que de contado, y el valor de cada cuota lo ves en Mercado Pago antes de confirmar el pago.</span></p>`}
         ${p.out ? "" : '<p class="f-envio">Envío gratis en CABA y GBA. Al resto del país, desde $15.000.</p>'}
         ${p.aviso ? `<p class="f-aviso">${esc(p.aviso)}</p>` : ""}
         <div class="f-meta"><span class="badge">${p.origen}</span><span class="badge">${p.para === "Unisex" ? "Unisex" : "Para " + p.para.toLowerCase()}</span>${p.familias.map((f) => `<span class="badge" style="background:color-mix(in srgb, ${FAMILIAS[f].c} 38%, white)">${f}</span>`).join("")}${p.hot && !p.out ? '<span class="badge badge-hot" style="background:var(--tinta)">Más pedido</span>' : ""}</div>
@@ -1912,6 +2009,7 @@
         const mas = el.dataset.mas; cambiar(mas || el.dataset.menos, mas ? 1 : -1);
         ($(`#pedido-body [data-${mas ? "mas" : "menos"}="${mas || el.dataset.menos}"]`) || $("#pedido .x")).focus({ preventScroll: true }); return;
       }
+      if ((el = t("[data-pago]"))) { const v = el.dataset.pago; pago = pago === v ? "" : v; guardar("flame-pago", pago); pintarPedido(); $(`#pedido-body [data-pago="${v}"]`).focus({ preventScroll: true }); return; }
       if (t("[data-vaciar]")) { pedido = {}; guardar("flame-pedido", pedido); pintarPedido(); $("#pedido .x").focus(); return; }
       if (t("#bag-btn") || t("#mbar")) { pintarPedido(); abrir($("#pedido")); return; }
       if ((el = t("[data-share]"))) {
