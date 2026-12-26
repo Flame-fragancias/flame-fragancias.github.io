@@ -20,5 +20,7 @@ if (repetidos.length) errores.push("Perfumes repetidos: " + [...new Set(repetido
 const slug = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const sinFoto = nombres.filter(n => !fs.existsSync(path.join(raiz, "fotos", slug(n) + ".webp")));
 if (sinFoto.length) errores.push("Perfumes sin foto en la carpeta fotos: " + sinFoto.join(", "));
+try { if (require("./lista-fija.js")(html) !== html) errores.push("La lista fija del catálogo quedó vieja. Corré: node .github/lista-fija.js"); }
+catch (e) { errores.push("Lista fija: " + e.message); }
 if (errores.length) { console.log("La web tiene problemas:\n- " + errores.join("\n- ")); process.exit(1); }
 console.log(`Todo bien: ${bloques.length} bloques de código sin errores y ${nombres.length} perfumes.`);

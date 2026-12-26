@@ -214,6 +214,15 @@
     .sin-foto { background: var(--suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath d='M9 1c2.2 4 6.8 6.6 6.8 12.2A6.8 6.8 0 0 1 2.2 13.2c0-3.3 1.9-5 2.8-7.2.8 2 2 2.9 2.9 2.9C7.3 6.4 7.8 3.6 9 1Z' fill='%23FF7A2F'/%3E%3C/svg%3E") center / 26% no-repeat; }
     .card-body { padding: 12px 2px 0; display: flex; flex-direction: column; flex: 1; }
     .card-brand { font-size: 14px; line-height: 1.3; color: var(--grafito); }
+    .ml { font-weight: 500; color: var(--grafito); letter-spacing: 0; white-space: nowrap; }
+    .f-name .ml, .x-name .ml { font-size: .62em; }
+    /* Lista fija: la leen los buscadores y se ve si el catálogo no llega a cargar. Con JavaScript queda oculta y el catálogo la reemplaza. */
+    .lista-fija { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 32px; }
+    .lista-fija li { break-inside: avoid; padding: 10px 0; border-top: 1px solid var(--linea); }
+    .lista-fija b, .lista-fija span { display: block; }
+    .lista-fija span { font-size: 15px; color: var(--grafito); }
+    @media (scripting: enabled) { .lista-fija { height: 0; overflow: hidden; animation: lista-fija 0s 5s forwards; } }
+    @keyframes lista-fija { to { height: auto; overflow: visible; } }
     .card-name { font-size: 18px; font-weight: 700; line-height: 1.16; letter-spacing: -.012em; margin-top: 2px; overflow-wrap: anywhere; }
     .card-fam { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.3; color: var(--grafito); margin-top: 6px; }
     .card-fam i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
@@ -665,8 +674,141 @@
       </div>
       <div class="wrap">
         <div class="cat-info"><span id="count" role="status"></span><button class="limpiar" id="limpiar" type="button" hidden>Limpiar filtros</button></div>
-        <div class="grid" id="grid"></div>
-        <noscript><p>Para ver el catálogo activá JavaScript, o escribinos por WhatsApp al +54 11 6595-5116.</p></noscript>
+        <div class="grid" id="grid">
+          <!-- LISTA FIJA: la arma .github/lista-fija.js con los datos de más abajo. No editar a mano. -->
+          <ul class="lista-fija">
+            <li><b>1 Million (Clásico) 100 ml</b><span>Paco Rabanne, $200.900 de contado</span></li>
+            <li><b>1 Million Elixir Parfum Intense 100 ml</b><span>Paco Rabanne, $233.900 de contado</span></li>
+            <li><b>212 NYC Mujer 100 ml</b><span>Carolina Herrera, $223.900 de contado</span></li>
+            <li><b>212 VIP Black Elixir 100 ml</b><span>Carolina Herrera, $222.900 de contado</span></li>
+            <li><b>212 VIP Rosé 80 ml</b><span>Carolina Herrera, $226.900 de contado</span></li>
+            <li><b>9 AM Dive 150 ml</b><span>Afnan, $100.900 de contado</span></li>
+            <li><b>9 PM</b><span>Afnan, $84.900 de contado</span></li>
+            <li><b>9 PM Elixir</b><span>Afnan, $98.900 de contado</span></li>
+            <li><b>9 PM Night Out</b><span>Afnan, $134.900 de contado</span></li>
+            <li><b>9 PM Rebel</b><span>Afnan, $103.900 de contado</span></li>
+            <li><b>Acqua Di Gio EDP 100 ml</b><span>Giorgio Armani, $219.900 de contado</span></li>
+            <li><b>Acqua Di Gio EDT 100 ml</b><span>Giorgio Armani, $205.000 de contado</span></li>
+            <li><b>Alien EDP 90 ml</b><span>Mugler, $209.900 de contado</span></li>
+            <li><b>Alien Pulp EDP 90 ml</b><span>Mugler, $239.900 de contado</span></li>
+            <li><b>Althair 75 ml</b><span>Parfums de Marly, $469.000 de contado</span></li>
+            <li><b>Amber Oud Gold Edition 120 ml</b><span>Al Haramain, $123.900 de contado</span></li>
+            <li><b>Ange ou Démon EDP 100 ml</b><span>Givenchy, $219.900 de contado</span></li>
+            <li><b>Angel EDP 100 ml</b><span>Mugler, $209.900 de contado</span></li>
+            <li><b>Asad (Clásico) 100 ml</b><span>Lattafa, $82.900 de contado</span></li>
+            <li><b>Asad Bourbon 100 ml</b><span>Lattafa, $105.900 de contado</span></li>
+            <li><b>Asad Elixir 100 ml</b><span>Lattafa, $98.900 de contado</span></li>
+            <li><b>Asad Zanzibar 100 ml</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Azzaro Pour Homme EDT 200 ml</b><span>Azzaro, $137.900 de contado</span></li>
+            <li><b>Bad Boy Cobalt Absolue 100 ml</b><span>Carolina Herrera, $209.900 de contado</span></li>
+            <li><b>Bharara King 100 ml</b><span>Bharara, $135.900 de contado</span></li>
+            <li><b>Boss Bottled EDP 100 ml</b><span>Hugo Boss, $158.900 de contado</span></li>
+            <li><b>Centaurus 100 ml</b><span>Creed, $637.000 de contado</span></li>
+            <li><b>CK One (unisex) 200 ml</b><span>Calvin Klein, $119.900 de contado</span></li>
+            <li><b>Club de Nuit Iconic 105 ml</b><span>Armaf, $106.900 de contado</span></li>
+            <li><b>Club de Nuit Sillage 105 ml</b><span>Armaf, $96.900 de contado</span></li>
+            <li><b>Club de Nuit Untold 105 ml</b><span>Armaf, $100.900 de contado</span></li>
+            <li><b>Club de Nuit Woman 105 ml</b><span>Armaf, $89.900 de contado</span></li>
+            <li><b>Coco Vanille 120 ml</b><span>Mancera, $229.000 de contado</span></li>
+            <li><b>Delphinus 100 ml</b><span>Creed, $691.000 de contado</span></li>
+            <li><b>Dior Addict EDP 100 ml</b><span>Dior, $259.900 de contado</span></li>
+            <li><b>Dior Pour Homme Intense 100 ml</b><span>Dior, $274.900 de contado</span></li>
+            <li><b>Dior Sauvage EDP 100 ml</b><span>Dior, $239.900 de contado</span></li>
+            <li><b>Dior Sauvage EDT 100 ml</b><span>Dior, $209.900 de contado</span></li>
+            <li><b>Dior Sauvage Elixir 100 ml</b><span>Dior, $439.900 de contado</span></li>
+            <li><b>Eclaire 100 ml</b><span>Lattafa, $100.900 de contado</span></li>
+            <li><b>Eclaire Pistache</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Erba Gold 100 ml</b><span>Xerjoff, $495.000 de contado</span></li>
+            <li><b>Erba Pura 100 ml</b><span>Xerjoff, $421.000 de contado</span></li>
+            <li><b>Fame EDP 80 ml</b><span>Paco Rabanne, $206.900 de contado</span></li>
+            <li><b>Good Girl Blush 80 ml</b><span>Carolina Herrera, $243.900 de contado</span></li>
+            <li><b>Good Girl EDP (Clásico) 80 ml</b><span>Carolina Herrera, $240.900 de contado</span></li>
+            <li><b>Hawas Black</b><span>Rasasi, $106.900 de contado</span></li>
+            <li><b>Hawas Diva</b><span>Rasasi, $103.900 de contado</span></li>
+            <li><b>Hawas Elixir</b><span>Rasasi, $94.900 de contado</span></li>
+            <li><b>Hawas for Him 100 ml</b><span>Rasasi, $82.900 de contado</span></li>
+            <li><b>Hawas Ice</b><span>Rasasi, $100.900 de contado</span></li>
+            <li><b>Hawas Kobra</b><span>Rasasi, $100.900 de contado</span></li>
+            <li><b>Hawas Malibu</b><span>Rasasi, $106.900 de contado</span></li>
+            <li><b>Hawas Pink</b><span>Rasasi, $89.900 de contado</span></li>
+            <li><b>Hawas Tropical</b><span>Rasasi, $100.900 de contado</span></li>
+            <li><b>Her Confession</b><span>Lattafa, $89.900 de contado</span></li>
+            <li><b>Instant Crush 120 ml</b><span>Mancera, $261.000 de contado</span></li>
+            <li><b>Intense Café 100 ml</b><span>Montale, $231.000 de contado</span></li>
+            <li><b>Invictus EDT 100 ml</b><span>Paco Rabanne, $200.900 de contado</span></li>
+            <li><b>Invictus Parfum 100 ml</b><span>Paco Rabanne, $233.900 de contado</span></li>
+            <li><b>Invictus Victory 100 ml</b><span>Paco Rabanne, $233.900 de contado</span></li>
+            <li><b>Invictus Victory Elixir 100 ml</b><span>Paco Rabanne, $232.900 de contado</span></li>
+            <li><b>J'adore EDP 100 ml</b><span>Dior, $259.900 de contado</span></li>
+            <li><b>Jean Lowe Immortal 100 ml</b><span>Maison Alhambra, $72.900 de contado</span></li>
+            <li><b>Khamrah</b><span>Lattafa, $82.900 de contado</span></li>
+            <li><b>Khamrah Dukhan</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Khamrah Mira</b><span>Lattafa, $115.900 de contado</span></li>
+            <li><b>Khamrah Qahwa</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Khamrah Waha 100 ml</b><span>Lattafa, $112.900 de contado</span></li>
+            <li><b>L'Interdit EDP 80 ml</b><span>Givenchy, $225.900 de contado</span></li>
+            <li><b>La Belle EDP 100 ml</b><span>Jean Paul Gaultier, $221.900 de contado</span></li>
+            <li><b>La Bomba EDP 80 ml</b><span>Carolina Herrera, $233.900 de contado</span></li>
+            <li><b>Layton Exclusif 125 ml</b><span>Parfums de Marly, $601.000 de contado</span></li>
+            <li><b>Le Beau Le Parfum 125 ml</b><span>Jean Paul Gaultier, $229.900 de contado</span></li>
+            <li><b>Le Beau Paradise Garden 125 ml</b><span>Jean Paul Gaultier, $234.900 de contado</span></li>
+            <li><b>Le Male EDT 125 ml</b><span>Jean Paul Gaultier, $196.900 de contado</span></li>
+            <li><b>Le Male Elixir 125 ml</b><span>Jean Paul Gaultier, $227.900 de contado</span></li>
+            <li><b>Le Male Elixir Absolu 125 ml</b><span>Jean Paul Gaultier, $239.900 de contado</span></li>
+            <li><b>Le Male Le Parfum 125 ml</b><span>Jean Paul Gaultier, $212.900 de contado</span></li>
+            <li><b>Light Blue Mujer EDT 100 ml</b><span>Dolce &amp; Gabbana, $169.900 de contado</span></li>
+            <li><b>Liquid Brun 100 ml</b><span>French Avenue (Fragrance World), $106.900 de contado</span></li>
+            <li><b>Miss Dior EDP 100 ml</b><span>Dior, $240.000 de contado</span></li>
+            <li><b>Most Wanted EDP Intense 100 ml</b><span>Azzaro, $187.900 de contado</span></li>
+            <li><b>Most Wanted Parfum 100 ml</b><span>Azzaro, $189.900 de contado</span></li>
+            <li><b>Musamam Black Intense</b><span>Lattafa, $106.900 de contado</span></li>
+            <li><b>Naxos 100 ml</b><span>Xerjoff, $432.000 de contado</span></li>
+            <li><b>Odyssey Mega</b><span>Armaf, $79.900 de contado</span></li>
+            <li><b>Oud for Glory (Bade'e Al Oud) 100 ml</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Oud for Greatness 90 ml</b><span>Initio, $529.000 de contado</span></li>
+            <li><b>Phantom EDT 100 ml</b><span>Paco Rabanne, $191.900 de contado</span></li>
+            <li><b>Phantom Intense EDP 100 ml</b><span>Paco Rabanne, $189.900 de contado</span></li>
+            <li><b>Philos Pura</b><span>Maison Alhambra, $72.900 de contado</span></li>
+            <li><b>Power of You EDP 90 ml</b><span>Giorgio Armani, $229.900 de contado</span></li>
+            <li><b>Qaed Al Fursan</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Rey de Reyes 100 ml</b><span>Bharara, $158.900 de contado</span></li>
+            <li><b>Rose Prick EDP 100 ml</b><span>Tom Ford, $474.900 de contado</span></li>
+            <li><b>Salvo EDP</b><span>Maison Alhambra, $72.900 de contado</span></li>
+            <li><b>Scandal EDP 80 ml</b><span>Jean Paul Gaultier, $209.900 de contado</span></li>
+            <li><b>Scandal Elixir 80 ml</b><span>Jean Paul Gaultier, $221.900 de contado</span></li>
+            <li><b>Sky Mandarin 100 ml</b><span>Armaf, $82.900 de contado</span></li>
+            <li><b>Sky Mandarin Elixir 100 ml</b><span>Armaf, $100.900 de contado</span></li>
+            <li><b>Spicebomb EDT 90 ml</b><span>Viktor &amp; Rolf, $169.900 de contado</span></li>
+            <li><b>Stronger With You EDT 100 ml</b><span>Giorgio Armani, $231.900 de contado</span></li>
+            <li><b>Stronger With You Intensely 100 ml</b><span>Giorgio Armani, $240.000 de contado</span></li>
+            <li><b>Stronger With You Parfum 100 ml</b><span>Giorgio Armani, $235.900 de contado</span></li>
+            <li><b>Stronger With You Powerfully 100 ml</b><span>Giorgio Armani, $285.000 de contado</span></li>
+            <li><b>Supremacy Not Only Intense 100 ml</b><span>Afnan, $117.900 de contado</span></li>
+            <li><b>Teriaq</b><span>Lattafa, $77.900 de contado</span></li>
+            <li><b>The One EDP 100 ml</b><span>Dolce &amp; Gabbana, $149.900 de contado</span></li>
+            <li><b>The Only One Intense 100 ml</b><span>Dolce &amp; Gabbana, $228.900 de contado</span></li>
+            <li><b>Toy Boy 2 100 ml</b><span>Moschino, $151.900 de contado</span></li>
+            <li><b>Uomo Born In Roma 100 ml</b><span>Valentino, $239.900 de contado</span></li>
+            <li><b>Uomo Born In Roma Intense 100 ml</b><span>Valentino, $275.000 de contado</span></li>
+            <li><b>Versace Eros EDP 100 ml</b><span>Versace, $201.900 de contado</span></li>
+            <li><b>Versace Eros Flame EDP 100 ml</b><span>Versace, $195.000 de contado</span></li>
+            <li><b>Vintage Radio</b><span>Lattafa, $88.900 de contado</span></li>
+            <li><b>Vulcan Feu</b><span>French Avenue (Fragrance World), $106.900 de contado</span></li>
+            <li><b>Wanted by Night 100 ml</b><span>Azzaro, $177.900 de contado</span></li>
+            <li><b>Wanted EDT 100 ml</b><span>Azzaro, $155.900 de contado</span></li>
+            <li><b>Wanted Forever Absolu 100 ml</b><span>Azzaro, $210.900 de contado</span></li>
+            <li><b>Wanted Forever Elixir 100 ml</b><span>Azzaro, $214.900 de contado</span></li>
+            <li><b>Y Eau de Parfum (YSL Y) 100 ml</b><span>Yves Saint Laurent (YSL), $265.000 de contado</span></li>
+            <li><b>Yara Candy</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Yara Elixir 100 ml</b><span>Lattafa, $86.900 de contado</span></li>
+            <li><b>Yara Moi 100 ml</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Yara Pink</b><span>Lattafa, $82.900 de contado</span></li>
+            <li><b>Yara Tous 100 ml</b><span>Lattafa, $72.900 de contado</span></li>
+            <li><b>Yum Yum 100 ml</b><span>Armaf, $106.900 de contado</span></li>
+          </ul>
+          <!-- FIN LISTA FIJA -->
+        </div>
+        <noscript><p>Para armar tu pedido activá JavaScript, o escribinos por WhatsApp al +54 11 6595-5116.</p></noscript>
       </div>
     </section>
 
@@ -723,7 +865,7 @@
         <ol class="steps">
           <li class="step"><h3>Armá tu pedido</h3><p>Tocá “Agregar” en los perfumes que quieras. Podés combinar marcas y estilos.</p></li>
           <li class="step"><h3>Envialo por WhatsApp</h3><p>Nos llega la lista completa. Confirmamos stock y te pasamos el total con envío.</p></li>
-          <li class="step"><h3>Pagá y recibilo</h3><p>De contado o en 3 cuotas con interés, con tarjeta. En CABA llega en menos de 2 días; al interior, con seguimiento.</p></li>
+          <li class="step"><h3>Pagá y recibilo</h3><p>De contado o en 3 cuotas con interés, con tarjeta. En CABA y GBA llega en menos de 2 días. Al resto del país, en 7 a 14 días hábiles, con seguimiento.</p></li>
         </ol>
       </div>
     </section>
@@ -737,7 +879,7 @@
             <div><dt>Resto del país</dt><dd>A calcular (desde $15.000)</dd></div>
             <div><dt>Patagonia</dt><dd>A calcular según destino</dd></div>
             <div><dt>Formas de pago</dt><dd>Transferencia, Mercado Pago o 3 cuotas con interés con tarjeta de crédito</dd></div>
-            <div><dt>Tiempo de entrega</dt><dd>CABA: menos de 2 días (pedidos antes de las 13 h llegan el mismo día). Fuera de Buenos Aires: 7 a 14 días hábiles.</dd></div>
+            <div><dt>Tiempo de entrega</dt><dd>CABA y GBA: menos de 2 días (pedidos antes de las 13 h llegan el mismo día). Resto del país: 7 a 14 días hábiles. Pilar, Escobar y La Plata: consultanos por WhatsApp.</dd></div>
           </dl>
         </div>
         <div class="panel panel-tinta" id="mayorista">
@@ -769,9 +911,9 @@
         <div class="sec-head"><h2 id="faq-title">Preguntas frecuentes</h2></div>
         <div class="faq">
           <details><summary>¿Vienen en caja cerrada?</summary><p>Sí, vienen en su caja cerrada de fábrica. La única excepción es el Baccarat Rouge 540 tester, que viene sin caja (es el mismo perfume) y lo aclaramos en su ficha.</p></details>
-          <details><summary>¿Cuánto tarda en llegar?</summary><p>En CABA, menos de 2 días; si pedís antes de las 13 h, te llega el mismo día. Fuera de Buenos Aires, entre 7 y 14 días hábiles.</p></details>
+          <details><summary>¿Cuánto tarda en llegar?</summary><p>En CABA y GBA, menos de 2 días; si pedís antes de las 13 h, te llega el mismo día. Al resto del país, incluidos Mar del Plata y el interior de la provincia, entre 7 y 14 días hábiles. Si estás en Pilar, Escobar o La Plata, consultanos por WhatsApp.</p></details>
           <details><summary>¿Cómo pago?</summary><p>De contado, por transferencia o Mercado Pago, o en 3 cuotas con interés con tarjeta de crédito. En cuotas el total es más alto que de contado: te pasamos un link de Mercado Pago y ahí ves el valor de cada cuota antes de confirmar el pago. Los datos te llegan por WhatsApp cuando confirmamos tu pedido.</p></details>
-          <details><summary>¿Hacen envíos al interior?</summary><p>Sí, a todo el país. En CABA y GBA es gratis. Al resto del país el envío se calcula según el destino (desde $15.000).</p></details>
+          <details><summary>¿Hacen envíos al interior?</summary><p>Sí, a todo el país. En CABA y GBA es gratis. GBA son los 24 partidos pegados a CABA, como San Martín, Tigre, Morón, La Matanza, Quilmes o Florencio Varela. Al resto del país el envío se calcula según el destino (desde $15.000).</p></details>
           <details><summary>¿Qué diferencia hay entre árabes, diseñador y nicho?</summary><p>Los árabes son de casas de Medio Oriente como Lattafa, Armaf o Afnan: duran mucho y tienen precios accesibles. Los de diseñador son de marcas de moda como Dior, Armani o Paco Rabanne. Los nicho son de casas especializadas en perfumería, como Creed o Xerjoff, con producción más chica y materias primas más caras.</p></details>
           <details><summary>¿Qué pasa si el perfume no está en stock?</summary><p>Te avisamos por WhatsApp cuando confirmamos el pedido, antes de que pagues, y te recomendamos opciones parecidas. En cada ficha te mostramos los parecidos que tenemos.</p></details>
         </div>
@@ -1414,6 +1556,14 @@
     const NUEVOS = ["Khamrah Mira", "Musamam Black Intense", "Teriaq", "Eclaire Pistache", "Khamrah Dukhan", "Vintage Radio", "Le Male Elixir Absolu (125 ml)", "Invictus Victory Elixir", "Alien Pulp EDP (90 ml)", "Power of You EDP (90 ml)", "Althair (75 ml)", "Coco Vanille (120 ml)", "Erba Gold", "Light Blue Pour Homme", "The One EDP", "Stronger With You EDT", "Spicebomb EDT (90 ml)", "Phantom EDT", "Armani Code EDT (125 ml)", "La Bomba EDP (80 ml)", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Hawas for Him", "Phantom Intense EDP", "Azzaro Pour Homme EDT (200 ml)", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Yara Moi", "Salvo EDP", "Hawas Kobra", "Khamrah Waha", "9 AM Dive (150 ml)", "Qaed Al Fursan", "Hayaati", "Philos Pura", "Club de Nuit Sillage", "Hawas Pink", "Hawas Diva", "Club de Nuit Untold", "Centaurus", "Delphinus"];
     /* FRESCOS: la fila "Los frescos del verano", en este orden. Para cambiarla, editá los nombres; uno sin stock no se muestra. */
     const FRESCOS = ["Light Blue Mujer EDT", "Acqua Di Gio EDT", "CK One (200 ml, unisex)", "Dior Sauvage EDT", "212 VIP Rosé (80 ml)", "Le Beau Paradise Garden (125 ml)", "Invictus EDT", "Hawas for Him"];
+    /* TAMANOS: mililitros de los perfumes que no los llevan en el nombre. Uno que no esté acá se muestra sin tamaño. */
+    const TAMANOS = {
+      80: ["Scandal Elixir"],
+      100: ["The One EDP", "Stronger With You EDT", "Phantom EDT", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Dior Sauvage EDP", "Dior Pour Homme Intense", "1 Million (Clásico)", "1 Million Elixir Parfum Intense", "Invictus Victory", "Invictus Parfum", "Y Eau de Parfum (YSL Y)", "Versace Eros EDP", "Dior Sauvage EDT", "Invictus EDT", "Acqua Di Gio EDT", "Versace Eros Flame EDP", "Acqua Di Gio EDP", "Stronger With You Intensely", "Stronger With You Powerfully", "Uomo Born In Roma", "Uomo Born In Roma Intense", "Bad Boy Cobalt Absolue", "212 VIP Black Elixir", "Most Wanted Parfum", "Wanted EDT", "Toy Boy 2", "Asad (Clásico)", "Asad Bourbon", "Asad Elixir", "Sky Mandarin", "Sky Mandarin Elixir", "Yara Moi", "Khamrah Waha", "Phantom Intense EDP", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Hawas for Him", "Bharara King", "Rey de Reyes", "Liquid Brun", "Oud for Glory (Bade'e Al Oud)", "Jean Lowe Immortal", "Supremacy Not Only Intense", "Asad Zanzibar", "Rose Prick EDP", "Erba Pura", "Centaurus", "Delphinus", "Boss Bottled EDP", "Stronger With You Parfum", "Naxos", "Intense Café", "Miss Dior EDP", "La Belle EDP", "The Only One Intense", "Yara Elixir", "Eclaire", "Yum Yum", "212 NYC Mujer", "J'adore EDP", "Yara Tous", "Invictus Victory Elixir", "Erba Gold"],
+      105: ["Club de Nuit Sillage", "Club de Nuit Iconic", "Club de Nuit Untold", "Club de Nuit Woman"],
+      120: ["Amber Oud Gold Edition"],
+      125: ["Layton Exclusif"]
+    };
     const FAMILIA_MANUAL = {
       "Light Blue Pour Homme": ["Fresco"], "The One EDP": ["Especiado", "Dulce"], "Stronger With You EDT": ["Dulce", "Especiado"], "Spicebomb EDT (90 ml)": ["Especiado", "Amaderado"], "Phantom EDT": ["Fresco", "Dulce"], "Armani Code EDT (125 ml)": ["Especiado", "Dulce"], "La Bomba EDP (80 ml)": ["Dulce", "Floral"], "Light Blue Mujer EDT": ["Fresco", "Floral"], "Angel EDP": ["Dulce"], "Ange ou Démon EDP": ["Floral", "Dulce"], "Dior Addict EDP": ["Dulce", "Floral"],
       "Dior Sauvage EDP": ["Fresco", "Especiado"],
@@ -1582,8 +1732,12 @@
     const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
     const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
     const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-    /* Nombre para mostrar: no corta "(125 ml)" en dos renglones. */
-    const nom = (p) => esc(p.nombre).replace(/(\d+) ml/g, "$1\u00a0ml");
+    /* Nombre para mostrar. El tamaño va siempre al final: "Le Male EDT (125 ml)" se ve como "Le Male EDT 125 ml".
+       El nombre de los datos no cambia, porque de él salen el link, la foto, el precio y el stock. */
+    const mlDe = (n) => { const m = n.match(/(\d+) ml/); return m ? Number(m[1]) : Number(Object.keys(TAMANOS).find((k) => TAMANOS[k].includes(n))) || null; };
+    const sinMl = (n) => n.replace(/\s*\d+ ml(, )?/, "").replace(/\(\)/, "").trim();
+    const rotulo = (p) => sinMl(p.nombre) + (p.ml ? ` ${p.ml} ml` : "");
+    const nom = (p) => esc(sinMl(p.nombre)) + (p.ml ? ` <span class="ml">${p.ml}\u00a0ml</span>` : "");
     const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
     const suave = () => (quieto() ? "auto" : "smooth");
     const lista = (arr) => { const t = arr.join(" y ").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
@@ -1622,7 +1776,7 @@
       const tokens = new Set(Object.values(notas || {}).join(",").split(",").map((x) => norm(x).replace(/^notas?\s+/, "").trim()).filter(Boolean));
       return {
         ...p, i, origen, para, notas, familias, tokens,
-        id: slug(p.nombre),
+        id: slug(p.nombre), ml: mlDe(p.nombre),
         img: "fotos/" + slug(p.nombre) + ".webp",
         imgOld: imagenesPorFragancia[p.nombre] ? encodeURI(imagenesPorFragancia[p.nombre]) : "",
         duracion: duracionEstimada[p.nombre] || null,
@@ -1630,7 +1784,7 @@
         out: sinStock.includes(p.nombre),
         hot: MAS_PEDIDOS.includes(p.nombre),
         nuevo: NUEVOS.includes(p.nombre),
-        texto: norm([p.nombre, p.marca, origen, para, ...familias, ...Object.values(notas || {})].join(" "))
+        texto: norm([p.nombre, mlDe(p.nombre) ? mlDe(p.nombre) + " ml" : "", p.marca, origen, para, ...familias, ...Object.values(notas || {})].join(" "))
       };
     });
     /* Fuera de la web publicada (por ejemplo, abriendo el archivo en la compu) las fotos se cargan desde la página publicada. */
@@ -1678,7 +1832,7 @@
 
     /* ───────── Tarjetas ───────── */
     const foto = (p, alt, extra = 'loading="lazy"') => `<img src="${esc(p.img)}" data-fb="${esc(p.imgOld)}" alt="${esc(alt)}" ${extra} decoding="async" width="400" height="400">`;
-    const avisame = (p) => wa(`Hola! Quiero que me avisen cuando vuelva el ${p.nombre} (${p.marca}). Lo vi en la web.`);
+    const avisame = (p) => wa(`Hola! Quiero que me avisen cuando vuelva el ${rotulo(p)} (${p.marca}). Lo vi en la web.`);
     const textoAdd = (id) => (pedido[id] ? `${icoOk}Agregado (${pedido[id]})` : `${icoMas}Agregar`);
     const botonAdd = (p) => `<button class="add${pedido[p.id] ? " en-pedido" : ""}" type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.nombre)} al pedido">${textoAdd(p.id)}</button>`;
     function tarjeta(p, extra = "") {
@@ -1875,7 +2029,7 @@
       toast(`${porId.get(id).nombre} agregado al pedido`);
     }
     function mensajePedido() {
-      const lineas = renglones().map(([p, n]) => `• ${n} x ${p.nombre} (${p.marca}): ${plata(precioPedido(p) * n)}`);
+      const lineas = renglones().map(([p, n]) => `• ${n} x ${rotulo(p)} (${p.marca}): ${plata(precioPedido(p) * n)}`);
       const extra = [];
       if (hayMayorista()) extra.push(`Descuento mayorista aplicado (${unidades()} unidades)`);
       if (zona) extra.push(`Envío a: ${zona}${envioGratis() ? " (gratis)" : ""}`);
@@ -1904,7 +2058,7 @@
         </div>`).join("") +
         `<div class="zona"><label for="zona">¿A dónde lo enviamos?</label>
           <select class="sel" id="zona"><option value="">Elegí tu zona</option>${ZONAS.map((z) => `<option${z === zona ? " selected" : ""}>${z}</option>`).join("")}</select>
-          <p>${!zona ? "En CABA y GBA el envío es gratis." : envioGratis() ? "Envío gratis." : "El envío lo calculamos según tu ciudad (desde $15.000) y te lo pasamos por WhatsApp."}</p></div>
+          <p>${!zona ? "En CABA y GBA el envío es gratis. Si estás en Mar del Plata o el interior de la provincia, elegí Interior del país." : zona === "GBA" ? "Envío gratis. GBA son los 24 partidos pegados a CABA. Si estás en Pilar, Escobar o La Plata, consultanos." : envioGratis() ? "Envío gratis." : "El envío lo calculamos según tu ciudad (desde $15.000) y te lo pasamos por WhatsApp."}</p></div>
         <fieldset class="pagar"><legend>¿Cómo querés pagar?</legend><div><button type="button" data-pago="contado" aria-pressed="${pago === "contado"}">De contado<small>Transferencia o Mercado Pago</small></button><button type="button" data-pago="cuotas" aria-pressed="${pago === "cuotas"}">3 cuotas<small>Con interés, con tarjeta</small></button></div></fieldset>
         ${zona || hayMayorista() ? `<div class="resumen">${subtotal() > total() ? `<div><span>Subtotal</span><span>${plata(subtotal())}</span></div><div class="ok"><span>Descuento mayorista</span><span>−${plata(subtotal() - total())}</span></div>` : ""}${zona ? `<div${envioGratis() ? ' class="ok"' : ""}><span>Envío</span><span>${envioGratis() ? "Gratis" : "A calcular"}</span></div>` : ""}</div>` : ""}
         ${falta ? `<p class="mayo-hint">Sumá ${falta} ${falta === 1 ? "perfume más" : "perfumes más"} y tenés precio mayorista.</p>` : n >= 6 && n < 12 ? `<p class="mayo-hint">Con ${12 - n} más, los árabes pasan a 10% OFF.</p>` : ""}`;
@@ -1961,11 +2115,11 @@
           <div class="meter"><span>Ideal para</span><b>${m}</b><div class="bar"><i style="width:${m === "Día y noche" ? 100 : 50}%;${m === "Noche" ? "margin-left:50%" : ""}"></i></div></div>
         </div>
         <h4 class="f-h">${p.out ? "Mientras tanto, estos se parecen" : "Si te gusta, mirá también"}</h4>
-        <div class="similar">${parecidos(p).map((o) => `<button class="mini" type="button" data-open="${o.id}">${foto(o, "")}<span>${esc(o.nombre)}</span><small>${plata(o.precio)}</small></button>`).join("")}</div>
+        <div class="similar">${parecidos(p).map((o) => `<button class="mini" type="button" data-open="${o.id}">${foto(o, "")}<span>${esc(rotulo(o))}</span><small>${plata(o.precio)}</small></button>`).join("")}</div>
         <button class="share" type="button" data-share="${p.id}">Copiar link de este perfume</button>`;
       $("#ficha-foot").innerHTML = p.out
         ? `<a class="btn btn-brasa btn-ancho" data-clic="avisame-${p.id}" href="${avisame(p)}" target="_blank" rel="noopener noreferrer">${icoWa}Avisame cuando vuelva</a>`
-        : `<div class="f-actions"><button class="btn btn-brasa" type="button" data-add="${p.id}">Agregar al pedido</button><a class="btn btn-borde" data-clic="consulta-${p.id}" href="${wa(`Hola! Tengo una consulta sobre el ${p.nombre} (${p.marca}) que vi en la web.`)}" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp sobre ${esc(p.nombre)}">${icoWa}Consultar</a></div>`;
+        : `<div class="f-actions"><button class="btn btn-brasa" type="button" data-add="${p.id}">Agregar al pedido</button><a class="btn btn-borde" data-clic="consulta-${p.id}" href="${wa(`Hola! Tengo una consulta sobre el ${rotulo(p)} (${p.marca}) que vi en la web.`)}" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp sobre ${esc(p.nombre)}">${icoWa}Consultar</a></div>`;
       $("#ficha-body").scrollTop = 0;
       abrir($("#ficha"), "#perfume/" + p.id);
     }
