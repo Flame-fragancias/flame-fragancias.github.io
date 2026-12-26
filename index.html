@@ -504,6 +504,8 @@
     #pagos .pago { padding: clamp(20px, 2.4vw, 30px); }
     #pagos .pago h3 { margin-top: 20px; }
     #catalogo { padding-top: clamp(36px, 5.4vw, 74px); }
+    #frescos { padding-top: clamp(36px, 5.4vw, 74px); }
+    #frescos .btn { margin-top: 18px; }
     #catalogo .sec-head { margin-bottom: 12px; }
     #catalogo .sec-head h2 { font-size: clamp(34px, 4vw, 48px); }
     @media (max-width: 760px) {
@@ -622,6 +624,17 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="sec" id="frescos" aria-labelledby="fre-title" hidden>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="fre-title">Los frescos del verano</h2>
+          <div class="flechas" data-rail="frescos-list"></div>
+        </div>
+      </div>
+      <div class="rail" id="frescos-list"></div>
+      <div class="wrap"><button class="btn btn-borde" id="ver-frescos" type="button">Ver todos los frescos</button></div>
     </section>
 
     <section class="sec" id="catalogo" aria-labelledby="cat-title">
@@ -1399,6 +1412,8 @@
     };
     const MAS_PEDIDOS = ["Khamrah", "9 PM Rebel", "Dior Sauvage EDP", "Invictus EDT", "Asad Bourbon", "Yara Pink", "Club de Nuit Untold", "Erba Pura"];
     const NUEVOS = ["Khamrah Mira", "Musamam Black Intense", "Teriaq", "Eclaire Pistache", "Khamrah Dukhan", "Vintage Radio", "Le Male Elixir Absolu (125 ml)", "Invictus Victory Elixir", "Alien Pulp EDP (90 ml)", "Power of You EDP (90 ml)", "Althair (75 ml)", "Coco Vanille (120 ml)", "Erba Gold", "Light Blue Pour Homme", "The One EDP", "Stronger With You EDT", "Spicebomb EDT (90 ml)", "Phantom EDT", "Armani Code EDT (125 ml)", "La Bomba EDP (80 ml)", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Hawas for Him", "Phantom Intense EDP", "Azzaro Pour Homme EDT (200 ml)", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Yara Moi", "Salvo EDP", "Hawas Kobra", "Khamrah Waha", "9 AM Dive (150 ml)", "Qaed Al Fursan", "Hayaati", "Philos Pura", "Club de Nuit Sillage", "Hawas Pink", "Hawas Diva", "Club de Nuit Untold", "Centaurus", "Delphinus"];
+    /* FRESCOS: la fila "Los frescos del verano", en este orden. Para cambiarla, editá los nombres; uno sin stock no se muestra. */
+    const FRESCOS = ["Light Blue Mujer EDT", "Acqua Di Gio EDT", "CK One (200 ml, unisex)", "Dior Sauvage EDT", "212 VIP Rosé (80 ml)", "Le Beau Paradise Garden (125 ml)", "Invictus EDT", "Hawas for Him"];
     const FAMILIA_MANUAL = {
       "Light Blue Pour Homme": ["Fresco"], "The One EDP": ["Especiado", "Dulce"], "Stronger With You EDT": ["Dulce", "Especiado"], "Spicebomb EDT (90 ml)": ["Especiado", "Amaderado"], "Phantom EDT": ["Fresco", "Dulce"], "Armani Code EDT (125 ml)": ["Especiado", "Dulce"], "La Bomba EDP (80 ml)": ["Dulce", "Floral"], "Light Blue Mujer EDT": ["Fresco", "Floral"], "Angel EDP": ["Dulce"], "Ange ou Démon EDP": ["Floral", "Dulce"], "Dior Addict EDP": ["Dulce", "Floral"],
       "Dior Sauvage EDP": ["Fresco", "Especiado"],
@@ -1720,8 +1735,11 @@
         </button>
         <div class="card-foot"><span class="price">${plata(p.precio)} <small>contado</small></span>${lineaCuotas()}${botonAdd(p)}</div>
       </article>`).join("");
+    const frescos = FRESCOS.map(porNombre).filter((p) => p && !p.out);
+    $("#frescos-list").innerHTML = frescos.map((p) => tarjeta(p)).join("");
+    $("#frescos").hidden = !frescos.length;
     document.querySelectorAll(".flechas").forEach((f) => {
-      const cual = f.dataset.rail === "explora" ? "" : " regalos";
+      const cual = { "explora": "", "frescos-list": " frescos" }[f.dataset.rail] ?? " regalos";
       f.innerHTML = `<button type="button" data-dir="-1" aria-label="Ver${cual} anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-dir="1" aria-label="Ver${cual} siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
       f.addEventListener("click", (e) => {
         const b = e.target.closest("[data-dir]"); if (!b) return;
@@ -1819,12 +1837,13 @@
       pintarGrid(); alCatalogo();
     });
     $("#limpiar").addEventListener("click", () => { limpiar(); $("#q").focus({ preventScroll: true }); });
-    $("#familias").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-fam]"); if (!b) return;
-      limpiar(); estado.familia = b.dataset.fam; pintarGrid();
-      const c = $(`#chips [data-g="familia"][data-v="${b.dataset.fam}"]`); $("#chips").scrollTo({ left: c.offsetLeft - 60 });
+    const verFamilia = (f) => {
+      limpiar(); estado.familia = f; pintarGrid();
+      const c = $(`#chips [data-g="familia"][data-v="${f}"]`); $("#chips").scrollTo({ left: c.offsetLeft - 60 });
       $("#catalogo").scrollIntoView({ behavior: suave() });
-    });
+    };
+    $("#familias").addEventListener("click", (e) => { const b = e.target.closest("[data-fam]"); if (b) verFamilia(b.dataset.fam); });
+    $("#ver-frescos").addEventListener("click", () => verFamilia("Fresco"));
     $("#ir-buscar").addEventListener("click", () => { $("#catalogo").scrollIntoView({ behavior: "auto" }); $("#q").focus({ preventScroll: true }); });
 
     /* ───────── Pedido ───────── */
