@@ -759,6 +759,7 @@
             <li><b>Le Male Le Parfum 125 ml</b><span>Jean Paul Gaultier, $212.900 de contado</span></li>
             <li><b>Light Blue Mujer EDT 100 ml</b><span>Dolce &amp; Gabbana, $169.900 de contado</span></li>
             <li><b>Liquid Brun 100 ml</b><span>French Avenue (Fragrance World), $106.900 de contado</span></li>
+            <li><b>Mayar 100 ml</b><span>Lattafa, $72.900 de contado</span></li>
             <li><b>Miss Dior EDP 100 ml</b><span>Dior, $240.000 de contado</span></li>
             <li><b>Most Wanted EDP Intense 100 ml</b><span>Azzaro, $187.900 de contado</span></li>
             <li><b>Most Wanted Parfum 100 ml</b><span>Azzaro, $189.900 de contado</span></li>
@@ -1382,7 +1383,7 @@
 
     // Perfumes SIN STOCK: se muestran al final, sin precio y solo con el botón de consultar.
     // Para volver a venderlo, borralo de esta lista (el nombre tiene que estar igual que abajo).
-    const sinStock = ["Torino21", "Versace Eros EDT", "Soleil Blanc EDP", "Aventus Absolu", "Aventus", "My Way (Sunny Vanilla EDP)", "Art of Universe", "Baccarat Rouge 540 tester", "Acqua Di Gioia EDP", "Bad Boy Le Parfum", "Acqua Di Gio Profondo EDP (125 ml)", "Veneno Negro", "Black Orchid EDP", "Chanel Chance EDT", "Versace Dylan Blue (200 ml)", "Light Blue Pour Homme", "Armani Code EDT (125 ml)", "Club de Nuit Intense Man (EDP)", "Hayaati", "Mayar", "Red Tobacco (120 ml)", "Bianco Latte", "Ani"];
+    const sinStock = ["Torino21", "Versace Eros EDT", "Soleil Blanc EDP", "Aventus Absolu", "Aventus", "My Way (Sunny Vanilla EDP)", "Art of Universe", "Baccarat Rouge 540 tester", "Acqua Di Gioia EDP", "Bad Boy Le Parfum", "Acqua Di Gio Profondo EDP (125 ml)", "Veneno Negro", "Black Orchid EDP", "Chanel Chance EDT", "Versace Dylan Blue (200 ml)", "Light Blue Pour Homme", "Armani Code EDT (125 ml)", "Club de Nuit Intense Man (EDP)", "Hayaati", "Red Tobacco (120 ml)", "Bianco Latte", "Ani"];
 
     const perfumes = [
       { nombre: "Light Blue Pour Homme", marca: "Dolce & Gabbana", categoria: "Diseñador", precio: 159900 },
@@ -1523,7 +1524,7 @@
       { nombre: "Scandal EDP (80 ml)", marca: "Jean Paul Gaultier", categoria: "Femenino", precio: 209900 },
       { nombre: "Fame EDP (80 ml)", marca: "Paco Rabanne", categoria: "Femenino", precio: 206900 },
       { nombre: "Yara Tous", marca: "Lattafa", categoria: "Femenino", precio: 72900 },
-      { nombre: "Mayar", marca: "Lattafa", categoria: "Femenino", precio: 79000 },
+      { nombre: "Mayar", marca: "Lattafa", categoria: "Femenino", precio: 72900 },
       { nombre: "Musamam Black Intense", marca: "Lattafa", categoria: "Árabe", precio: 106900 },
       { nombre: "Teriaq", marca: "Lattafa", categoria: "Árabe", precio: 77900 },
       { nombre: "Eclaire Pistache", marca: "Lattafa", categoria: "Femenino", precio: 72900 },
@@ -1560,7 +1561,7 @@
     /* TAMANOS: mililitros de los perfumes que no los llevan en el nombre. Uno que no esté acá se muestra sin tamaño. */
     const TAMANOS = {
       80: ["Scandal Elixir"],
-      100: ["Burberry Her EDP", "The One EDP", "Stronger With You EDT", "Phantom EDT", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Dior Sauvage EDP", "Dior Pour Homme Intense", "1 Million (Clásico)", "1 Million Elixir Parfum Intense", "Invictus Victory", "Invictus Parfum", "Y Eau de Parfum (YSL Y)", "Versace Eros EDP", "Dior Sauvage EDT", "Invictus EDT", "Acqua Di Gio EDT", "Versace Eros Flame EDP", "Acqua Di Gio EDP", "Stronger With You Intensely", "Stronger With You Powerfully", "Uomo Born In Roma", "Uomo Born In Roma Intense", "Bad Boy Cobalt Absolue", "212 VIP Black Elixir", "Most Wanted Parfum", "Wanted EDT", "Toy Boy 2", "Asad (Clásico)", "Asad Bourbon", "Asad Elixir", "Sky Mandarin", "Sky Mandarin Elixir", "Yara Moi", "Khamrah Waha", "Phantom Intense EDP", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Hawas for Him", "Bharara King", "Rey de Reyes", "Liquid Brun", "Oud for Glory (Bade'e Al Oud)", "Jean Lowe Immortal", "Supremacy Not Only Intense", "Asad Zanzibar", "Rose Prick EDP", "Erba Pura", "Centaurus", "Delphinus", "Boss Bottled EDP", "Stronger With You Parfum", "Naxos", "Intense Café", "Miss Dior EDP", "La Belle EDP", "The Only One Intense", "Yara Elixir", "Eclaire", "Yum Yum", "212 NYC Mujer", "J'adore EDP", "Yara Tous", "Invictus Victory Elixir", "Erba Gold", "Khamrah", "Khamrah Qahwa", "Khamrah Dukhan", "Khamrah Mira", "Eclaire Pistache", "9 PM Rebel", "9 PM Night Out", "9 PM Elixir", "Hawas Ice", "Hawas Pink", "Hawas Kobra", "Hawas Malibu", "Hawas Tropical", "Hawas Elixir", "Hawas Black", "Hawas Diva", "Philos Pura", "Salvo EDP", "Vulcan Feu", "Musamam Black Intense", "Her Confession", "Teriaq", "Vintage Radio"],
+      100: ["Mayar", "Burberry Her EDP", "The One EDP", "Stronger With You EDT", "Phantom EDT", "Light Blue Mujer EDT", "Angel EDP", "Ange ou Démon EDP", "Dior Addict EDP", "Dior Sauvage EDP", "Dior Pour Homme Intense", "1 Million (Clásico)", "1 Million Elixir Parfum Intense", "Invictus Victory", "Invictus Parfum", "Y Eau de Parfum (YSL Y)", "Versace Eros EDP", "Dior Sauvage EDT", "Invictus EDT", "Acqua Di Gio EDT", "Versace Eros Flame EDP", "Acqua Di Gio EDP", "Stronger With You Intensely", "Stronger With You Powerfully", "Uomo Born In Roma", "Uomo Born In Roma Intense", "Bad Boy Cobalt Absolue", "212 VIP Black Elixir", "Most Wanted Parfum", "Wanted EDT", "Toy Boy 2", "Asad (Clásico)", "Asad Bourbon", "Asad Elixir", "Sky Mandarin", "Sky Mandarin Elixir", "Yara Moi", "Khamrah Waha", "Phantom Intense EDP", "Wanted by Night", "Most Wanted EDP Intense", "Wanted Forever Elixir", "Wanted Forever Absolu", "Hawas for Him", "Bharara King", "Rey de Reyes", "Liquid Brun", "Oud for Glory (Bade'e Al Oud)", "Jean Lowe Immortal", "Supremacy Not Only Intense", "Asad Zanzibar", "Rose Prick EDP", "Erba Pura", "Centaurus", "Delphinus", "Boss Bottled EDP", "Stronger With You Parfum", "Naxos", "Intense Café", "Miss Dior EDP", "La Belle EDP", "The Only One Intense", "Yara Elixir", "Eclaire", "Yum Yum", "212 NYC Mujer", "J'adore EDP", "Yara Tous", "Invictus Victory Elixir", "Erba Gold", "Khamrah", "Khamrah Qahwa", "Khamrah Dukhan", "Khamrah Mira", "Eclaire Pistache", "9 PM Rebel", "9 PM Night Out", "9 PM Elixir", "Hawas Ice", "Hawas Pink", "Hawas Kobra", "Hawas Malibu", "Hawas Tropical", "Hawas Elixir", "Hawas Black", "Hawas Diva", "Philos Pura", "Salvo EDP", "Vulcan Feu", "Musamam Black Intense", "Her Confession", "Teriaq", "Vintage Radio"],
       105: ["Club de Nuit Sillage", "Club de Nuit Iconic", "Club de Nuit Untold", "Club de Nuit Woman"],
       120: ["Amber Oud Gold Edition"],
       125: ["Layton Exclusif"]
