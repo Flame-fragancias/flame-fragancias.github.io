@@ -22,5 +22,9 @@ const sinFoto = nombres.filter(n => !fs.existsSync(path.join(raiz, "fotos", slug
 if (sinFoto.length) errores.push("Perfumes sin foto en la carpeta fotos: " + sinFoto.join(", "));
 try { if (require("./lista-fija.js")(html) !== html) errores.push("La lista fija del catálogo quedó vieja. Corré: node .github/lista-fija.js"); }
 catch (e) { errores.push("Lista fija: " + e.message); }
+try {
+  const { viejas } = require("./paginas.js"), v = viejas(html);
+  if (v.length) errores.push(`${v.length} páginas de perfumes quedaron viejas (${v.slice(0, 3).join(", ")}). Corré: node .github/lista-fija.js`);
+} catch (e) { errores.push("Páginas de perfumes: " + e.message); }
 if (errores.length) { console.log("La web tiene problemas:\n- " + errores.join("\n- ")); process.exit(1); }
 console.log(`Todo bien: ${bloques.length} bloques de código sin errores y ${nombres.length} perfumes.`);
